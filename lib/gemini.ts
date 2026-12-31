@@ -1,23 +1,36 @@
-// One key, several models. If a model is busy or out of quota, the next one in the list is tried.
+// One key, several models. Calls wait their turn, and a busy model hands over to the next one.
 import { GoogleGenAI } from "@google/genai";
+import { memoryGate, type Gate } from "./quota.ts";
 
 export type Part = { type: "text"; text: string } | { type: "document"; data: string; mime_type: "application/pdf" };
 export type ModelRequest = { model: string; system: string; input: Part[]; schema: unknown };
 export type ModelClient = (request: ModelRequest) => Promise<string>;
 export type ModelResult<T> = { value: T; model: string; skipped: { model: string; reason: string }[] };
+export type CallOptions = { gate?: Gate; budgetMs?: number; pauseMs?: number };
+
+/** No model can answer yet. `retryAt` says when it is worth trying again. */
+export class BusyError extends Error {
+  retryAt: number;
+  constructor(retryAt: number, detail: string) {
+    super(`No model is available: ${detail}`);
+    this.retryAt = retryAt;
+  }
+}
 
 const MODEL_TIMEOUT_MS = 25_000;
+const MAX_ATTEMPTS = 6;
 
 const list = (value: string | undefined, fallback: string) =>
-  (value ?? fallback).split(",").map((m) => m.trim()).filter(Boolean);
+  (value || fallback).split(",").map((m) => m.trim()).filter(Boolean);
 
+// Flash-Lite goes first for both jobs: it passed our tests, and its daily limit is 25 times higher.
 export const models = {
   read: () => list(process.env.GEMINI_READ_MODELS, "gemini-3.5-flash-lite,gemini-3.8-flash"),
-  write: () => list(process.env.GEMINI_WRITE_MODELS, "gemini-3.8-flash,gemini-3.5-flash-lite"),
+  write: () => list(process.env.GEMINI_WRITE_MODELS, "gemini-3.5-flash-lite,gemini-3.8-flash"),
 };
 
 export function geminiClient(apiKey = process.env.GEMINI_API_KEY): ModelClient {
-  if (!apiKey) throw new Error("GEMINI_API_KEY is not set. Add it to .env.local.");
+  if (!apiKey) throw new Error("GEMINI_API_KEY is not set");
   const ai = new GoogleGenAI({ apiKey });
   return async ({ model, system, input, schema }) => {
     // No SDK retries: a slow or busy model is dropped quickly so the next one can answer.
@@ -37,28 +50,45 @@ export function geminiClient(apiKey = process.env.GEMINI_API_KEY): ModelClient {
 }
 
 /** Quota, overload and malformed answers move on to the next model. A bad key or request does not. */
-function canTryNext(error: unknown): boolean {
-  const status = (error as { status?: number }).status;
-  return status === undefined || status === 429 || status >= 500;
-}
+const canTryNext = (status: number | undefined) => status === undefined || status === 429 || status >= 500;
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function callModels<T>(
   client: ModelClient,
   modelNames: string[],
   request: Omit<ModelRequest, "model">,
   parse: (json: unknown) => T,
-  pauseMs = 5_000,
+  { gate = memoryGate(), budgetMs = 60_000, pauseMs = 2_000 }: CallOptions = {},
 ): Promise<ModelResult<T>> {
+  const deadline = Date.now() + budgetMs;
   const skipped: { model: string; reason: string }[] = [];
-  // Go through the list twice, because free models are often busy only for a moment.
-  for (const [i, model] of [...modelNames, ...modelNames].entries()) {
-    if (i === modelNames.length) await new Promise((resolve) => setTimeout(resolve, pauseMs));
-    try {
-      return { value: parse(JSON.parse(await client({ ...request, model }))), model, skipped };
-    } catch (error) {
-      if (!canTryNext(error)) throw error;
-      skipped.push({ model, reason: error instanceof Error ? error.message : String(error) });
+  let attempts = 0;
+  for (;;) {
+    let retryAt = Infinity;
+    for (const model of modelNames) {
+      const slot = await gate.acquire(model);
+      if (!slot.ok) {
+        retryAt = Math.min(retryAt, slot.retryAt);
+        if (!skipped.some((s) => s.model === model && s.reason === slot.reason)) skipped.push({ model, reason: slot.reason });
+        continue;
+      }
+      const started = Date.now();
+      try {
+        const value = parse(JSON.parse(await client({ ...request, model })));
+        await gate.report(slot.id, model, { ok: true, ms: Date.now() - started });
+        return { value, model, skipped };
+      } catch (error) {
+        const status = (error as { status?: number }).status;
+        const message = error instanceof Error ? error.message : String(error);
+        await gate.report(slot.id, model, { ok: false, status, message, ms: Date.now() - started });
+        if (!canTryNext(status)) throw error;
+        skipped.push({ model, reason: message.slice(0, 200) });
+        retryAt = Math.min(retryAt, Date.now() + pauseMs);
+        attempts++;
+      }
     }
+    const wakeAt = Math.max(retryAt, Date.now() + Math.min(pauseMs, 250));
+    if (attempts >= MAX_ATTEMPTS || wakeAt > deadline) throw new BusyError(Math.max(retryAt, Date.now() + 15_000), skipped.map((s) => `${s.model}: ${s.reason}`).join("; "));
+    await sleep(wakeAt - Date.now());
   }
-  throw new Error(`Every model failed: ${skipped.map((s) => `${s.model} (${s.reason})`).join("; ")}`);
 }

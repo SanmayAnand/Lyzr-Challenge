@@ -1,6 +1,7 @@
 {
-  "readerVersion": "reader-2",
+  "readerVersion": "reader-4",
   "model": "gemini-3.5-flash-lite",
+  "total": 27,
   "skipped": [],
   "extraction": {
     "businessName": {
@@ -27,6 +28,7 @@
         "quote": "professional offices"
       }
     },
+    "industryClass": "professional offices",
     "startDate": {
       "value": "2027-02-15",
       "source": {
@@ -43,6 +45,7 @@
         "quote": "$6,200,000"
       }
     },
+    "scheduleUnit": null,
     "locations": [
       {
         "id": "1",

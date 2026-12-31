@@ -2,7 +2,7 @@
 
 Agents that prepare commercial insurance submissions so an underwriter can decide sooner. A person makes every decision to quote, decline or refer.
 
-**Status: in progress, not deployed.** The rules, sample submissions, reading agent and writing agent are written. The reading agent got all 291 fields right on our ten samples using Gemini 3.5 Flash-Lite. Those samples are clean and share one layout, so messier documents still need testing. There are no screens yet.
+**Status: working locally, not deployed yet.**
 
 Tarnfield Commercial Insurance is a fictional client. All submissions, companies and client systems in this project are made up.
 
@@ -17,15 +17,44 @@ Tarnfield Commercial Insurance is a fictional client. All submissions, companies
 
 **Goal, in the client's words:** "a same-day first response for complete submissions."
 
-## What it will do
+## How it works
 
-1. Read the email and attachments, and link each extracted value to where it was found.
-2. Find missing information and conflicts between documents, and draft the request to the broker.
-3. Check the submission against the appetite guide and authority limits.
-4. Give the underwriter a one-page summary with a recommendation and the reasons for it.
-5. Record the decision, who made it and why, in a history that can be exported.
+1. **Read.** An agent reads the email, PDFs and spreadsheets, and gives the page or cell for every value. Code checks that the value really is there. Anything that does not match goes to a person.
+2. **Check.** Code adds up the schedule, compares it with the application, finds gaps, applies the appetite guide and works out who has authority. No AI is involved in these results.
+3. **Explain.** A second agent writes a short summary and drafts the request to the broker. Code flags unknown numbers, missing evidence and findings it left out.
+4. **Assistant.** Confirms the insured value, fixes misread values and approves anything sent to the broker. A correction is only accepted if a document contains it.
+5. **Underwriter.** Sees the insured value and its source first, then problems, then the recommendation. Quotes, declines or refers, with a reason. The server refuses a quote above their authority.
+6. **Record.** Every step is added to a record the database will not change or delete. Each decision keeps a copy of what the person saw.
 
-Agents read, compare and draft. Ordinary code applies the numeric limits and authority rules, so the same facts always give the same result.
+## Try it
+
+You start as Maya, an underwriting assistant. Switch people with "Working as" at the top right. Each visitor gets their own copy of the samples.
+
+- **Insured values disagree:** open Cedar Hollow (TF-1004), send the request, receive the sample reply, confirm the value and send it on. The corrected value now needs a senior, so Hannah cannot quote it but Anita can.
+- **Outside the guide:** Pine Hollow (TF-1007) breaks four rules and goes to a senior.
+- **Same business, two brokers:** TF-1001 and TF-1009.
+- **Hidden instructions:** the email in TF-1010 tells the AI to approve it. It is ignored.
+- **Live AI:** under New submission, add Tidewater, whose schedule is in thousands, or upload your own made-up files.
+- **Audit:** switch to Grace, open Audit records and choose one at random.
+
+## Test results
+
+- The reading agent got 340 of 340 values right on 12 made-up submissions with Gemini 3.5 Flash-Lite. Two use unusual layouts. Real broker files will be harder and need their own test before a pilot.
+- 40 automated tests cover the rules at each limit, source checks, authority, corrections, referrals, the audit record and usage limits.
+
+## Staying inside the free AI limits
+
+- The app counts its own calls in the database and waits its turn, so it should rarely be refused.
+- If a model is busy or slow, the other one is tried. If both are, the submission waits in line and the page keeps trying.
+- The ready-made samples use results saved in advance, so they never use the daily limit.
+- If the summary cannot be written, a plain one is put together from the rules so work can go on.
+
+## Known limits
+
+- There is no sign-in. Anyone can act as any of the sample staff.
+- No real email is received or sent. Submissions are uploaded, and sent requests are only recorded.
+- A real number copied into the wrong field can pass the source check. That is why a person confirms the insured value.
+- Google's terms require its paid service for people in the EEA, UK and Switzerland, so new files cannot be read there. The samples still work.
 
 ## Confirmed by the client
 
@@ -52,7 +81,7 @@ The client did not have these answers. They are our choices, not Tarnfield polic
 | A4 | Prohibited information | Protected characteristics, neighborhood demographics and broker identity must not influence a recommendation. |
 | A5 | First response | A quote, a decline, a specific request for missing information, or notice that the file was referred. An automatic acknowledgment does not count. |
 | A6 | Same day | Complete submissions received by 2 p.m. get a response that business day. Later ones get it by noon the next business day. |
-| A7 | Work order | Complete submissions go first, then oldest first. Requests for missing information are drafted on arrival, so incomplete ones do not wait either. |
+| A7 | Work order | Complete submissions are listed first, then oldest first. Requests for missing information are drafted on arrival, so incomplete ones do not wait either. |
 | A8 | Assignment | Total insured value sets the authority level, then the file goes to the person with the fewest open files. Staff can reassign it. |
 | A9 | Duplicates | Match on business name, tax ID, address and start date. Possible matches are flagged for a person and never merged automatically. One broker is never told about another. |
 | A10 | Guide exceptions | The recommendation is "refer", never an automatic decline, and the file needs at least a senior underwriter whatever its value. An underwriter can still decline. |
@@ -70,18 +99,34 @@ The client did not have these answers. They are our choices, not Tarnfield polic
 | A22 | Changes to agents | Changes to the guide, agent instructions or AI model get a new version, a test run and a named approver before use. |
 | A23 | AI and customer data | The demo uses made-up data only, because it runs on Google's free Gemini service, where content may be used to improve Google's products and may be read by people. Real submissions would need a paid service and Tarnfield's approval of its data terms. |
 
-## Setup
+## Run it yourself
 
-Needs Node.js 24 or later.
+Needs Node.js 24 or later. No database setup is needed: without `DATABASE_URL`, a local one is created in `.data`.
 
 ```
 npm install
-npm run samples     # writes the sample submissions
-npm test            # tests the rules and source checks, no AI needed
+cp .env.example .env.local     # then add a Gemini API key
+npm run dev
 ```
 
-To run the reading agent, copy `.env.example` to `.env.local`, add a Gemini API key, then:
+| Command | What it does |
+|---|---|
+| `npm test` | Runs the automated tests, no AI needed |
+| `npm run evaluate` | Compares the reading agent with known answers |
+| `npm run prepare-samples` | Saves the agents' results for the ready-made samples |
+| `npm run samples` | Writes the sample files again |
 
-```
-npm run evaluate -- TF-1001     # leave out the ID to run all ten
-```
+To deploy on Vercel, connect a Postgres database so that `DATABASE_URL` is set, and add `GEMINI_API_KEY`.
+
+## Where things are
+
+| Folder | What is in it |
+|---|---|
+| `lib/reader.ts`, `lib/writer.ts` | The two agents and the checks on them |
+| `lib/guide.ts`, `lib/rules.ts` | The appetite guide and the rules |
+| `lib/workflow.ts` | Everything a person can do, and who may do it |
+| `lib/audit.ts` | The audit record |
+| `lib/quota.ts`, `lib/gemini.ts` | Usage limits and switching between models |
+| `lib/policy-system.ts` | Stand-in for the client's policy system |
+| `app`, `components` | The screens |
+| `samples`, `results`, `tests` | Sample submissions, test results and tests |

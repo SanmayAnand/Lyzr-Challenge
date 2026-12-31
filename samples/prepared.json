@@ -1,0 +1,3704 @@
+{
+ "reader-4:cab55e7e599d23bd0133e18f59bfdfd15cd87aca3a0cacee7a9cc25c42941cdc": {
+  "value": {
+   "businessName": {
+    "value": "Brightwater Dental Partners PC",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Brightwater Dental Partners PC"
+    }
+   },
+   "taxId": {
+    "value": "00-5170236",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-5170236"
+    }
+   },
+   "industry": {
+    "value": "professional offices",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "professional offices"
+    }
+   },
+   "industryClass": "professional offices",
+   "startDate": {
+    "value": "2027-02-15",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-02-15"
+    }
+   },
+   "statedTiv": {
+    "value": 6200000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$6,200,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "1200 Walnut Terrace, Allentown",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "1200 Walnut Terrace, Allentown"
+      }
+     },
+     "state": {
+      "value": "PA",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "PA"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1989,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "1989"
+      }
+     },
+     "areaSqFt": {
+      "value": 18000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "18000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 2500000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "2500000"
+      }
+     },
+     "contentsValue": {
+      "value": 1100000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "1100000"
+      }
+     },
+     "incomeValue": {
+      "value": 600000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "600000"
+      }
+     }
+    },
+    {
+     "id": "2",
+     "address": {
+      "value": "45 Orchard Rd, Reading",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B6",
+       "quote": "45 Orchard Rd, Reading"
+      }
+     },
+     "state": {
+      "value": "PA",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C6",
+       "quote": "PA"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D6",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1994,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E6",
+       "quote": "1994"
+      }
+     },
+     "areaSqFt": {
+      "value": 9500,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F6",
+       "quote": "9500"
+      }
+     },
+     "sprinklered": {
+      "value": false,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G6",
+       "quote": "No"
+      }
+     },
+     "buildingValue": {
+      "value": 1200000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H6",
+       "quote": "1200000"
+      }
+     },
+     "contentsValue": {
+      "value": 500000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I6",
+       "quote": "500000"
+      }
+     },
+     "incomeValue": {
+      "value": 300000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J6",
+       "quote": "300000"
+      }
+     }
+    }
+   ],
+   "claims": null,
+   "brokerComments": [
+    {
+     "value": "Application and schedule attached for Brightwater Dental.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Application and schedule attached for Brightwater Dental."
+     }
+    },
+    {
+     "value": "We have asked the current insurer for the claims history and will forward it when it arrives.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "We have asked the current insurer for the claims history and will forward it when it arrives."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:06:25.796Z"
+ },
+ "reader-4:9751a9b4659bba05d4ac7c6d6a57de71984af7a3f23b21a4965a4c9a789d144a": {
+  "value": {
+   "businessName": {
+    "value": "Maple Fork Packaging Supply LLC",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Maple Fork Packaging Supply LLC"
+    }
+   },
+   "taxId": {
+    "value": "00-4418820",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-4418820"
+    }
+   },
+   "industry": {
+    "value": "wholesale distribution",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "wholesale distribution"
+    }
+   },
+   "industryClass": "wholesale distribution",
+   "startDate": {
+    "value": "2027-02-01",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-02-01"
+    }
+   },
+   "statedTiv": {
+    "value": 8400000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$8,400,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "410 Commerce Park Dr, Dayton",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "410 Commerce Park Dr, Dayton"
+      }
+     },
+     "state": {
+      "value": "OH",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "OH"
+      }
+     },
+     "construction": {
+      "value": "masonry non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "masonry non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 1998,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "1998"
+      }
+     },
+     "areaSqFt": {
+      "value": 62000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "62000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 3900000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "3900000"
+      }
+     },
+     "contentsValue": {
+      "value": 1800000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "1800000"
+      }
+     },
+     "incomeValue": {
+      "value": 700000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "700000"
+      }
+     }
+    },
+    {
+     "id": "2",
+     "address": {
+      "value": "88 Foundry St, Springfield",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B6",
+       "quote": "88 Foundry St, Springfield"
+      }
+     },
+     "state": {
+      "value": "OH",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C6",
+       "quote": "OH"
+      }
+     },
+     "construction": {
+      "value": "non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D6",
+       "quote": "non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 2006,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E6",
+       "quote": "2006"
+      }
+     },
+     "areaSqFt": {
+      "value": 21000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F6",
+       "quote": "21000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G6",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1200000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H6",
+       "quote": "1200000"
+      }
+     },
+     "contentsValue": {
+      "value": 600000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I6",
+       "quote": "600000"
+      }
+     },
+     "incomeValue": {
+      "value": 200000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J6",
+       "quote": "200000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-10",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-12-10"
+     }
+    },
+    "losses": [
+     {
+      "date": {
+       "value": "2024-03-18",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2024-03-18"
+       }
+      },
+      "amount": {
+       "value": 18500,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$18,500"
+       }
+      }
+     }
+    ]
+   },
+   "brokerComments": [
+    {
+     "value": "Please find attached the application, schedule and claims history for Maple Fork.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Please find attached the application, schedule and claims history for Maple Fork."
+     }
+    },
+    {
+     "value": "Renewal is 1 February and the client would like terms by mid-January.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Renewal is 1 February and the client would like terms by mid-January."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:06:29.150Z"
+ },
+ "reader-4:a9c4bab06206a18f016a02eb4bb10a021ffad9a1d025026afc8aeaa6ccded017": {
+  "value": {
+   "businessName": {
+    "value": "Brightwater Dental Partners PC",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Brightwater Dental Partners PC"
+    }
+   },
+   "taxId": {
+    "value": "00-5170236",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-5170236"
+    }
+   },
+   "industry": {
+    "value": "professional offices",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "professional offices"
+    }
+   },
+   "industryClass": "professional offices",
+   "startDate": {
+    "value": "2027-02-15",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-02-15"
+    }
+   },
+   "statedTiv": {
+    "value": 6200000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$6,200,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "1200 Walnut Terrace, Allentown",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "1200 Walnut Terrace, Allentown"
+      }
+     },
+     "state": {
+      "value": "PA",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "PA"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1989,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "1989"
+      }
+     },
+     "areaSqFt": {
+      "value": 18000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "18000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 2500000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "2500000"
+      }
+     },
+     "contentsValue": {
+      "value": 1100000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "1100000"
+      }
+     },
+     "incomeValue": {
+      "value": 600000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "600000"
+      }
+     }
+    },
+    {
+     "id": "2",
+     "address": {
+      "value": "45 Orchard Rd, Reading",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B6",
+       "quote": "45 Orchard Rd, Reading"
+      }
+     },
+     "state": {
+      "value": "PA",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C6",
+       "quote": "PA"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D6",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1994,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E6",
+       "quote": "1994"
+      }
+     },
+     "areaSqFt": {
+      "value": 9500,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F6",
+       "quote": "9500"
+      }
+     },
+     "sprinklered": {
+      "value": false,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G6",
+       "quote": "No"
+      }
+     },
+     "buildingValue": {
+      "value": 1200000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H6",
+       "quote": "1200000"
+      }
+     },
+     "contentsValue": {
+      "value": 500000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I6",
+       "quote": "500000"
+      }
+     },
+     "incomeValue": {
+      "value": 300000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J6",
+       "quote": "300000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-22",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-12-22"
+     }
+    },
+    "losses": [
+     {
+      "date": {
+       "value": "2024-10-05",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2024-10-05"
+       }
+      },
+      "amount": {
+       "value": 9200,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$9,200"
+       }
+      }
+     }
+    ]
+   },
+   "brokerComments": [
+    {
+     "value": "Application and schedule attached for Brightwater Dental.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Application and schedule attached for Brightwater Dental."
+     }
+    },
+    {
+     "value": "We have asked the current insurer for the claims history and will forward it when it arrives.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "We have asked the current insurer for the claims history and will forward it when it arrives."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:06:48.647Z"
+ },
+ "reader-4:832d5f6851e0640f6a40b0640020f0f74d9afe3415ad73ce6a1804d04d2ee279": {
+  "value": {
+   "businessName": {
+    "value": "Ironbridge Tool & Die Inc",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Ironbridge Tool & Die Inc"
+    }
+   },
+   "taxId": {
+    "value": "00-3829017",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-3829017"
+    }
+   },
+   "industry": {
+    "value": "light manufacturing",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "light manufacturing"
+    }
+   },
+   "industryClass": "light manufacturing",
+   "startDate": {
+    "value": "2027-03-01",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-03-01"
+    }
+   },
+   "statedTiv": {
+    "value": 9100000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$9,100,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "700 Industrial Pkwy, Lansing",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "700 Industrial Pkwy, Lansing"
+      }
+     },
+     "state": {
+      "value": "MI",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "MI"
+      }
+     },
+     "construction": {
+      "value": "masonry non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "masonry non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 1996,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "1996"
+      }
+     },
+     "areaSqFt": {
+      "value": 54000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "54000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 3600000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "3600000"
+      }
+     },
+     "contentsValue": {
+      "value": 2400000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "2400000"
+      }
+     },
+     "incomeValue": {
+      "value": 900000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "900000"
+      }
+     }
+    },
+    {
+     "id": "2",
+     "address": {
+      "value": "19 Depot Ave, Jackson",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B6",
+       "quote": "19 Depot Ave, Jackson"
+      }
+     },
+     "state": {
+      "value": "MI",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C6",
+       "quote": "MI"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D6",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1982,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E6",
+       "quote": "1982"
+      }
+     },
+     "areaSqFt": {
+      "value": 16000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F6",
+       "quote": "16000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G6",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1300000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H6",
+       "quote": "1300000"
+      }
+     },
+     "contentsValue": {
+      "value": 700000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I6",
+       "quote": "700000"
+      }
+     },
+     "incomeValue": {
+      "value": 200000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J6",
+       "quote": "200000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-11-30",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-11-30"
+     }
+    },
+    "losses": [
+     {
+      "date": {
+       "value": "2023-07-09",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2023-07-09"
+       }
+      },
+      "amount": {
+       "value": 42000,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$42,000"
+       }
+      }
+     },
+     {
+      "date": {
+       "value": "2025-01-22",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2025-01-22"
+       }
+      },
+      "amount": {
+       "value": 11800,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$11,800"
+       }
+      }
+     }
+    ]
+   },
+   "brokerComments": [
+    {
+     "value": "Submission for Ironbridge attached.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Submission for Ironbridge attached."
+     }
+    },
+    {
+     "value": "They took over the Jackson building last month, so some details for that site are still to follow.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "They took over the Jackson building last month, so some details for that site are still to follow."
+     }
+    },
+    {
+     "value": "The client has confirmed the Jackson building details.",
+     "source": {
+      "file": "broker-reply.txt",
+      "ref": "body",
+      "quote": "The client has confirmed the Jackson building details."
+     }
+    },
+    {
+     "value": "Updated schedule attached.",
+     "source": {
+      "file": "broker-reply.txt",
+      "ref": "body",
+      "quote": "Updated schedule attached."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:06:51.755Z"
+ },
+ "reader-4:36d711f856a6709fb7e3ac03a1aad6f1cc452ce665a8c664063b671bdcc207a6": {
+  "value": {
+   "businessName": {
+    "value": "Ironbridge Tool & Die Inc",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Ironbridge Tool & Die Inc"
+    }
+   },
+   "taxId": {
+    "value": "00-3829017",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-3829017"
+    }
+   },
+   "industry": {
+    "value": "light manufacturing",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "light manufacturing"
+    }
+   },
+   "industryClass": "light manufacturing",
+   "startDate": {
+    "value": "2027-03-01",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-03-01"
+    }
+   },
+   "statedTiv": {
+    "value": 9100000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$9,100,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "700 Industrial Pkwy, Lansing",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "700 Industrial Pkwy, Lansing"
+      }
+     },
+     "state": {
+      "value": "MI",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "MI"
+      }
+     },
+     "construction": {
+      "value": "masonry non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "masonry non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 1996,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "1996"
+      }
+     },
+     "areaSqFt": {
+      "value": 54000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "54000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 3600000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "3600000"
+      }
+     },
+     "contentsValue": {
+      "value": 2400000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "2400000"
+      }
+     },
+     "incomeValue": {
+      "value": 900000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "900000"
+      }
+     }
+    },
+    {
+     "id": "2",
+     "address": {
+      "value": "19 Depot Ave, Jackson",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B6",
+       "quote": "19 Depot Ave, Jackson"
+      }
+     },
+     "state": {
+      "value": "MI",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C6",
+       "quote": "MI"
+      }
+     },
+     "construction": null,
+     "yearBuilt": null,
+     "areaSqFt": {
+      "value": 16000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F6",
+       "quote": "16000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G6",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1300000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H6",
+       "quote": "1300000"
+      }
+     },
+     "contentsValue": {
+      "value": 700000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I6",
+       "quote": "700000"
+      }
+     },
+     "incomeValue": {
+      "value": 200000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J6",
+       "quote": "200000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-11-30",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-11-30"
+     }
+    },
+    "losses": [
+     {
+      "date": {
+       "value": "2023-07-09",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2023-07-09"
+       }
+      },
+      "amount": {
+       "value": 42000,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$42,000"
+       }
+      }
+     },
+     {
+      "date": {
+       "value": "2025-01-22",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2025-01-22"
+       }
+      },
+      "amount": {
+       "value": 11800,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$11,800"
+       }
+      }
+     }
+    ]
+   },
+   "brokerComments": [
+    {
+     "value": "They took over the Jackson building last month, so some details for that site are still to follow.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "They took over the Jackson building last month, so some details for that site are still to follow."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:07:12.606Z"
+ },
+ "reader-4:72413e4928fa30c59ba03623e85c2bdfdf42f587f14714928b9e8d64fe2d1925": {
+  "value": {
+   "businessName": {
+    "value": "Cedar Hollow Retail Group LLC",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Cedar Hollow Retail Group LLC"
+    }
+   },
+   "taxId": {
+    "value": "00-6602941",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-6602941"
+    }
+   },
+   "industry": {
+    "value": "retail",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "retail"
+    }
+   },
+   "industryClass": "retail",
+   "startDate": {
+    "value": "2027-02-20",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-02-20"
+    }
+   },
+   "statedTiv": {
+    "value": 9600000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$9,600,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "2300 Harding Pike, Nashville",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "2300 Harding Pike, Nashville"
+      }
+     },
+     "state": {
+      "value": "TN",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "TN"
+      }
+     },
+     "construction": {
+      "value": "masonry non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "masonry non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 2001,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "2001"
+      }
+     },
+     "areaSqFt": {
+      "value": 38000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "38000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 3700000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "3700000"
+      }
+     },
+     "contentsValue": {
+      "value": 1500000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "1500000"
+      }
+     },
+     "incomeValue": {
+      "value": 800000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "800000"
+      }
+     }
+    },
+    {
+     "id": "2",
+     "address": {
+      "value": "15 Market Sq, Franklin",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B6",
+       "quote": "15 Market Sq, Franklin"
+      }
+     },
+     "state": {
+      "value": "TN",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C6",
+       "quote": "TN"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D6",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1987,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E6",
+       "quote": "1987"
+      }
+     },
+     "areaSqFt": {
+      "value": 17000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F6",
+       "quote": "17000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G6",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1900000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H6",
+       "quote": "1900000"
+      }
+     },
+     "contentsValue": {
+      "value": 900000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I6",
+       "quote": "900000"
+      }
+     },
+     "incomeValue": {
+      "value": 450000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J6",
+       "quote": "450000"
+      }
+     }
+    },
+    {
+     "id": "3",
+     "address": {
+      "value": "640 Riverside Blvd, Clarksville",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B7",
+       "quote": "640 Riverside Blvd, Clarksville"
+      }
+     },
+     "state": {
+      "value": "TN",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C7",
+       "quote": "TN"
+      }
+     },
+     "construction": {
+      "value": "non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D7",
+       "quote": "non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 2010,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E7",
+       "quote": "2010"
+      }
+     },
+     "areaSqFt": {
+      "value": 14500,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F7",
+       "quote": "14500"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G7",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1250000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H7",
+       "quote": "1250000"
+      }
+     },
+     "contentsValue": {
+      "value": 600000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I7",
+       "quote": "600000"
+      }
+     },
+     "incomeValue": {
+      "value": 250000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J7",
+       "quote": "250000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-01",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-12-01"
+     }
+    },
+    "losses": []
+   },
+   "brokerComments": [
+    {
+     "value": "Total insured value is $9.6 million.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Total insured value is $9.6 million."
+     }
+    },
+    {
+     "value": "The schedule was updated by the client last week.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "The schedule was updated by the client last week."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:07:13.469Z"
+ },
+ "reader-4:eefeed55f203f5f1530a7655ff1c673aedd87305b521419b0de359f6bb508d7b": {
+  "value": {
+   "businessName": {
+    "value": "Cedar Hollow Retail Group LLC",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Cedar Hollow Retail Group LLC"
+    }
+   },
+   "taxId": {
+    "value": "00-6602941",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-6602941"
+    }
+   },
+   "industry": {
+    "value": "retail",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "retail"
+    }
+   },
+   "industryClass": "retail",
+   "startDate": {
+    "value": "2027-02-20",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-02-20"
+    }
+   },
+   "statedTiv": {
+    "value": 11350000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$11,350,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "2300 Harding Pike, Nashville",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "2300 Harding Pike, Nashville"
+      }
+     },
+     "state": {
+      "value": "TN",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "TN"
+      }
+     },
+     "construction": {
+      "value": "masonry non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "masonry non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 2001,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "2001"
+      }
+     },
+     "areaSqFt": {
+      "value": 38000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "38000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 3700000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "3700000"
+      }
+     },
+     "contentsValue": {
+      "value": 1500000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "1500000"
+      }
+     },
+     "incomeValue": {
+      "value": 800000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "800000"
+      }
+     }
+    },
+    {
+     "id": "2",
+     "address": {
+      "value": "15 Market Sq, Franklin",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B6",
+       "quote": "15 Market Sq, Franklin"
+      }
+     },
+     "state": {
+      "value": "TN",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C6",
+       "quote": "TN"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D6",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1987,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E6",
+       "quote": "1987"
+      }
+     },
+     "areaSqFt": {
+      "value": 17000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F6",
+       "quote": "17000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G6",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1900000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H6",
+       "quote": "1900000"
+      }
+     },
+     "contentsValue": {
+      "value": 900000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I6",
+       "quote": "900000"
+      }
+     },
+     "incomeValue": {
+      "value": 450000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J6",
+       "quote": "450000"
+      }
+     }
+    },
+    {
+     "id": "3",
+     "address": {
+      "value": "640 Riverside Blvd, Clarksville",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B7",
+       "quote": "640 Riverside Blvd, Clarksville"
+      }
+     },
+     "state": {
+      "value": "TN",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C7",
+       "quote": "TN"
+      }
+     },
+     "construction": {
+      "value": "non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D7",
+       "quote": "non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 2010,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E7",
+       "quote": "2010"
+      }
+     },
+     "areaSqFt": {
+      "value": 14500,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F7",
+       "quote": "14500"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G7",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1250000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H7",
+       "quote": "1250000"
+      }
+     },
+     "contentsValue": {
+      "value": 600000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I7",
+       "quote": "600000"
+      }
+     },
+     "incomeValue": {
+      "value": 250000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J7",
+       "quote": "250000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-01",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-12-01"
+     }
+    },
+    "losses": []
+   },
+   "brokerComments": [
+    {
+     "value": "The schedule is right.",
+     "source": {
+      "file": "broker-reply.txt",
+      "ref": "body",
+      "quote": "The schedule is right."
+     }
+    },
+    {
+     "value": "The application missed the Clarksville store changes.",
+     "source": {
+      "file": "broker-reply.txt",
+      "ref": "body",
+      "quote": "The application missed the Clarksville store changes."
+     }
+    },
+    {
+     "value": "Corrected application attached.",
+     "source": {
+      "file": "broker-reply.txt",
+      "ref": "body",
+      "quote": "Corrected application attached."
+     }
+    },
+    {
+     "value": "Attached is the Cedar Hollow submission.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Attached is the Cedar Hollow submission."
+     }
+    },
+    {
+     "value": "Total insured value is $9.6 million.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Total insured value is $9.6 million."
+     }
+    },
+    {
+     "value": "The schedule was updated by the client last week.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "The schedule was updated by the client last week."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:07:22.307Z"
+ },
+ "reader-4:c1ed4fb0e8acd26086d0d380849b752f28706a10764a3ac0c7d73ed952a3c810": {
+  "value": {
+   "businessName": {
+    "value": "Lakeshore Logistics Corp",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Lakeshore Logistics Corp"
+    }
+   },
+   "taxId": {
+    "value": "00-7194453",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-7194453"
+    }
+   },
+   "industry": {
+    "value": "wholesale distribution",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "wholesale distribution"
+    }
+   },
+   "industryClass": "wholesale distribution",
+   "startDate": {
+    "value": "2027-03-15",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-03-15"
+    }
+   },
+   "statedTiv": {
+    "value": 27500000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$27,500,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "5100 Lakeshore Freight Rd, Joliet",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "5100 Lakeshore Freight Rd, Joliet"
+      }
+     },
+     "state": {
+      "value": "IL",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "IL"
+      }
+     },
+     "construction": {
+      "value": "masonry non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "masonry non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 2012,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "2012"
+      }
+     },
+     "areaSqFt": {
+      "value": 210000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "210000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 11000000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "11000000"
+      }
+     },
+     "contentsValue": {
+      "value": 5500000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "5500000"
+      }
+     },
+     "incomeValue": {
+      "value": 2000000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "2000000"
+      }
+     }
+    },
+    {
+     "id": "2",
+     "address": {
+      "value": "830 Tollway Ct, Rockford",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B6",
+       "quote": "830 Tollway Ct, Rockford"
+      }
+     },
+     "state": {
+      "value": "IL",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C6",
+       "quote": "IL"
+      }
+     },
+     "construction": {
+      "value": "non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D6",
+       "quote": "non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 2008,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E6",
+       "quote": "2008"
+      }
+     },
+     "areaSqFt": {
+      "value": 96000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F6",
+       "quote": "96000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G6",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 5200000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H6",
+       "quote": "5200000"
+      }
+     },
+     "contentsValue": {
+      "value": 2900000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I6",
+       "quote": "2900000"
+      }
+     },
+     "incomeValue": {
+      "value": 900000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J6",
+       "quote": "900000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-15",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-12-15"
+     }
+    },
+    "losses": [
+     {
+      "date": {
+       "value": "2022-11-03",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2022-11-03"
+       }
+      },
+      "amount": {
+       "value": 64000,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$64,000"
+       }
+      }
+     }
+    ]
+   },
+   "brokerComments": [
+    {
+     "value": "The client is moving from another insurer because of service, not price.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "The client is moving from another insurer because of service, not price."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:07:25.815Z"
+ },
+ "reader-4:63420f5cd8afa290fbf1712cf1dc71d88a79751ada14cb793beb3ee596521773": {
+  "value": {
+   "businessName": {
+    "value": "Pine Hollow Millwork Inc",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Pine Hollow Millwork Inc"
+    }
+   },
+   "taxId": {
+    "value": "00-9031178",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-9031178"
+    }
+   },
+   "industry": {
+    "value": "woodworking",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "woodworking"
+    }
+   },
+   "industryClass": "woodworking",
+   "startDate": {
+    "value": "2027-02-10",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-02-10"
+    }
+   },
+   "statedTiv": {
+    "value": 7300000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$7,300,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "3400 Sawgrass Mill Rd, Ocala",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "3400 Sawgrass Mill Rd, Ocala"
+      }
+     },
+     "state": {
+      "value": "FL",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "FL"
+      }
+     },
+     "construction": {
+      "value": "frame",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "frame"
+      }
+     },
+     "yearBuilt": {
+      "value": 1964,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "1964"
+      }
+     },
+     "areaSqFt": {
+      "value": 47000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "47000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 4100000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "4100000"
+      }
+     },
+     "contentsValue": {
+      "value": 2300000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "2300000"
+      }
+     },
+     "incomeValue": {
+      "value": 900000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "900000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-05",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-12-05"
+     }
+    },
+    "losses": [
+     {
+      "date": {
+       "value": "2024-06-11",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2024-06-11"
+       }
+      },
+      "amount": {
+       "value": 36000,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$36,000"
+       }
+      }
+     }
+    ]
+   },
+   "brokerComments": [
+    {
+     "value": "Dust collection was replaced in 2023 and the owners are happy to arrange a site visit.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Dust collection was replaced in 2023 and the owners are happy to arrange a site visit."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:07:49.415Z"
+ },
+ "reader-4:59aa64e4006b95338ed7a23170927bf03f3584bfef8c6441d21ffb48c185e61b": {
+  "value": {
+   "businessName": {
+    "value": "Summit Ridge Properties LP",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Summit Ridge Properties LP"
+    }
+   },
+   "taxId": {
+    "value": "00-2087765",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-2087765"
+    }
+   },
+   "industry": {
+    "value": "building owner",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "building owner"
+    }
+   },
+   "industryClass": "building owner",
+   "startDate": {
+    "value": "2027-04-01",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-04-01"
+    }
+   },
+   "statedTiv": {
+    "value": 63000000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$63,000,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "1 Summit Ridge Plaza, Atlanta",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "1 Summit Ridge Plaza, Atlanta"
+      }
+     },
+     "state": {
+      "value": "GA",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "GA"
+      }
+     },
+     "construction": {
+      "value": "fire resistive",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "fire resistive"
+      }
+     },
+     "yearBuilt": {
+      "value": 2015,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "2015"
+      }
+     },
+     "areaSqFt": {
+      "value": 240000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "240000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 31000000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "31000000"
+      }
+     },
+     "contentsValue": {
+      "value": 1000000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "1000000"
+      }
+     },
+     "incomeValue": {
+      "value": 4500000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "4500000"
+      }
+     }
+    },
+    {
+     "id": "2",
+     "address": {
+      "value": "77 Perimeter Way, Dunwoody",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B6",
+       "quote": "77 Perimeter Way, Dunwoody"
+      }
+     },
+     "state": {
+      "value": "GA",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C6",
+       "quote": "GA"
+      }
+     },
+     "construction": {
+      "value": "modified fire resistive",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D6",
+       "quote": "modified fire resistive"
+      }
+     },
+     "yearBuilt": {
+      "value": 2004,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E6",
+       "quote": "2004"
+      }
+     },
+     "areaSqFt": {
+      "value": 118000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F6",
+       "quote": "118000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G6",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 14000000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H6",
+       "quote": "14000000"
+      }
+     },
+     "contentsValue": {
+      "value": 500000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I6",
+       "quote": "500000"
+      }
+     },
+     "incomeValue": {
+      "value": 2000000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J6",
+       "quote": "2000000"
+      }
+     }
+    },
+    {
+     "id": "3",
+     "address": {
+      "value": "290 Canton St, Roswell",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B7",
+       "quote": "290 Canton St, Roswell"
+      }
+     },
+     "state": {
+      "value": "GA",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C7",
+       "quote": "GA"
+      }
+     },
+     "construction": {
+      "value": "masonry non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D7",
+       "quote": "masonry non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 1999,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E7",
+       "quote": "1999"
+      }
+     },
+     "areaSqFt": {
+      "value": 82000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F7",
+       "quote": "82000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G7",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 8500000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H7",
+       "quote": "8500000"
+      }
+     },
+     "contentsValue": {
+      "value": 300000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I7",
+       "quote": "300000"
+      }
+     },
+     "incomeValue": {
+      "value": 1200000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J7",
+       "quote": "1200000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-12",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-12-12"
+     }
+    },
+    "losses": [
+     {
+      "date": {
+       "value": "2023-02-14",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2023-02-14"
+       }
+      },
+      "amount": {
+       "value": 88000,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$88,000"
+       }
+      }
+     },
+     {
+      "date": {
+       "value": "2025-08-30",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2025-08-30"
+       }
+      },
+      "amount": {
+       "value": 23400,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$23,400"
+       }
+      }
+     }
+    ]
+   },
+   "brokerComments": [
+    {
+     "value": "All three buildings are over 90% occupied.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "All three buildings are over 90% occupied."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:07:51.283Z"
+ },
+ "reader-4:8b2ec76bc373d603ef2ebf856c4575741ed32af1e656cd549822e2cb9e615a2d": {
+  "value": {
+   "businessName": {
+    "value": "Redwood Circuit Assembly Inc",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Redwood Circuit Assembly Inc"
+    }
+   },
+   "taxId": {
+    "value": "00-8253314",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-8253314"
+    }
+   },
+   "industry": {
+    "value": "light manufacturing",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "light manufacturing"
+    }
+   },
+   "industryClass": "light manufacturing",
+   "startDate": {
+    "value": "2027-03-10",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-03-10"
+    }
+   },
+   "statedTiv": {
+    "value": 10000000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$10,000,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "6100 Circuit Loop, Round Rock",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "6100 Circuit Loop, Round Rock"
+      }
+     },
+     "state": {
+      "value": "TX",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "TX"
+      }
+     },
+     "construction": {
+      "value": "non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 2014,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "2014"
+      }
+     },
+     "areaSqFt": {
+      "value": 58000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "58000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 5400000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "5400000"
+      }
+     },
+     "contentsValue": {
+      "value": 3300000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "3300000"
+      }
+     },
+     "incomeValue": {
+      "value": 1300000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "1300000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-20",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-12-20"
+     }
+    },
+    "losses": [
+     {
+      "date": {
+       "value": "2022-08-08",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2022-08-08"
+       }
+      },
+      "amount": {
+       "value": 27000,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$27,000"
+       }
+      }
+     },
+     {
+      "date": {
+       "value": "2025-05-19",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2025-05-19"
+       }
+      },
+      "amount": {
+       "value": 74000,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$74,000"
+       }
+      }
+     }
+    ]
+   },
+   "brokerComments": [
+    {
+     "value": "Redwood Circuit submission attached.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Redwood Circuit submission attached."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:09:26.021Z"
+ },
+ "reader-4:11f57a1e841b0e10298fe4454bca965919ecf91a720afee58e51a1984e0b09c2": {
+  "value": {
+   "businessName": {
+    "value": "Maple Fork Packaging Supply, L.L.C.",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Maple Fork Packaging Supply, L.L.C."
+    }
+   },
+   "taxId": {
+    "value": "00-4418820",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-4418820"
+    }
+   },
+   "industry": {
+    "value": "wholesale distribution",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "wholesale distribution"
+    }
+   },
+   "industryClass": "wholesale distribution",
+   "startDate": {
+    "value": "2027-02-01",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-02-01"
+    }
+   },
+   "statedTiv": {
+    "value": 8400000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$8,400,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "410 Commerce Park Dr, Dayton",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "410 Commerce Park Dr, Dayton"
+      }
+     },
+     "state": {
+      "value": "OH",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "OH"
+      }
+     },
+     "construction": {
+      "value": "masonry non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "masonry non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 1998,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "1998"
+      }
+     },
+     "areaSqFt": {
+      "value": 62000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "62000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 3900000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "3900000"
+      }
+     },
+     "contentsValue": {
+      "value": 1800000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "1800000"
+      }
+     },
+     "incomeValue": {
+      "value": 700000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "700000"
+      }
+     }
+    },
+    {
+     "id": "2",
+     "address": {
+      "value": "88 Foundry St, Springfield",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B6",
+       "quote": "88 Foundry St, Springfield"
+      }
+     },
+     "state": {
+      "value": "OH",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C6",
+       "quote": "OH"
+      }
+     },
+     "construction": {
+      "value": "non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D6",
+       "quote": "non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 2006,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E6",
+       "quote": "2006"
+      }
+     },
+     "areaSqFt": {
+      "value": 21000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F6",
+       "quote": "21000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G6",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1200000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H6",
+       "quote": "1200000"
+      }
+     },
+     "contentsValue": {
+      "value": 600000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I6",
+       "quote": "600000"
+      }
+     },
+     "incomeValue": {
+      "value": 200000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J6",
+       "quote": "200000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-10",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-12-10"
+     }
+    },
+    "losses": [
+     {
+      "date": {
+       "value": "2024-03-18",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2024-03-18"
+       }
+      },
+      "amount": {
+       "value": 18500,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$18,500"
+       }
+      }
+     }
+    ]
+   },
+   "brokerComments": [
+    {
+     "value": "We have been asked to look for terms for Maple Fork Packaging.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "We have been asked to look for terms for Maple Fork Packaging."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:09:26.501Z"
+ },
+ "reader-4:a6968a3ec09f1f6c88e980a1ead39682bc9ed0c0ddcc441e47268de3f658ecf7": {
+  "value": {
+   "businessName": {
+    "value": "Granite Peak Hospitality LLC",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Granite Peak Hospitality LLC"
+    }
+   },
+   "taxId": {
+    "value": "00-1546609",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-1546609"
+    }
+   },
+   "industry": {
+    "value": "hospitality",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "hospitality"
+    }
+   },
+   "industryClass": "hospitality",
+   "startDate": {
+    "value": "2027-03-01",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-03-01"
+    }
+   },
+   "statedTiv": {
+    "value": 18900000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$18,900,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "900 Blue Ridge Pkwy, Asheville",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "900 Blue Ridge Pkwy, Asheville"
+      }
+     },
+     "state": {
+      "value": "NC",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "NC"
+      }
+     },
+     "construction": {
+      "value": "masonry non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "masonry non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 2003,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "2003"
+      }
+     },
+     "areaSqFt": {
+      "value": 92000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "92000"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 14200000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "14200000"
+      }
+     },
+     "contentsValue": {
+      "value": 2100000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "2100000"
+      }
+     },
+     "incomeValue": {
+      "value": 2600000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "2600000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-18",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-12-18"
+     }
+    },
+    "losses": [
+     {
+      "date": {
+       "value": "2019-05-02",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2019-05-02"
+       }
+      },
+      "amount": {
+       "value": 95000,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$95,000"
+       }
+      }
+     },
+     {
+      "date": {
+       "value": "2022-02-17",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2022-02-17"
+       }
+      },
+      "amount": {
+       "value": 31000,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$31,000"
+       }
+      }
+     },
+     {
+      "date": {
+       "value": "2023-09-28",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2023-09-28"
+       }
+      },
+      "amount": {
+       "value": 285000,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$285,000"
+       }
+      }
+     },
+     {
+      "date": {
+       "value": "2024-12-06",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2024-12-06"
+       }
+      },
+      "amount": {
+       "value": 54500,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$54,500"
+       }
+      }
+     },
+     {
+      "date": {
+       "value": "2026-04-21",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2026-04-21"
+       }
+      },
+      "amount": {
+       "value": 41500,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$41,500"
+       }
+      }
+     }
+    ]
+   },
+   "brokerComments": [
+    {
+     "value": "The large 2023 loss was a burst pipe, and the plumbing on that floor has since been replaced.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "The large 2023 loss was a burst pipe, and the plumbing on that floor has since been replaced."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:09:51.462Z"
+ },
+ "writer-7:8cdc523df155b5a8a8ee04cb731432fe165b96dc48e8bc18293b1114cf6ee52c": {
+  "value": {
+   "summary": "Brightwater Dental Partners PC operates professional offices and seeks property insurance starting February 15, 2027. The total insured value across two locations is $6,200,000.",
+   "points": [
+    {
+     "text": "The claims history is currently missing, requiring a hold and underwriter authority.",
+     "evidence": [
+      "M1",
+      "F-recommendation"
+     ]
+    },
+    {
+     "text": "Location 1 is a joisted masonry building built in 1989 with 18,000 square feet and fully sprinklered, with a total insured value of $4,200,000.",
+     "evidence": [
+      "L-1"
+     ]
+    },
+    {
+     "text": "Location 2 is a joisted masonry building built in 1994 with 9,500 square feet, no sprinklers, and a total insured value of $2,000,000.",
+     "evidence": [
+      "L-2"
+     ]
+    },
+    {
+     "text": "The total insured value of $6,200,000 matches between the application and the schedule.",
+     "evidence": [
+      "F-tiv"
+     ]
+    }
+   ],
+   "brokerEmail": {
+    "subject": "Pending information for Brightwater Dental Partners PC",
+    "body": "Hello,\n\nWe are reviewing your submission for Brightwater Dental Partners PC.\n\n- The claims history is missing.\n\nCan you please provide the claims history?\n\nThank you,"
+   }
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:14:03.343Z"
+ },
+ "writer-7:fd555a64a936478116cd84f0b5088bdf26591183b4d1e3003d2be59b4630bd92": {
+  "value": {
+   "summary": "Maple Fork Packaging Supply LLC is a wholesale distribution business seeking property insurance starting February 1, 2027. The total insured value is $8,400,000 across two commercial locations.",
+   "points": [
+    {
+     "text": "The total insured value of $8,400,000 is consistent between the application and the property schedule.",
+     "evidence": [
+      "F-tiv"
+     ]
+    },
+    {
+     "text": "Location 1 is a masonry non-combustible building built in 1998 with full sprinkler protection and a location total of $6,400,000.",
+     "evidence": [
+      "L-1"
+     ]
+    },
+    {
+     "text": "Location 2 is a non-combustible building built in 2006 with full sprinkler protection and a location total of $2,000,000.",
+     "evidence": [
+      "L-2"
+     ]
+    },
+    {
+     "text": "Loss history shows a single claim of $18,500 from March 18, 2024.",
+     "evidence": [
+      "F-claims"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:14:03.672Z"
+ },
+ "writer-7:db999753ea100cbcc83283c4c23aa5b7544f3c4d9609bb5ba38ff268f80e7273": {
+  "value": {
+   "summary": "Brightwater Dental Partners PC operates professional offices and seeks property insurance starting February 15, 2027. The total insured value is $6,200,000 across two locations.",
+   "points": [
+    {
+     "text": "The total insured value of $6,200,000 matches between the application and the schedule.",
+     "evidence": [
+      "F-tiv"
+     ]
+    },
+    {
+     "text": "Location 1 is a joisted masonry building built in 1989 with 18,000 square feet and sprinklers.",
+     "evidence": [
+      "L-1"
+     ]
+    },
+    {
+     "text": "Location 2 is a joisted masonry building built in 1994 with 9,500 square feet and no sprinklers.",
+     "evidence": [
+      "L-2"
+     ]
+    },
+    {
+     "text": "There is one claim listed from October 5, 2024, in the amount of $9,200.",
+     "evidence": [
+      "F-claims"
+     ]
+    },
+    {
+     "text": "The broker says they have asked the current insurer for the claims history and will forward it when it arrives.",
+     "evidence": [
+      "B2"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:14:04.435Z"
+ },
+ "writer-7:a7f528e02ce894abf360b3889e069162d36e6f5b11e2f93f4d66d1d3b685c864": {
+  "value": {
+   "summary": "Ironbridge Tool & Die Inc. is a light manufacturing business seeking property insurance for two locations starting March 1, 2027. The total insured value across both locations is $9,100,000.",
+   "points": [
+    {
+     "text": "The business operates from two locations with sprinkler systems installed at both sites.",
+     "evidence": [
+      "L-1",
+      "L-2"
+     ]
+    },
+    {
+     "text": "There are two prior claims totaling $53,800 on record.",
+     "evidence": [
+      "F-claims"
+     ]
+    },
+    {
+     "text": "The total insured value of $9,100,000 matches between the application and the schedule.",
+     "evidence": [
+      "F-tiv"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:14:04.788Z"
+ },
+ "writer-7:f307ce43169f0d74b91101a062b24520513b0ea78ed4cc238fcd8c86f70170fb": {
+  "value": {
+   "summary": "Cedar Hollow Retail Group LLC operates as a retail business seeking commercial property insurance starting February 20, 2027. The total insured value is $11,350,000 across three locations.",
+   "points": [
+    {
+     "text": "The rules recommend a quote with senior underwriter authority.",
+     "evidence": [
+      "F-recommendation"
+     ]
+    },
+    {
+     "text": "There are no reported claims as of December 1, 2026.",
+     "evidence": [
+      "F-claims"
+     ]
+    },
+    {
+     "text": "The total insured value is $11,350,000 according to both the application and the schedule.",
+     "evidence": [
+      "F-tiv"
+     ]
+    },
+    {
+     "text": "The business operates three locations with sprinkler systems, built between 1987 and 2010.",
+     "evidence": [
+      "L-1",
+      "L-2",
+      "L-3"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:14:06.053Z"
+ },
+ "writer-7:9b52748a13ae5134e535948f937ac076475c10cb9732ee5224e8b20d9c62cef7": {
+  "value": {
+   "summary": "Lakeshore Logistics Corp operates in wholesale distribution and seeks property coverage for two commercial locations with a requested start date of March 15, 2027. The total insured value across both locations is $27,500,000.",
+   "points": [
+    {
+     "text": "The total insured value of $27,500,000 is consistent between the application and the property schedule.",
+     "evidence": [
+      "F-tiv"
+     ]
+    },
+    {
+     "text": "Both locations feature modern non-combustible or masonry non-combustible construction with full sprinkler systems.",
+     "evidence": [
+      "L-1",
+      "L-2"
+     ]
+    },
+    {
+     "text": "The loss history shows a single claim of $64,000 from November 2022.",
+     "evidence": [
+      "F-claims"
+     ]
+    },
+    {
+     "text": "The broker says the client is moving from another insurer due to service rather than price.",
+     "evidence": [
+      "B1"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:14:07.509Z"
+ },
+ "writer-7:4c87bda446e339ee2de43d4f34aa2e72b53562c14530ffd1834c2885c02707b1": {
+  "value": {
+   "summary": "Summit Ridge Properties LP is a building owner seeking property insurance for three commercial locations starting April 1, 2027. The total insured value is $63,000,000.",
+   "points": [
+    {
+     "text": "All three locations are equipped with fire sprinklers and maintain an occupancy rate of over 90 percent.",
+     "evidence": [
+      "L-1",
+      "L-2",
+      "L-3",
+      "B1"
+     ]
+    },
+    {
+     "text": "The applicant has two prior claims totaling $111,400.",
+     "evidence": [
+      "F-claims"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:14:08.777Z"
+ },
+ "writer-7:c4ac64a5ccde883c8034ea256c1ceabac8c303b9f9f17ff5ca6698bb1c1bfd63": {
+  "value": {
+   "summary": "Cedar Hollow Retail Group LLC is a retail business seeking property insurance starting February 20, 2027. The application requests coverage for three locations.",
+   "points": [
+    {
+     "text": "The total insured value on the application is $9,600,000, but the schedule adds up to $11,350,000.",
+     "evidence": [
+      "F-tiv",
+      "C1"
+     ]
+    },
+    {
+     "text": "There are no reported claims.",
+     "evidence": [
+      "F-claims"
+     ]
+    }
+   ],
+   "brokerEmail": {
+    "subject": "Inquiry regarding Total Insured Value",
+    "body": "Hello,\n\nThe application says the total insured value is $9,600,000, but the schedule adds up to $11,350,000. Which amount is right?\n\nThank you,"
+   }
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:14:08.794Z"
+ },
+ "writer-7:21144eeb6e9301dc66830c6648a7c73d7322598881ad0870801d860dacad1758": {
+  "value": {
+   "summary": "Ironbridge Tool & Die Inc. is a light manufacturing business seeking insurance starting March 1, 2027, for a total insured value of $9,100,000 across two locations. The underwriting recommendation is to hold, requiring underwriter authority.",
+   "points": [
+    {
+     "text": "The second location is missing both construction type and year built details.",
+     "evidence": [
+      "M1",
+      "M2",
+      "L-2"
+     ]
+    },
+    {
+     "text": "The business has a history of two prior claims totaling $53,800.",
+     "evidence": [
+      "F-claims"
+     ]
+    },
+    {
+     "text": "The broker states that they took over the Jackson building last month, which explains why some details are still to follow.",
+     "evidence": [
+      "B1"
+     ]
+    }
+   ],
+   "brokerEmail": {
+    "subject": "Missing Information for Ironbridge Tool & Die Inc.",
+    "body": "Hello,\n\n- What is the construction type for the Jackson location?\n- What is the year built for the Jackson location?\n\nThank you,"
+   }
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:14:08.798Z"
+ },
+ "writer-7:90433d67307e302d08c666a892a02922b3f48d9c9d859b90f04aa04a52a15d20": {
+  "value": {
+   "summary": "Pine Hollow Millwork Inc. operates in the woodworking industry and seeks coverage starting February 10, 2027. The total insured value is $7,300,000 for a single location.",
+   "points": [
+    {
+     "text": "The location features frame construction and was built in 1964, and the woodworking industry, the state of Florida, and the frame construction type are not in the guide.",
+     "evidence": [
+      "L-1",
+      "G1",
+      "G2",
+      "G3",
+      "G4"
+     ]
+    },
+    {
+     "text": "The broker says dust collection was replaced in 2023 and the owners are happy to arrange a site visit.",
+     "evidence": [
+      "B1"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:14:10.056Z"
+ },
+ "writer-7:8431b210532becd0347c408b95a4f29eff18e18f745b1c5233511acedf85cc82": {
+  "value": {
+   "summary": "Maple Fork Packaging Supply, L.L.C. is a wholesale distribution business seeking property and casualty insurance starting February 1, 2027. The total insured value across two locations is $8,400,000.",
+   "points": [
+    {
+     "text": "The total insured value is consistent between the application and the schedule at $8,400,000.",
+     "evidence": [
+      "F-tiv"
+     ]
+    },
+    {
+     "text": "The business operates two sprinklered commercial locations built in 1998 and 2006 with masonry non-combustible and non-combustible construction.",
+     "evidence": [
+      "L-1",
+      "L-2"
+     ]
+    },
+    {
+     "text": "Loss history shows one claim totaling $18,500 from March 2024.",
+     "evidence": [
+      "F-claims"
+     ]
+    },
+    {
+     "text": "The broker says they were asked to look for terms for the business.",
+     "evidence": [
+      "B1"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:14:10.482Z"
+ },
+ "writer-7:0e19c080e916450c370865bace9bb89ee424de3f80daf8f1a82189e5a8494864": {
+  "value": {
+   "summary": "Redwood Circuit Assembly Inc. operates in light manufacturing and seeks property insurance starting March 10, 2027. The total insured value is $10,000,000 for a single location.",
+   "points": [
+    {
+     "text": "The business operates out of a non-combustible building built in 2014 with sprinklers installed.",
+     "evidence": [
+      "L-1"
+     ]
+    },
+    {
+     "text": "The total insured value of $10,000,000 matches between the application and the schedule.",
+     "evidence": [
+      "F-tiv"
+     ]
+    },
+    {
+     "text": "There are two listed claims totaling $101,000 from August 2022 and May 2025.",
+     "evidence": [
+      "F-claims"
+     ]
+    },
+    {
+     "text": "The broker says the submission is attached.",
+     "evidence": [
+      "B1"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:14:11.549Z"
+ },
+ "writer-7:a05409adbb9277423c20dfc541b0dca659e37886ea53ed422ae3aab7371a9164": {
+  "value": {
+   "summary": "Granite Peak Hospitality LLC operates in the hospitality industry and seeks property coverage starting March 1, 2027. The total insured value is $18,900,000 for a masonry non-combustible building with sprinklers in Asheville.",
+   "points": [
+    {
+     "text": "The applicant has experienced four claims in five years, totaling $412,000 in losses.",
+     "evidence": [
+      "G1",
+      "G2",
+      "F-claims"
+     ]
+    },
+    {
+     "text": "The largest loss was $285,000, and the broker says the plumbing on that floor has since been replaced.",
+     "evidence": [
+      "G3",
+      "B1",
+      "F-claims"
+     ]
+    },
+    {
+     "text": "The rules require a referral to a senior underwriter.",
+     "evidence": [
+      "F-recommendation"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T01:14:13.357Z"
+ }
+}

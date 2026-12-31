@@ -1,6 +1,7 @@
 {
-  "readerVersion": "reader-2",
+  "readerVersion": "reader-4",
   "model": "gemini-3.5-flash-lite",
+  "total": 29,
   "skipped": [],
   "extraction": {
     "businessName": {
@@ -27,6 +28,7 @@
         "quote": "wholesale distribution"
       }
     },
+    "industryClass": "wholesale distribution",
     "startDate": {
       "value": "2027-02-01",
       "source": {
@@ -43,6 +45,7 @@
         "quote": "$8,400,000"
       }
     },
+    "scheduleUnit": null,
     "locations": [
       {
         "id": "1",

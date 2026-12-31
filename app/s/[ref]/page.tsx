@@ -1,0 +1,208 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ActionForm, DecisionForm } from "@/components/forms";
+import { Processing } from "@/components/processing";
+import { Review, Value } from "@/components/review";
+import { confirmTiv, decide, duplicateChecked as saveDuplicateCheck, readAgain, sampleReply, sendRequest, sendToUnderwriter, uploadReply } from "@/lib/actions";
+import { roleNames } from "@/lib/guide";
+import { deciderRank, people, personById, type Person } from "@/lib/people";
+import { canQuote } from "@/lib/rules";
+import { getSession, getSubmissions } from "@/lib/session";
+import { listFiles, loadDocuments, statusNames, type Submission } from "@/lib/store";
+import { buildFields, moment, usd, type DocView } from "@/lib/view";
+import { blockers, goesAgainst, hasSampleReply, reasons } from "@/lib/workflow";
+
+type Props = { params: Promise<{ ref: string }> };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return { title: (await params).ref };
+}
+
+const recommendationNames = { quote: "Quote", refer: "Refer", hold: "Wait for the broker" };
+
+export default async function SubmissionPage({ params }: Props) {
+  const { ref } = await params;
+  const { db, person } = await getSession();
+  const s = (await getSubmissions()).find((x) => x.ref === ref);
+  if (!s) notFound();
+  const d = s.data;
+  const head = (
+    <div className="page-head">
+      <div>
+        <h1>{d.facts?.businessName ?? d.title}</h1>
+        <p className="hint">{s.ref}{d.broker.firm && ` from ${d.broker.contact}, ${d.broker.firm}`}</p>
+      </div>
+      <div className="head-side">
+        <span className={`status ${s.status}`}>{statusNames[s.status]}</span>
+        <Link href={`/s/${s.ref}/record`}>See the record</Link>
+      </div>
+    </div>
+  );
+  const readAgainForm = <ActionForm action={readAgain} hidden={{ ref }} button="Read the files again" kind="plain" />;
+  if (s.status === "queued") return <>{head}<Processing refName={ref} /></>;
+  if (!d.extraction || !d.assessment || s.status === "failed")
+    return <>{head}<section className="panel"><h2>The files could not be read</h2><p>{d.error}</p>{person.job === "assistant" && readAgainForm}</section></>;
+
+  const a = d.assessment;
+  const f = buildFields(s);
+  const docs: DocView[] = (await loadDocuments(db, s.id)).map(({ fileId, name, kind, passages }) => ({ fileId, name, kind, passages: kind === "pdf" ? [] : passages }));
+  const all = [f.tiv, ...(f.unit ? [f.unit] : []), ...f.business, ...f.locations.flatMap((l) => [l.address, l.state, ...l.details.map((x) => x.field), ...l.values]), ...(f.claims ? [f.claims.asOf, ...f.claims.losses.flatMap((x) => [x.date, x.amount])] : []), ...f.comments.map((c) => c.field)];
+  const checking = person.job === "assistant" && s.status === "review";
+  const byEvidence = new Map(d.evidence!.map((e) => [e.id, e.text]));
+
+  return (
+    <>
+      {head}
+      <Review docs={docs} fields={all} canEdit={checking} refName={ref} first={f.tiv.path}>
+        <section className={`panel tiv ${a.tiv === null ? "disputed" : ""}`}>
+          <h2>Total insured value</h2>
+          <p className="figure">{a.tiv === null ? "Not agreed" : usd(a.tiv)}</p>
+          <dl className="pair">
+            <div><dt>Application says</dt><dd><Value field={f.tiv} /></dd></div>
+            <div><dt>Schedule adds up to</dt><dd>{usd(a.scheduleTiv)}</dd></div>
+            {f.unit && <div><dt>Schedule is in</dt><dd><Value field={f.unit} /></dd></div>}
+          </dl>
+          {d.tivConfirmed ? <p className="ok">Checked by {d.tivConfirmed.by}, {moment(d.tivConfirmed.at)}</p>
+            : checking && a.tiv !== null && <ActionForm action={confirmTiv} hidden={{ ref }} button="I have checked this value" />}
+        </section>
+
+        <Findings s={s} checking={checking} />
+
+        <section className="panel">
+          <h2>Recommendation</h2>
+          <p className={`recommend ${a.recommendation}`}>{recommendationNames[a.recommendation]}</p>
+          <p className="hint">{a.requiredRole ? `Needs ${a.requiredRole === "cuo" ? "the" : a.requiredRole === "senior" ? "a" : "an"} ${roleNames[a.requiredRole]}.` : "Who can decide depends on the agreed insured value."} Set by guide {a.guideVersion}, not by AI.</p>
+          <p>{d.brief!.summary}</p>
+          <ul className="points">
+            {d.brief!.points.map((p, i) => (
+              <li key={i}>{p.text}
+                <details><summary>Why it says this</summary><ul>{p.evidence.map((id) => <li key={id}>{byEvidence.get(id) ?? "Unknown evidence"}</li>)}</ul></details>
+              </li>
+            ))}
+          </ul>
+          {d.briefProblems!.length > 0 && <div className="warn-box"><strong>Check this summary before relying on it</strong><ul>{d.briefProblems!.map((p) => <li key={p}>{p}</li>)}</ul></div>}
+          <p className="hint">{d.writeRun!.model === "none" ? "Summary put together from the rules, without AI." : `Summary written by AI (${d.writeRun!.model}).`}</p>
+        </section>
+
+        <NextStep s={s} person={person} files={s.status === "waiting" ? (await listFiles(db, s.id)).filter((x) => x.active) : []} />
+
+        <section className="panel">
+          <h2>What the files say</h2>
+          <p className="hint">Click any highlighted value to see it in the original file.</p>
+          <dl className="pair">{f.business.map((x) => <div key={x.path}><dt>{x.label}</dt><dd><Value field={x} />{x.path === "industry" && f.industryClass !== "other" && x.raw.toLowerCase() !== f.industryClass && <small>Treated as {f.industryClass}</small>}</dd></div>)}</dl>
+          <h3>Locations</h3>
+          <div className="scroll">
+            <table className="facts">
+              <thead><tr><th>Location</th>{f.columns.map((c) => <th key={c} className="num">{c}</th>)}</tr></thead>
+              <tbody>{f.locations.map((l) => (
+                <tr key={l.id}>
+                  <td><Value field={l.address} /> <Value field={l.state} /><div className="detail">{l.details.map((x) => <div key={x.label}><span>{x.label}</span> <Value field={x.field} /></div>)}</div></td>
+                  {l.values.map((c) => <td key={c.path} className="num"><Value field={c} /></td>)}
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <h3>Claims</h3>
+          {!f.claims ? <p className="bad">No claims history was sent.</p> : (
+            <>
+              <p>As of <Value field={f.claims.asOf} /></p>
+              {f.claims.losses.length === 0 ? <p>No claims reported.</p> : (
+                <table className="facts small"><thead><tr><th>Date</th><th className="num">Amount</th></tr></thead><tbody>{f.claims.losses.map((x) => <tr key={x.date.path}><td><Value field={x.date} /></td><td className="num"><Value field={x.amount} /></td></tr>)}</tbody></table>
+              )}
+            </>
+          )}
+          {f.comments.length > 0 && <><h3>What the broker says</h3><ul className="comments">{f.comments.map((c) => <li key={c.field.path}><Value field={c.field} /></li>)}</ul></>}
+          <p className="hint">Read by AI ({d.readRun!.model}){d.readRun!.reused && ", using a saved reading of these same files"}.</p>
+          {checking && readAgainForm}
+        </section>
+      </Review>
+    </>
+  );
+}
+
+function Findings({ s, checking }: { s: Submission; checking: boolean }) {
+  const { assessment: a, duplicates, duplicateChecked } = s.data;
+  const where = (id?: string) => (id ? ` (location ${id})` : "");
+  const groups = [["Missing", a!.missing], ["Does not match", a!.conflicts], ["Outside the guide", a!.exceptions]] as const;
+  if (groups.every(([, x]) => !x.length) && !duplicates.length) return <section className="panel clear"><p>Nothing is missing, nothing conflicts, and everything is within the guide.</p></section>;
+  return (
+    <section className="panel findings">
+      {groups.map(([title, list]) => list.length > 0 && <div key={title}><h2>{title}</h2><ul>{list.map((x) => <li key={x.rule + x.locationId}>{x.message}{where(x.locationId)}</li>)}</ul></div>)}
+      {duplicates.length > 0 && (
+        <div>
+          <h2>Possible duplicate</h2>
+          <ul>{duplicates.map((x) => <li key={x.ref}><Link href={`/s/${x.ref}`}>{x.name}, {x.ref}</Link>. {x.why}.</li>)}</ul>
+          {duplicateChecked ? <p className="ok">{duplicateChecked.by}: {duplicateChecked.note}</p> : checking && (
+            <ActionForm action={saveDuplicateCheck} hidden={{ ref: s.ref }} button="Save" kind="plain"><label>What did you find?<input name="note" required /></label><p className="hint">Do not tell either broker about the other.</p></ActionForm>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function NextStep({ s, person, files }: { s: Submission; person: Person; files: { id: string; name: string }[] }) {
+  const d = s.data;
+  const a = d.assessment!;
+  const last = d.decisions.at(-1);
+  const history = d.decisions.length > 0 && (
+    <ol className="decisions">{d.decisions.map((x) => <li key={x.at}><strong>{x.action === "refer" ? `Referred to ${x.referredTo}` : x.action === "quote" ? "Quote" : "Decline"}</strong> by {x.by}, {x.role}, {moment(x.at)}<br />{x.reason}. {x.note}{x.override && <><br />Why it differs from the recommendation: {x.override}</>}</li>)}</ol>
+  );
+
+  if (s.status === "review") {
+    if (person.job !== "assistant") return <section className="panel next"><h2>Next step</h2><p>An assistant is still checking this submission.</p></section>;
+    const stops = blockers(s);
+    const ask = a.missing.length + a.conflicts.length > 0;
+    return (
+      <section className="panel next">
+        <h2>{ask ? "Ask the broker" : "Send to an underwriter"}</h2>
+        {ask ? (
+          <ActionForm key={d.brief!.brokerEmail?.body} action={sendRequest} hidden={{ ref: s.ref }} button="Approve and send" busy="Sending…">
+            <p className="hint">To {d.broker.contact || "the broker"}. Nothing is sent until you approve it. In this demo, no real email goes out.</p>
+            <label>Subject<input name="subject" defaultValue={d.brief!.brokerEmail?.subject} required /></label>
+            <label>Message<textarea name="body" rows={9} defaultValue={d.brief!.brokerEmail?.body} required /></label>
+          </ActionForm>
+        ) : stops.length ? <><p>Before you can send it:</p><ul>{stops.map((x) => <li key={x}>{x}</li>)}</ul></> : (
+          <ActionForm action={sendToUnderwriter} hidden={{ ref: s.ref }} button="Send to an underwriter" busy="Sending…"><p>This creates the policy system record and assigns the file to {a.requiredRole === "cuo" ? "the" : a.requiredRole === "senior" ? "a" : "an"} {roleNames[a.requiredRole!]}.</p></ActionForm>
+        )}
+      </section>
+    );
+  }
+  if (s.status === "waiting")
+    return (
+      <section className="panel next">
+        <h2>Waiting for the broker</h2>
+        <p>{d.requestSent!.by} sent this request, {moment(d.requestSent!.at)}.</p>
+        <blockquote><strong>{d.requestSent!.subject}</strong>{"\n\n"}{d.requestSent!.body}</blockquote>
+        {hasSampleReply(s) && <ActionForm action={sampleReply} hidden={{ ref: s.ref }} button="Receive the broker's sample reply" busy="Receiving…" />}
+        <details><summary>Add a reply yourself</summary>
+          <ActionForm action={uploadReply} hidden={{ ref: s.ref }} button="Add files" busy="Adding…" kind="plain">
+            <label>Files (PDF, XLSX or TXT)<input type="file" name="files" multiple accept=".pdf,.xlsx,.txt" required /></label>
+            <label>If it is one file, it replaces<select name="replaces"><option value="">Nothing, it is new</option>{files.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
+            <p className="hint">Use made-up information only.</p>
+          </ActionForm>
+        </details>
+      </section>
+    );
+
+  const rank = deciderRank(person.job);
+  const owner = personById(d.assigneeId)!;
+  const changing = s.status !== "ready";
+  const form = rank >= 0 && rank >= deciderRank(owner.job) && (
+    <DecisionForm key={d.decisions.length} action={decide} changing={changing} options={{
+      refName: s.ref, reasons,
+      quoteBlocked: canQuote(person.job as never, a) ? null : `You cannot quote this. It needs ${a.requiredRole === "cuo" ? "the Chief Underwriting Officer" : "a senior underwriter or above"}.`,
+      against: { quote: goesAgainst(s, person, "quote"), decline: goesAgainst(s, person, "decline"), refer: goesAgainst(s, person, "refer") },
+      seniors: people.filter((p) => deciderRank(p.job) > rank).map((p) => ({ id: p.id, label: `${p.name}, ${p.title}` })),
+    }} />
+  );
+  return (
+    <section className="panel next">
+      <h2>{changing ? "Decision" : `With ${owner.name}, ${owner.title}`}</h2>
+      {history}
+      {!changing && (form || <p>{rank >= 0 ? `This file needs a ${owner.title.toLowerCase()} or above.` : `${owner.name} will decide.`}</p>)}
+      {changing && form && <details><summary>Change this decision</summary><p className="hint">The first decision stays in the record.</p>{form}</details>}
+      <p className="hint">Policy system record {d.policyRecord}{last ? "" : ". The insured value was checked by an assistant."}</p>
+    </section>
+  );
+}

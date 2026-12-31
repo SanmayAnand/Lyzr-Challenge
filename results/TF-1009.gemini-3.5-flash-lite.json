@@ -1,7 +1,17 @@
 {
-  "readerVersion": "reader-2",
+  "readerVersion": "reader-4",
   "model": "gemini-3.5-flash-lite",
-  "skipped": [],
+  "total": 29,
+  "skipped": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "503 gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "reason": "Request timed out: TimeoutError: The operation was aborted due to timeout"
+    }
+  ],
   "extraction": {
     "businessName": {
       "value": "Maple Fork Packaging Supply, L.L.C.",
@@ -27,6 +37,7 @@
         "quote": "wholesale distribution"
       }
     },
+    "industryClass": "wholesale distribution",
     "startDate": {
       "value": "2027-02-01",
       "source": {
@@ -43,6 +54,7 @@
         "quote": "$8,400,000"
       }
     },
+    "scheduleUnit": null,
     "locations": [
       {
         "id": "1",

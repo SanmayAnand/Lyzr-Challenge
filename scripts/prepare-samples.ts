@@ -1,0 +1,60 @@
+// Runs the agents once on every ready-made sample and saves the results in samples/prepared.json,
+// so visitors see them instantly and they never use the daily limit. Finished ones are skipped.
+import { existsSync } from "node:fs";
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { readDocument } from "../lib/documents.ts";
+import { geminiClient } from "../lib/gemini.ts";
+import { readKey, writeKey } from "../lib/pipeline.ts";
+import { memoryGate } from "../lib/quota.ts";
+import { checkSources, READER_VERSION, readSubmission, toFacts, type Extraction } from "../lib/reader.ts";
+import { assess } from "../lib/rules.ts";
+import { buildEvidence, WRITER_VERSION, writeBrief } from "../lib/writer.ts";
+import { samples } from "../samples/submissions.ts";
+import { pool } from "./pool.ts";
+
+const FILE = "samples/prepared.json";
+const old: Record<string, { value: unknown; model: string; at: string }> = existsSync(FILE) ? JSON.parse(await readFile(FILE, "utf8")) : {};
+const kept: typeof old = {};
+// Saved after every sample, so stopping early loses nothing. Results from older agent versions are dropped.
+const saveAll = () => {
+  const current = Object.entries({ ...old, ...kept }).filter(([key]) => key.startsWith(`${READER_VERSION}:`) || key.startsWith(`${WRITER_VERSION}:`));
+  return writeFile(FILE, JSON.stringify(Object.fromEntries(current), null, 1));
+};
+const client = geminiClient();
+const gate = memoryGate();
+const load = async (dir: string) => new Map(await Promise.all((await readdir(dir)).map(async (name) => [name, new Uint8Array(await readFile(`${dir}/${name}`))] as const)));
+
+const jobs = (await Promise.all(samples.filter((s) => !s.messy).map(async (s) => {
+  const files = await load(`samples/files/${s.id}`);
+  const first = { s, label: s.id, files };
+  return s.reply ? [first, { s, label: `${s.id} after reply`, files: new Map([...files, ...(await load(`samples/replies/${s.id}`))]) }] : [first];
+}))).flat();
+
+await pool(jobs, 3, async ({ s, label, files }) => {
+  try {
+    const documents = await Promise.all([...files].map(([name, bytes]) => readDocument({ name, bytes })));
+    documents.sort((a, b) => (a.name < b.name ? -1 : 1));
+    const rk = readKey(documents);
+    kept[rk] = old[rk] ?? (await readSubmission(client, documents, { gate, budgetMs: 55_000 }).then((r) => ({ value: r.value, model: r.model, at: new Date().toISOString() })));
+    const x = kept[rk].value as Extraction;
+    const checks = checkSources(x, documents);
+    const facts = toFacts(x, s.facts.receivedDate);
+    const a = assess(facts);
+    const comments = x.brokerComments.filter((_, i) => checks.some((c) => c.verified && c.path === `brokerComments.${i}`)).map((c) => c.value);
+    const evidence = buildEvidence(facts, a, comments);
+    const wk = writeKey(evidence);
+    let warnings = "saved earlier";
+    if (old[wk]) kept[wk] = old[wk];
+    else {
+      const r = await writeBrief(client, evidence, a, { gate, budgetMs: 55_000 });
+      kept[wk] = { value: r.value, model: r.model, at: new Date().toISOString() };
+      warnings = r.problems.join(" | ") || "no warnings";
+    }
+    await saveAll();
+    console.log(`${label}: ${a.recommendation}/${a.requiredRole}, ${checks.filter((c) => !c.verified).length} unverified, brief: ${warnings}`);
+  } catch (error) {
+    process.exitCode = 1;
+    console.log(`${label}: failed, ${error instanceof Error ? error.message.slice(0, 200) : error}`);
+  }
+});
+await saveAll();

@@ -1,6 +1,7 @@
 {
-  "readerVersion": "reader-2",
+  "readerVersion": "reader-4",
   "model": "gemini-3.5-flash-lite",
+  "total": 29,
   "skipped": [],
   "extraction": {
     "businessName": {
@@ -27,6 +28,7 @@
         "quote": "wholesale distribution"
       }
     },
+    "industryClass": "wholesale distribution",
     "startDate": {
       "value": "2027-03-15",
       "source": {
@@ -43,6 +45,7 @@
         "quote": "$27,500,000"
       }
     },
+    "scheduleUnit": null,
     "locations": [
       {
         "id": "1",
@@ -226,14 +229,6 @@
       ]
     },
     "brokerComments": [
-      {
-        "value": "Lakeshore Logistics is attached with full supporting documents.",
-        "source": {
-          "file": "email.txt",
-          "ref": "body",
-          "quote": "Lakeshore Logistics is attached with full supporting documents."
-        }
-      },
       {
         "value": "The client is moving from another insurer because of service, not price.",
         "source": {

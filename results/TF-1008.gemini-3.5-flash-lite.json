@@ -1,6 +1,7 @@
 {
-  "readerVersion": "reader-2",
+  "readerVersion": "reader-4",
   "model": "gemini-3.5-flash-lite",
+  "total": 27,
   "skipped": [],
   "extraction": {
     "businessName": {
@@ -27,6 +28,7 @@
         "quote": "hospitality"
       }
     },
+    "industryClass": "hospitality",
     "startDate": {
       "value": "2027-03-01",
       "source": {
@@ -43,6 +45,7 @@
         "quote": "$18,900,000"
       }
     },
+    "scheduleUnit": null,
     "locations": [
       {
         "id": "1",
@@ -223,14 +226,6 @@
       ]
     },
     "brokerComments": [
-      {
-        "value": "Granite Peak submission attached.",
-        "source": {
-          "file": "email.txt",
-          "ref": "body",
-          "quote": "Granite Peak submission attached."
-        }
-      },
       {
         "value": "The large 2023 loss was a burst pipe, and the plumbing on that floor has since been replaced.",
         "source": {

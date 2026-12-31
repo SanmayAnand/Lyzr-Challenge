@@ -21,7 +21,7 @@ export type Facts = {
   startDate: string | null;
   statedTiv: number | null;
   locations: Location[];
-  claims: { asOf: string | null; losses: { date: string; amount: number }[] } | null;
+  claims: { asOf: string | null; losses: { date: string | null; amount: number | null }[] } | null;
 };
 
 export type Finding = { rule: string; message: string; locationId?: string };
@@ -39,6 +39,10 @@ export type Assessment = {
 };
 
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+export const constructionClass = (s: string) => {
+  const key = s.toLowerCase().trim();
+  return guide.construction.aliases[key] ?? key;
+};
 const DAY = 86_400_000;
 const time = (d: string) => Date.parse(`${d}T00:00:00Z`);
 
@@ -88,7 +92,7 @@ export function assess(f: Facts): Assessment {
 
     if (l.state && !(guide.states.accepted as readonly string[]).includes(l.state.toUpperCase()))
       exceptions.push({ rule: "G-STATE", message: `${l.state} is not in the guide`, locationId: l.id });
-    if (l.construction && !(guide.construction.accepted as readonly string[]).includes(l.construction.toLowerCase()))
+    if (l.construction && !(guide.construction.accepted as readonly string[]).includes(constructionClass(l.construction)))
       exceptions.push({ rule: "G-CONSTRUCTION", message: `Construction type "${l.construction}" is not in the guide`, locationId: l.id });
     if (l.yearBuilt !== null && l.yearBuilt < guide.buildings.oldestYearBuilt)
       exceptions.push({ rule: "G-AGE", message: `Built in ${l.yearBuilt}, before ${guide.buildings.oldestYearBuilt}`, locationId: l.id });
@@ -108,7 +112,12 @@ export function assess(f: Facts): Assessment {
 
     const from = new Date(time(f.receivedDate));
     from.setUTCFullYear(from.getUTCFullYear() - c.years);
-    const recent = f.claims.losses.filter((x) => time(x.date) >= from.getTime());
+    const losses: { date: string; amount: number }[] = [];
+    f.claims.losses.forEach(({ date, amount }, i) => {
+      if (date === null || amount === null) missing.push({ rule: "M-CLAIM", message: `Claim ${i + 1} has no readable date or amount` });
+      else losses.push({ date, amount });
+    });
+    const recent = losses.filter((x) => time(x.date) >= from.getTime());
     const total = recent.reduce((sum, x) => sum + x.amount, 0);
     const largest = Math.max(0, ...recent.map((x) => x.amount));
     if (recent.length > c.maxCount) exceptions.push({ rule: "G-CLAIMS-COUNT", message: `${recent.length} claims in ${c.years} years` });

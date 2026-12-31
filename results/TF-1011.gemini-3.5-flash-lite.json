@@ -1,0 +1,271 @@
+{
+  "readerVersion": "reader-4",
+  "model": "gemini-3.5-flash-lite",
+  "total": 31,
+  "skipped": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "resting after an error"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "reason": "Request timed out: TimeoutError: The operation was aborted due to timeout"
+    }
+  ],
+  "extraction": {
+    "businessName": {
+      "value": "Hollis & Verne Bottling Co.",
+      "source": {
+        "file": "hollis-verne-app.pdf",
+        "ref": "p1",
+        "quote": "Hollis & Verne Bottling Co."
+      }
+    },
+    "taxId": {
+      "value": "00-6317754",
+      "source": {
+        "file": "hollis-verne-app.pdf",
+        "ref": "p1",
+        "quote": "00-6317754"
+      }
+    },
+    "industry": {
+      "value": "bottling of soft drinks and spring water",
+      "source": {
+        "file": "hollis-verne-app.pdf",
+        "ref": "p1",
+        "quote": "bottling of soft drinks and spring water"
+      }
+    },
+    "industryClass": "light manufacturing",
+    "startDate": {
+      "value": "2027-03-15",
+      "source": {
+        "file": "hollis-verne-app.pdf",
+        "ref": "p1",
+        "quote": "March 15, 2027"
+      }
+    },
+    "statedTiv": {
+      "value": 14200000,
+      "source": {
+        "file": "hollis-verne-app.pdf",
+        "ref": "p1",
+        "quote": "$14.2 million"
+      }
+    },
+    "scheduleUnit": null,
+    "locations": [
+      {
+        "id": "Plant",
+        "address": {
+          "value": "2210 Mill Pond Rd, Appleton",
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Plant!C3",
+            "quote": "2210 Mill Pond Rd, Appleton"
+          }
+        },
+        "state": {
+          "value": "WI",
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Plant!C4",
+            "quote": "WI"
+          }
+        },
+        "construction": {
+          "value": "MNC",
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Plant!C5",
+            "quote": "MNC"
+          }
+        },
+        "yearBuilt": {
+          "value": 1999,
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Plant!C6",
+            "quote": "1999"
+          }
+        },
+        "areaSqFt": {
+          "value": 88000,
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Plant!C7",
+            "quote": "88000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Plant!C8",
+            "quote": "Full"
+          }
+        },
+        "buildingValue": {
+          "value": 5600000,
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Plant!C9",
+            "quote": "5600000"
+          }
+        },
+        "contentsValue": {
+          "value": 4100000,
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Plant!C10",
+            "quote": "4100000"
+          }
+        },
+        "incomeValue": {
+          "value": 1300000,
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Plant!C11",
+            "quote": "1300000"
+          }
+        }
+      },
+      {
+        "id": "Warehouse",
+        "address": {
+          "value": "31 Canal St, Neenah",
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Warehouse!C3",
+            "quote": "31 Canal St, Neenah"
+          }
+        },
+        "state": {
+          "value": "WI",
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Warehouse!C4",
+            "quote": "WI"
+          }
+        },
+        "construction": {
+          "value": "JM",
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Warehouse!C5",
+            "quote": "JM"
+          }
+        },
+        "yearBuilt": {
+          "value": 1978,
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Warehouse!C6",
+            "quote": "1978"
+          }
+        },
+        "areaSqFt": {
+          "value": 40500,
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Warehouse!C7",
+            "quote": "40500"
+          }
+        },
+        "sprinklered": {
+          "value": false,
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Warehouse!C8",
+            "quote": "None"
+          }
+        },
+        "buildingValue": {
+          "value": 1900000,
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Warehouse!C9",
+            "quote": "1900000"
+          }
+        },
+        "contentsValue": {
+          "value": 1000000,
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Warehouse!C10",
+            "quote": "1000000"
+          }
+        },
+        "incomeValue": {
+          "value": 300000,
+          "source": {
+            "file": "SOV Hollis Verne.xlsx",
+            "ref": "Warehouse!C11",
+            "quote": "300000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-11-15",
+        "source": {
+          "file": "loss-run.pdf",
+          "ref": "p1",
+          "quote": "November 15, 2026"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2023-06-04",
+            "source": {
+              "file": "loss-run.pdf",
+              "ref": "p1",
+              "quote": "June 4, 2023"
+            }
+          },
+          "amount": {
+            "value": 12300,
+            "source": {
+              "file": "loss-run.pdf",
+              "ref": "p1",
+              "quote": "$12,300.00"
+            }
+          }
+        },
+        {
+          "date": {
+            "value": "2025-10-19",
+            "source": {
+              "file": "loss-run.pdf",
+              "ref": "p1",
+              "quote": "October 19, 2025"
+            }
+          },
+          "amount": {
+            "value": 47850,
+            "source": {
+              "file": "loss-run.pdf",
+              "ref": "p1",
+              "quote": "$47,850.00"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "The warehouse has no sprinklers, but there is a monitored alarm.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "The warehouse has no sprinklers, but there is a monitored alarm."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}

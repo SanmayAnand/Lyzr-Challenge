@@ -1,0 +1,172 @@
+{
+  "readerVersion": "reader-4",
+  "model": "gemini-3.5-flash-lite",
+  "total": 18,
+  "skipped": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "resting after an error"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "reason": "429 Rate limit exceeded for model gemini-3.8-flash (limit: 20 requests per day on Free Tier). Please retry in 6h48m22s or upgrade your tier at https://aistudio.google.com/rate-limit."
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "reason": "resting after an error"
+    }
+  ],
+  "extraction": {
+    "businessName": {
+      "value": "Tidewater Home Furnishings Inc",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "Tidewater Home Furnishings Inc"
+      }
+    },
+    "taxId": {
+      "value": "00-2749086",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "00-2749086"
+      }
+    },
+    "industry": {
+      "value": "retail",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "retail"
+      }
+    },
+    "industryClass": "retail",
+    "startDate": {
+      "value": "2027-02-28",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "2027-02-28"
+      }
+    },
+    "statedTiv": {
+      "value": 6450000,
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "$6,450,000"
+      }
+    },
+    "scheduleUnit": {
+      "value": "thousands",
+      "source": {
+        "file": "schedule.xlsx",
+        "ref": "SOV!A1",
+        "quote": "Statement of values (all dollar amounts in $000s)"
+      }
+    },
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "118 Colonial Ave, Norfolk",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "SOV!B4",
+            "quote": "118 Colonial Ave, Norfolk"
+          }
+        },
+        "state": {
+          "value": "VA",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "SOV!C4",
+            "quote": "VA"
+          }
+        },
+        "construction": {
+          "value": "joisted masonry",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "SOV!D4",
+            "quote": "joisted masonry"
+          }
+        },
+        "yearBuilt": {
+          "value": 1991,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "SOV!E4",
+            "quote": "1991"
+          }
+        },
+        "areaSqFt": {
+          "value": 33000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "SOV!F4",
+            "quote": "33000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "SOV!G4",
+            "quote": "Y"
+          }
+        },
+        "buildingValue": {
+          "value": 3100,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "SOV!H4",
+            "quote": "3100"
+          }
+        },
+        "contentsValue": {
+          "value": 2250,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "SOV!I4",
+            "quote": "2250"
+          }
+        },
+        "incomeValue": {
+          "value": 1100,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "SOV!J4",
+            "quote": "1100"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-12-08",
+        "source": {
+          "file": "claims-history.pdf",
+          "ref": "p1",
+          "quote": "2026-12-08"
+        }
+      },
+      "losses": []
+    },
+    "brokerComments": [
+      {
+        "value": "Please note the schedule is in thousands.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Please note the schedule is in thousands."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": [
+    "scheduleUnit"
+  ]
+}

@@ -10,7 +10,7 @@ const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 const FOOTER = "Fictional sample document created for a demonstration.";
 
 async function pdf(path: string, title: string, draw: (d: PDFKit.PDFDocument) => void) {
-  const d = new PDFDocument({ size: "LETTER", margin: 54, info: { Title: title } });
+  const d = new PDFDocument({ size: "LETTER", margin: 54, info: { Title: title, CreationDate: new Date("2026-12-31T00:00:00Z") } });
   const out = createWriteStream(path);
   d.pipe(out);
   d.font("Helvetica-Bold").fontSize(17).text(title).moveDown(0.8);
@@ -60,7 +60,7 @@ async function claims(dir: string, s: Sample) {
     };
     row("Date of loss", "Total incurred", true);
     if (c.losses.length === 0) row("No claims reported", usd(0));
-    for (const x of c.losses) row(x.date, usd(x.amount));
+    for (const x of c.losses) row(x.date!, usd(x.amount!));
   });
 }
 
@@ -79,15 +79,74 @@ async function schedule(dir: string, s: Sample) {
   await wb.xlsx.writeFile(`${dir}/schedule.xlsx`);
 }
 
+const email = (s: Sample, date: string, subject: string, note: string) =>
+  `From: ${s.broker.contact} <${s.broker.email}>\nTo: submissions@tarnfield.example.com\nDate: ${date}\nSubject: ${subject}\n\nHello,\n\n${note}\n\nRegards,\n${s.broker.contact}\n${s.broker.firm}\n`;
+
+const longDate = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" });
+
+/** TF-1011: a letter instead of a form, two sheets, short construction codes. */
+async function bottling(dir: string, s: Sample) {
+  const f = s.facts;
+  await pdf(`${dir}/hollis-verne-app.pdf`, "Request for Property and Liability Cover", (d) => {
+    d.font("Helvetica").fontSize(11).text(
+      `We write for ${f.businessName} (FEIN ${f.taxId}), whose main office is at ${s.address}. The company's business is the ${s.operations.toLowerCase()}. ` +
+      `Cover is wanted from ${longDate(f.startDate!)}.\n\nThe client puts its total insured value at $14.2 million across the plant and the warehouse. ` +
+      `Both property and general liability are requested.`, { lineGap: 5 });
+  });
+  await pdf(`${dir}/loss-run.pdf`, "Loss Run Report", (d) => {
+    d.font("Helvetica").fontSize(11).text(`Policyholder: ${f.businessName}    Valued as of ${longDate(f.claims!.asOf!)}`).moveDown();
+    f.claims!.losses.forEach((x, i) => d.text(`Claim ${i + 1}. Loss on ${longDate(x.date!)}. Paid and reserved: ${usd(x.amount!)}.00. Status: closed.`).moveDown(0.5));
+  });
+  const wb = new ExcelJS.Workbook();
+  for (const l of f.locations) {
+    const ws = wb.addWorksheet(l.id);
+    const rows: [string, string | number][] = [
+      ["Site", l.address], ["State", l.state!], ["Constr. code", l.construction!], ["Year constructed", l.yearBuilt!], ["Square footage", l.areaSqFt!],
+      ["Sprinklers", l.sprinklered ? "Full" : "None"], ["Bldg value", l.buildingValue!], ["Contents and stock", l.contentsValue!], ["BI / extra expense", l.incomeValue!],
+    ];
+    rows.forEach((r, i) => (ws.getRow(i + 3).values = [undefined, ...r] as ExcelJS.CellValue[]));
+    ws.getColumn(2).width = 22;
+    ws.getColumn(3).width = 34;
+  }
+  await wb.xlsx.writeFile(`${dir}/SOV Hollis Verne.xlsx`);
+}
+
+/** TF-1012: values in thousands, with a total row. */
+async function furniture(dir: string, s: Sample) {
+  await application(dir, s);
+  await claims(dir, s);
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet("SOV");
+  ws.addRow(["Statement of values (all dollar amounts in $000s)"]).font = { bold: true };
+  ws.addRow([]);
+  ws.addRow(["#", "Address", "St", "Construction", "Built", "Sq ft", "Sprinklered", "Bldg", "Cont", "BI"]).font = { bold: true };
+  for (const l of s.facts.locations)
+    ws.addRow([l.id, l.address, l.state, l.construction, l.yearBuilt, l.areaSqFt, "Y", l.buildingValue! / 1000, l.contentsValue! / 1000, l.incomeValue! / 1000]);
+  ws.addRow(["Total", "", "", "", "", "", "", s.facts.statedTiv! / 1000]);
+  ws.getColumn(2).width = 30;
+  ws.getColumn(4).width = 18;
+  await wb.xlsx.writeFile(`${dir}/schedule.xlsx`);
+}
+
 for (const s of samples) {
   const dir = `samples/files/${s.id}`;
   await mkdir(dir, { recursive: true });
-  await writeFile(
-    `${dir}/email.txt`,
-    `From: ${s.broker.contact} <${s.broker.email}>\nTo: submissions@tarnfield.example.com\nDate: ${s.facts.receivedDate}\nSubject: New submission: ${s.facts.businessName}\n\nHello,\n\n${s.note}\n\nRegards,\n${s.broker.contact}\n${s.broker.firm}\n`,
-  );
-  await application(dir, s);
-  await claims(dir, s);
-  await schedule(dir, s);
+  await writeFile(`${dir}/email.txt`, email(s, s.facts.receivedDate, `New submission: ${s.facts.businessName}`, s.note));
+  if (s.id === "TF-1011") await bottling(dir, s);
+  else if (s.id === "TF-1012") await furniture(dir, s);
+  else {
+    await application(dir, s);
+    await claims(dir, s);
+    await schedule(dir, s);
+  }
+  if (s.reply) {
+    const replyDir = `samples/replies/${s.id}`;
+    const updated = { ...s, facts: { ...s.facts, ...s.reply.facts } };
+    await mkdir(replyDir, { recursive: true });
+    await writeFile(`${replyDir}/broker-reply.txt`, email(s, "2026-12-31", `Re: Information needed: ${s.facts.businessName}`, s.reply.note));
+    if (s.reply.file === "application.pdf") await application(replyDir, updated);
+    if (s.reply.file === "claims-history.pdf") await claims(replyDir, updated);
+    if (s.reply.file === "schedule.xlsx") await schedule(replyDir, updated);
+  }
 }
 console.log(`Wrote ${samples.length} submissions to samples/files`);

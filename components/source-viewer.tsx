@@ -1,0 +1,118 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import type { DocView, Source } from "@/lib/view";
+
+const squash = (s: string) => s.toLowerCase().replace(/\s+/g, "");
+
+/** Draws a PDF page and marks the quoted text on it. */
+function PdfPage({ fileId, page, quote }: { fileId: string; page: number; quote: string }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const holder = useRef<HTMLDivElement>(null);
+  const [marks, setMarks] = useState<{ left: number; top: number; width: number; height: number }[]>([]);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    let stopped = false;
+    let close = () => {};
+    setMarks([]);
+    setError(false);
+    (async () => {
+      const pdfjs = await import("pdfjs-dist");
+      pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+      const task = pdfjs.getDocument({ url: `/api/files/${fileId}` });
+      close = () => void task.destroy();
+      const doc = await task.promise;
+      const p = await doc.getPage(Math.min(page, doc.numPages));
+      if (stopped || !canvas.current || !holder.current) return;
+      const scale = holder.current.clientWidth / p.getViewport({ scale: 1 }).width;
+      const viewport = p.getViewport({ scale });
+      const sharp = window.devicePixelRatio || 1;
+      canvas.current.width = viewport.width * sharp;
+      canvas.current.height = viewport.height * sharp;
+      await p.render({ canvas: canvas.current, viewport: p.getViewport({ scale: scale * sharp }) }).promise;
+      const items = (await p.getTextContent()).items.flatMap((i) => ("str" in i ? [i] : []));
+      // Join the page's text without spaces, remembering which piece each character came from.
+      const owner: [number, number][] = [];
+      let all = "";
+      items.forEach((item, n) => [...item.str].forEach((ch, at) => { if (ch.trim()) { all += ch.toLowerCase(); owner.push([n, at]); } }));
+      const start = quote ? all.indexOf(squash(quote)) : -1;
+      if (stopped || start < 0) return;
+      const spans = new Map<number, [number, number]>();
+      for (const [n, at] of owner.slice(start, start + squash(quote).length)) spans.set(n, [Math.min(spans.get(n)?.[0] ?? at, at), at + 1]);
+      setMarks([...spans].map(([n, [from, to]]) => {
+        const item = items[n];
+        const [x, y] = viewport.convertToViewportPoint(item.transform[4], item.transform[5]);
+        const each = (item.width * scale) / item.str.length;
+        const height = item.height * scale * 1.35;
+        return { left: ((x + each * from - 3) / viewport.width) * 100, top: ((y - height * 0.82) / viewport.height) * 100, width: ((each * (to - from) + 6) / viewport.width) * 100, height: (height / viewport.height) * 100 };
+      }));
+    })().catch((e) => { if (!stopped) { console.error(e); setError(true); } });
+    return () => { stopped = true; close(); };
+  }, [fileId, page, quote]);
+  return (
+    <div className="pdf" ref={holder}>
+      <canvas ref={canvas} />
+      {marks.map((m, i) => <span key={i} className="mark" style={{ left: `${m.left}%`, top: `${m.top}%`, width: `${m.width}%`, height: `${m.height}%` }} />)}
+      {error && <p className="error">This PDF could not be shown. <a href={`/api/files/${fileId}`}>Open the file</a></p>}
+    </div>
+  );
+}
+
+const colNumber = (s: string) => [...s].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0);
+function Sheet({ passages, target }: { passages: DocView["passages"]; target: string }) {
+  const marked = useRef<HTMLTableCellElement>(null);
+  useEffect(() => marked.current?.scrollIntoView({ block: "nearest", inline: "center" }), [target]);
+  const sheet = target.includes("!") ? target.split("!")[0] : passages[0]?.ref.split("!")[0];
+  const cells = passages.filter((p) => p.ref.startsWith(`${sheet}!`)).map((p) => {
+    const [, col, row] = p.ref.split("!")[1].match(/([A-Z]+)(\d+)/)!;
+    return { ref: p.ref, text: p.text, col: colNumber(col), row: Number(row) };
+  });
+  const width = Math.max(...cells.map((c) => c.col));
+  return (
+    <div className="sheet">
+      <p className="hint">Sheet: {sheet}</p>
+      <table>
+        <tbody>
+          {[...new Set(cells.map((c) => c.row))].map((row) => {
+            const inRow = cells.filter((c) => c.row === row);
+            const only = inRow.length === 1 ? inRow[0] : null;
+            return (
+              <tr key={row}>
+                <th scope="row">{row}</th>
+                {only && only.col === 1 ? <td colSpan={width} ref={only.ref === target ? marked : undefined} className={only.ref === target ? "hit" : ""}>{only.text}</td> :
+                  Array.from({ length: width }, (_, i) => {
+                    const c = inRow.find((x) => x.col === i + 1);
+                    const hit = c?.ref === target;
+                    return <td key={i} ref={hit ? marked : undefined} className={hit ? "hit" : ""}>{c ? (/^\d{4,}$/.test(c.text) && Number(c.text) > 9999 ? Number(c.text).toLocaleString("en-US") : c.text) : ""}</td>;
+                  })}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Email({ text, quote }: { text: string; quote: string }) {
+  const at = quote ? text.indexOf(quote) : -1;
+  return <pre className="email">{at < 0 ? text : <>{text.slice(0, at)}<mark>{quote}</mark>{text.slice(at + quote.length)}</>}</pre>;
+}
+
+export function SourceViewer({ docs, source, onOpen }: { docs: DocView[]; source: Source | null; onOpen: (s: Source) => void }) {
+  const current = docs.find((d) => d.name === source?.file) ?? docs[0];
+  if (!current) return <p className="hint">There are no files.</p>;
+  const mine = source?.file === current.name ? source : null;
+  return (
+    <>
+      <div className="tabs" role="group" aria-label="Files">
+        {docs.map((d) => <button key={d.fileId} type="button" aria-pressed={d === current} onClick={() => onOpen({ file: d.name, ref: "", quote: "" })}>{d.name}</button>)}
+      </div>
+      <div className="doc">
+        {current.kind === "pdf" && <PdfPage fileId={current.fileId} page={Number(mine?.ref.slice(1)) || 1} quote={mine?.quote ?? ""} />}
+        {current.kind === "sheet" && <Sheet passages={current.passages} target={mine?.ref ?? ""} />}
+        {current.kind === "email" && <Email text={current.passages[0]?.text ?? ""} quote={mine?.quote ?? ""} />}
+      </div>
+      <p className="hint"><a href={`/api/files/${current.fileId}`} target="_blank" rel="noreferrer">Open the original file</a></p>
+    </>
+  );
+}

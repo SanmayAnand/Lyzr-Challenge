@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { readDocument } from "../lib/documents.ts";
 import { callModels, type ModelClient } from "../lib/gemini.ts";
+import type { Gate } from "../lib/quota.ts";
 import { isVerified } from "../lib/reader.ts";
 
 const load = async (id: string, name: string) => readDocument({ name, bytes: new Uint8Array(await readFile(`samples/files/${id}/${name}`)) });
@@ -26,6 +27,8 @@ test("rejects a wrong value, place or quote", () => {
 });
 
 const request = { system: "", input: [], schema: {} };
+// Never blocks, so these tests cover only the hand-over between models.
+const openGate: Gate = { acquire: async () => ({ ok: true, id: "" }), report: async () => {} };
 const failing = (status: number) => Object.assign(new Error(`status ${status}`), { status });
 
 test("falls back to the next model when one is out of quota", async () => {
@@ -59,7 +62,7 @@ test("tries the list again after a pause when every model is busy", async () => 
     if (++calls <= 2) throw failing(503);
     return "{}";
   };
-  const result = await callModels(client, ["first", "second"], request, (x) => x, 0);
+  const result = await callModels(client, ["first", "second"], request, (x) => x, { gate: openGate, pauseMs: 0 });
   assert.equal(result.model, "first");
   assert.equal(result.skipped.length, 2);
 });

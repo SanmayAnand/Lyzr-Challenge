@@ -1,6 +1,7 @@
 {
-  "readerVersion": "reader-2",
+  "readerVersion": "reader-4",
   "model": "gemini-3.5-flash-lite",
+  "total": 31,
   "skipped": [],
   "extraction": {
     "businessName": {
@@ -27,6 +28,7 @@
         "quote": "light manufacturing"
       }
     },
+    "industryClass": "light manufacturing",
     "startDate": {
       "value": "2027-03-01",
       "source": {
@@ -43,6 +45,7 @@
         "quote": "$9,100,000"
       }
     },
+    "scheduleUnit": null,
     "locations": [
       {
         "id": "1",
@@ -230,14 +233,6 @@
       ]
     },
     "brokerComments": [
-      {
-        "value": "Submission for Ironbridge attached.",
-        "source": {
-          "file": "email.txt",
-          "ref": "body",
-          "quote": "Submission for Ironbridge attached."
-        }
-      },
       {
         "value": "They took over the Jackson building last month, so some details for that site are still to follow.",
         "source": {
