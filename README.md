@@ -28,7 +28,7 @@ Tarnfield Commercial Insurance is a fictional client. All submissions, companies
 
 ## Try it
 
-**Start the tour** on the first page follows one submission to a decision in about two minutes. You start as Maya, an underwriting assistant. Switch people with "Working as" at the top right. Each visitor gets their own copy of the samples.
+**Start the tour** on the first page follows one submission to a decision in about two minutes, then offers a rough fax to try yourself. You start as Maya, an underwriting assistant. Switch people with "Working as" at the top right. Each visitor gets their own copy of the samples.
 
 - **Insured values disagree:** open Cedar Hollow (TF-1004), send the request, receive the sample reply, confirm the value and send it on. The corrected value now needs a senior, so Hannah cannot quote it but Anita can.
 - **Outside the guide:** Pine Hollow (TF-1007) breaks four rules and goes to a senior.

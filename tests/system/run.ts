@@ -125,7 +125,11 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
     await decide(page, "Quote", "Within the guide", "Corrected value agreed with the broker.");
     await see("Step 8 of 8");
     await page.waitForURL(/record$/);
-    await click("Finish");
+    await click("Try the rough fax");
+    await page.waitForURL(/TF-2\d+/);
+    await see("$12,480,000");
+    await see("Two separate readings of this scan agree");
+    check(await page.locator(".tour").count() === 0, "the tour is still open after it ended");
     await open("/performance");
     await see(/Under a minute|\d+ minutes?/);
     await see("1 of 1");
