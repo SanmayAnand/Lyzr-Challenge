@@ -43,7 +43,9 @@ const LOCAL_DB = process.env.LOCAL_DB || ".data/db";
 async function connect(): Promise<Db> {
   if (process.env.DATABASE_URL) {
     const { Pool } = await import("pg");
-    const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5 });
+    const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5, connectionTimeoutMillis: 15_000 });
+    // Hosted databases sleep when idle and close their connections. The pool opens new ones, so this is not a failure.
+    pool.on("error", (error) => console.warn("Idle database connection closed:", error.message));
     type Runner = { query(sql: string, params?: unknown[]): Promise<{ rows: unknown[] }> };
     const wrap = (q: Runner, nested: boolean): Db => ({
       query: async <T>(sql: string, params: unknown[] = []) => (await q.query(sql, params)).rows as T[],

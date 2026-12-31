@@ -60,6 +60,7 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
     await see("Decline");
     await page.getByText("Change this decision").click();
     await decide(page, "Quote", "Within the guide", "Exposure confirmed as acceptable.");
+    await page.locator(".decisions li").nth(1).waitFor();
     await open("/s/TF-1001/record");
     await see("Decline. Insured value or concentration");
     await see("Changed the decision: Quote. Within the guide");
@@ -159,6 +160,12 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
         await open(path);
         await page.locator("main h1").waitFor();
         if (path === "/s/TF-1004") await page.locator(".mark").first().waitFor();
+        if (path === "/") { // Leave the "Working as" menu open so it is checked too.
+          await page.locator(".person-now").focus();
+          await page.keyboard.press("ArrowDown");
+          await page.keyboard.press("End");
+          check(await page.locator('[data-choose="grace"]').evaluate((e) => e === document.activeElement), "the menu does not work by keyboard");
+        }
         const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         if (wide > 0) problems.push(`${path} at ${width}: ${wide}px too wide`);
         await page.evaluate(axe);
@@ -206,7 +213,7 @@ try {
       try {
         await scenarios[name]({
           page, browser,
-          as: async (id) => { await page.selectOption(".person select", id); await page.waitForFunction((v) => { const s = document.querySelector<HTMLSelectElement>(".person select"); return s?.value === v && !s.disabled; }, id); },
+          as: async (id) => { await page.locator(".person-now").click(); await page.locator(`[data-choose="${id}"]`).click(); await page.locator(`.person-now[data-person="${id}"]:enabled`).waitFor(); },
           see: (text) => page.getByText(text).filter({ visible: true }).first().waitFor(),
           click: (label) => page.getByRole("button", { name: label }).first().click(),
           open: async (path) => void (await page.goto(url + path)),

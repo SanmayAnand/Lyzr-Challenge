@@ -39,7 +39,7 @@ You start as Maya, an underwriting assistant. Switch people with "Working as" at
 
 ## Testing
 
-Tested on 31 December 2026, on a local production build. Every test passed.
+Tested on 31 December 2026, on a local production build. Every test passed. The system tests also passed on a real Postgres server, and the app recovered when its database connections were dropped.
 
 - **Reading test:** the reading agent got 340 of 340 values right on 12 made-up submissions with Gemini 3.5 Flash-Lite. Two use unusual layouts. Real broker files will be harder and need their own test before a pilot.
 - **Unit tests (40):** the rules at each limit, source checks, authority, corrections, referrals, the audit record and usage limits.

@@ -22,7 +22,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
         <a className="skip" href="#content">Skip to content</a>
         <Waves />
         <header className="top">
-          <Link href="/" className="brand"><span className="badge" aria-hidden>TC</span>Tarnfield</Link>
+          <Link href="/" className="brand">Tarnfield</Link>
           <Nav />
           <PersonSwitch current={person.id} people={people.map(({ id, name, title }) => ({ id, name, title }))} />
         </header>
