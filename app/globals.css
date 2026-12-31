@@ -94,4 +94,4 @@ blockquote { white-space: pre-wrap; background: var(--fill); padding: 12px 16px;
 pre.raw { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; max-height: 340px; overflow: auto; background: var(--fill); padding: 12px; border-radius: 4px; margin: 0; }
 
 @media (max-width: 1000px) { .split { grid-template-columns: minmax(0, 1fr); } .source { position: static; max-height: none; } }
-@media (max-width: 640px) { .top, main, footer { padding-inline: 16px; } .page-head { padding-inline: 16px; } h1 { font-size: 26px; } .trail > li { grid-template-columns: 1fr; } .person { width: 100%; } .person select { flex: 1; max-width: none; } .panel { padding: 16px; } }
+@media (max-width: 640px) { .top, main, footer { padding-inline: 16px; } .page-head { padding-inline: 16px; } h1 { font-size: 26px; } .trail > li { grid-template-columns: 1fr; } .person { width: 100%; } .person span { white-space: nowrap; } .person select { flex: 1; min-width: 0; max-width: none; } .panel { padding: 16px; } }
