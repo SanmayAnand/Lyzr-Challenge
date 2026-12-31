@@ -30,12 +30,9 @@ export default async function SubmissionPage({ params }: Props) {
     <div className="page-head">
       <div>
         <h1>{d.facts?.businessName ?? d.title}</h1>
-        <p className="hint">{s.ref}{d.broker.firm && ` from ${d.broker.contact}, ${d.broker.firm}`}</p>
+        <p className="lead">{s.ref}{d.broker.firm && `, from ${d.broker.contact} at ${d.broker.firm}`}. <Link href={`/s/${s.ref}/record`}>See the audit record</Link></p>
       </div>
-      <div className="head-side">
-        <span className={`status ${s.status}`}>{statusNames[s.status]}</span>
-        <Link href={`/s/${s.ref}/record`}>See the record</Link>
-      </div>
+      <Steps s={s} />
     </div>
   );
   const readAgainForm = <ActionForm action={readAgain} hidden={{ ref }} button="Read the files again" kind="plain" />;
@@ -75,11 +72,12 @@ export default async function SubmissionPage({ params }: Props) {
           <p>{d.brief!.summary}</p>
           <ul className="points">
             {d.brief!.points.map((p, i) => (
-              <li key={i}>{p.text}
-                <details><summary>Why it says this</summary><ul>{p.evidence.map((id) => <li key={id}>{byEvidence.get(id) ?? "Unknown evidence"}</li>)}</ul></details>
-              </li>
+              <li key={i}>{p.text}</li>
             ))}
           </ul>
+          <details><summary>Show the evidence behind this</summary>
+            <ol className="evidence">{d.brief!.points.map((p, i) => <li key={i}>{p.text}<ul>{p.evidence.map((id) => <li key={id}>{byEvidence.get(id) ?? "Unknown evidence"}</li>)}</ul></li>)}</ol>
+          </details>
           {d.briefProblems!.length > 0 && <div className="warn-box"><strong>Check this summary before relying on it</strong><ul>{d.briefProblems!.map((p) => <li key={p}>{p}</li>)}</ul></div>}
           <p className="hint">{d.writeRun!.model === "none" ? "Summary put together from the rules, without AI." : `Summary written by AI (${d.writeRun!.model}).`}</p>
         </section>
@@ -88,20 +86,17 @@ export default async function SubmissionPage({ params }: Props) {
 
         <section className="panel">
           <h2>What the files say</h2>
-          <p className="hint">Click any highlighted value to see it in the original file.</p>
-          <dl className="pair">{f.business.map((x) => <div key={x.path}><dt>{x.label}</dt><dd><Value field={x} />{x.path === "industry" && f.industryClass !== "other" && x.raw.toLowerCase() !== f.industryClass && <small>Treated as {f.industryClass}</small>}</dd></div>)}</dl>
+          <p className="hint">Choose any underlined value to see it in the original file.</p>
+          <dl className="grid">{f.business.map((x) => <div key={x.path}><dt>{x.label}</dt><dd><Value field={x} />{x.path === "industry" && f.industryClass !== "other" && x.raw.toLowerCase() !== f.industryClass && <small>Treated as {f.industryClass}</small>}</dd></div>)}</dl>
           <h3>Locations</h3>
-          <div className="scroll">
-            <table className="facts">
-              <thead><tr><th>Location</th>{f.columns.map((c) => <th key={c} className="num">{c}</th>)}</tr></thead>
-              <tbody>{f.locations.map((l) => (
-                <tr key={l.id}>
-                  <td><Value field={l.address} /> <Value field={l.state} /><div className="detail">{l.details.map((x) => <div key={x.label}><span>{x.label}</span> <Value field={x.field} /></div>)}</div></td>
-                  {l.values.map((c) => <td key={c.path} className="num"><Value field={c} /></td>)}
-                </tr>
-              ))}</tbody>
-            </table>
-          </div>
+          <ul className="places">
+            {f.locations.map((l) => (
+              <li key={l.id}>
+                <p className="place-name"><Value field={l.address} />, <Value field={l.state} /></p>
+                <dl className="grid">{l.values.map((c, i) => <div key={c.path}><dt>{f.columns[i]}</dt><dd><Value field={c} /></dd></div>)}<div><dt>Total</dt><dd>{l.total === null ? "Unknown" : usd(l.total)}</dd></div>{l.details.map((x) => <div key={x.label}><dt>{x.label}</dt><dd><Value field={x.field} /></dd></div>)}</dl>
+              </li>
+            ))}
+          </ul>
           <h3>Claims</h3>
           {!f.claims ? <p className="bad">No claims history was sent.</p> : (
             <>
@@ -118,6 +113,13 @@ export default async function SubmissionPage({ params }: Props) {
       </Review>
     </>
   );
+}
+
+/** Where the submission is on its way to a decision. */
+function Steps({ s }: { s: Submission }) {
+  const now = s.status === "ready" ? 2 : s.status === "quoted" || s.status === "declined" ? 3 : s.data.extraction ? 1 : 0;
+  const names = ["Read", s.status === "waiting" ? "Waiting for broker" : "Check", "Decide", s.status === "quoted" || s.status === "declined" ? statusNames[s.status] : "Done"];
+  return <ol className="steps" aria-label="Progress">{names.map((n, i) => <li key={n} className={i < now ? "past" : i === now ? "now" : ""} aria-current={i === now ? "step" : undefined}>{n}</li>)}</ol>;
 }
 
 function Findings({ s, checking }: { s: Submission; checking: boolean }) {

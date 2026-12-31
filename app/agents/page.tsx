@@ -29,7 +29,7 @@ export default async function Agents() {
   const c = guide.claims;
   return (
     <>
-      <div className="page-head"><div><h1>Agents</h1><p className="hint">What they do, how they are tested, and who approved the version in use.</p></div></div>
+      <div className="page-head"><div><h1>Agents</h1><p className="lead">What they do, how they are tested, and who approved the version in use.</p></div></div>
       <div className="two">
         <section className="panel"><h2>What agents do</h2><ul><li>Read the files and copy out each value with its source.</li><li>Write a short summary and draft the request to the broker.</li></ul><p>Code checks that each value appears where the agent says it does, and that the summary uses no unknown numbers.</p></section>
         <section className="panel"><h2>What they cannot do</h2><ul><li>Quote, decline or refer. Only a named person can.</li><li>Change the recommendation. Fixed rules set it.</li><li>Send anything to a broker without approval.</li><li>See which broker sent the file, or whether it may be a duplicate, when writing the summary.</li></ul></section>
@@ -37,8 +37,17 @@ export default async function Agents() {
       <section className="panel">
         <h2>Reading test</h2>
         {tests.length ? <p>{right} of {total} values right across {tests.length} made-up submissions. The figures say little about real broker files, which need their own test before a pilot.</p> : <p>This version has not been tested yet.</p>}
-        <div className="scroll"><table className="facts"><thead><tr><th>Submission</th><th>What it tests</th><th className="num">Values right</th><th className="num">Sent to a person</th></tr></thead>
+        <div className="scroll" tabIndex={0} role="region" aria-label="Table"><table className="facts"><thead><tr><th>Submission</th><th>What it tests</th><th className="num">Values right</th><th className="num">Sent to a person</th></tr></thead>
           <tbody>{tests.map((t) => <tr key={t.id + t.model}><td>{t.id}</td><td>{samples.find((s) => s.id === t.id)?.title}</td><td className="num">{t.total - t.wrong.length} of {t.total}</td><td className="num">{t.unverified.length}</td></tr>)}</tbody></table></div>
+      </section>
+      <section className="panel">
+        <h2>Product tests</h2>
+        <p>Last full run on Dec 31, 2026: every test passed.</p>
+        <ul>
+          <li>40 unit tests cover the rules at each limit, source checks, authority, corrections, the audit record and AI usage limits.</li>
+          <li>8 system tests use the whole product in a real browser, from a broker's files to a decision and its exported record. One reads new files with live AI.</li>
+          <li>They also check that visitors cannot see each other's files, that bad uploads are refused, and that every page fits a phone and passes automated accessibility checks.</li>
+        </ul>
       </section>
       <section className="panel">
         <h2>Versions in use</h2>

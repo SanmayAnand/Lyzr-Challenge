@@ -15,7 +15,8 @@
     "prepare-samples": "node --env-file=.env.local scripts/prepare-samples.ts",
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test:system": "node tests/system/run.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
@@ -23,8 +24,10 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
     "exceljs": "^4.4.0",
     "pdfkit": "^0.21.0",
+    "playwright-core": "^1.66.1",
     "typescript": "^7.1.2"
   },
   "dependencies": {

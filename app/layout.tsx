@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Nav } from "@/components/nav";
 import { PersonSwitch } from "@/components/person-switch";
+import { Waves } from "@/components/waves";
 import { people } from "@/lib/people";
 import { getSession } from "@/lib/session";
 import "./globals.css";
@@ -18,14 +20,10 @@ export default async function Layout({ children }: { children: ReactNode }) {
     <html lang="en" className={font.className}>
       <body>
         <a className="skip" href="#content">Skip to content</a>
+        <Waves />
         <header className="top">
-          <Link href="/" className="brand"><span className="badge" aria-hidden>TC</span>Tarnfield Submissions</Link>
-          <nav aria-label="Main">
-            <Link href="/">Queue</Link>
-            <Link href="/new">New submission</Link>
-            <Link href="/audit">Audit records</Link>
-            <Link href="/agents">Agents</Link>
-          </nav>
+          <Link href="/" className="brand"><span className="badge" aria-hidden>TC</span>Tarnfield</Link>
+          <Nav />
           <PersonSwitch current={person.id} people={people.map(({ id, name, title }) => ({ id, name, title }))} />
         </header>
         <main id="content">{children}</main>

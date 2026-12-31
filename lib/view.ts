@@ -1,5 +1,6 @@
 // Shapes a submission for the screen. Safe to import from client components.
 import type { Extraction } from "./reader";
+import type { Facts } from "./rules";
 import type { Submission } from "./store";
 
 export type Source = { file: string; ref: string; quote: string };
@@ -11,6 +12,7 @@ export const day = (d: string) => new Date(`${d.slice(0, 10)}T00:00:00Z`).toLoca
 export const moment = (d: string | Date) => new Date(d).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET";
 export const place = (s: Source) => (s.ref === "body" ? s.file : s.ref.startsWith("p") && !s.ref.includes("!") ? `${s.file}, page ${s.ref.slice(1)}` : `${s.file}, cell ${s.ref.split("!")[1]}`);
 
+const locationTotal = (l: Facts["locations"][number]) => (l.buildingValue === null || l.contentsValue === null || l.incomeValue === null ? null : l.buildingValue + l.contentsValue + l.incomeValue);
 const MONEY = /(statedTiv|Value|amount)$/;
 export function buildFields(s: Submission) {
   const x = s.data.extraction!;
@@ -32,7 +34,7 @@ export function buildFields(s: Submission) {
       by: h?.by, note: h?.note, original: h?.kind === "corrected" ? show(path, (h.from as { value: unknown } | null)?.value) : undefined,
     };
   };
-  const details = [["construction", "Construction"], ["yearBuilt", "Built"], ["areaSqFt", "Floor area (sq ft)"], ["sprinklered", "Sprinklers"]] as const;
+  const details = [["construction", "Construction"], ["yearBuilt", "Built"], ["areaSqFt", "Square feet"], ["sprinklered", "Sprinklers"]] as const;
   const values = [["buildingValue", "Building"], ["contentsValue", "Contents"], ["incomeValue", "Business income"]] as const;
   return {
     tiv: field("statedTiv", "Insured value on the application"),
@@ -41,7 +43,7 @@ export function buildFields(s: Submission) {
     industryClass: x.industryClass,
     columns: values.map(([, label]) => label),
     locations: x.locations.map((l: Extraction["locations"][number], i: number) => ({
-      id: l.id, address: field(`locations.${i}.address`, `Location ${l.id} address`), state: field(`locations.${i}.state`, `Location ${l.id} state`),
+      id: l.id, total: locationTotal(s.data.facts!.locations[i]), address: field(`locations.${i}.address`, `Location ${l.id} address`), state: field(`locations.${i}.state`, `Location ${l.id} state`),
       details: details.map(([key, label]) => ({ label, field: field(`locations.${i}.${key}`, `Location ${l.id} ${label.toLowerCase()}`) })),
       values: values.map(([key, label]) => field(`locations.${i}.${key}`, `Location ${l.id} ${label.toLowerCase()} value`)),
     })),

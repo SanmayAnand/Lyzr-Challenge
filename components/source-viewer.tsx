@@ -10,6 +10,11 @@ function PdfPage({ fileId, page, quote }: { fileId: string; page: number; quote:
   const holder = useRef<HTMLDivElement>(null);
   const [marks, setMarks] = useState<{ left: number; top: number; width: number; height: number }[]>([]);
   const [error, setError] = useState(false);
+  const firstMark = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const frame = holder.current?.parentElement;
+    if (frame && firstMark.current) frame.scrollTo({ top: firstMark.current.offsetTop - frame.clientHeight / 2 });
+  }, [marks]);
   useEffect(() => {
     let stopped = false;
     let close = () => {};
@@ -51,7 +56,7 @@ function PdfPage({ fileId, page, quote }: { fileId: string; page: number; quote:
   return (
     <div className="pdf" ref={holder}>
       <canvas ref={canvas} />
-      {marks.map((m, i) => <span key={i} className="mark" style={{ left: `${m.left}%`, top: `${m.top}%`, width: `${m.width}%`, height: `${m.height}%` }} />)}
+      {marks.map((m, i) => <span key={i} ref={i === 0 ? firstMark : undefined} className="mark" style={{ left: `${m.left}%`, top: `${m.top}%`, width: `${m.width}%`, height: `${m.height}%` }} />)}
       {error && <p className="error">This PDF could not be shown. <a href={`/api/files/${fileId}`}>Open the file</a></p>}
     </div>
   );
@@ -68,7 +73,7 @@ function Sheet({ passages, target }: { passages: DocView["passages"]; target: st
   });
   const width = Math.max(...cells.map((c) => c.col));
   return (
-    <div className="sheet">
+    <div className="sheet" tabIndex={0} role="region" aria-label="Spreadsheet">
       <p className="hint">Sheet: {sheet}</p>
       <table>
         <tbody>
@@ -103,16 +108,16 @@ export function SourceViewer({ docs, source, onOpen }: { docs: DocView[]; source
   if (!current) return <p className="hint">There are no files.</p>;
   const mine = source?.file === current.name ? source : null;
   return (
-    <>
+    <div className="viewer">
       <div className="tabs" role="group" aria-label="Files">
         {docs.map((d) => <button key={d.fileId} type="button" aria-pressed={d === current} onClick={() => onOpen({ file: d.name, ref: "", quote: "" })}>{d.name}</button>)}
       </div>
-      <div className="doc">
+      <div className="doc" tabIndex={0} role="region" aria-label="Original file">
         {current.kind === "pdf" && <PdfPage fileId={current.fileId} page={Number(mine?.ref.slice(1)) || 1} quote={mine?.quote ?? ""} />}
         {current.kind === "sheet" && <Sheet passages={current.passages} target={mine?.ref ?? ""} />}
         {current.kind === "email" && <Email text={current.passages[0]?.text ?? ""} quote={mine?.quote ?? ""} />}
       </div>
       <p className="hint"><a href={`/api/files/${current.fileId}`} target="_blank" rel="noreferrer">Open the original file</a></p>
-    </>
+    </div>
   );
 }

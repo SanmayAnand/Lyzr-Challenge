@@ -37,10 +37,23 @@ You start as Maya, an underwriting assistant. Switch people with "Working as" at
 - **Live AI:** under New submission, add Tidewater, whose schedule is in thousands, or upload your own made-up files.
 - **Audit:** switch to Grace, open Audit records and choose one at random.
 
-## Test results
+## Testing
 
-- The reading agent got 340 of 340 values right on 12 made-up submissions with Gemini 3.5 Flash-Lite. Two use unusual layouts. Real broker files will be harder and need their own test before a pilot.
-- 40 automated tests cover the rules at each limit, source checks, authority, corrections, referrals, the audit record and usage limits.
+Tested on 31 December 2026, on a local production build. Every test passed.
+
+- **Reading test:** the reading agent got 340 of 340 values right on 12 made-up submissions with Gemini 3.5 Flash-Lite. Two use unusual layouts. Real broker files will be harder and need their own test before a pilot.
+- **Unit tests (40):** the rules at each limit, source checks, authority, corrections, referrals, the audit record and usage limits.
+- **System tests (8):** the whole product used in a real browser:
+  1. Insured values disagree, the broker replies, a senior quotes, and Compliance exports the record.
+  2. An underwriter goes against the recommendation, then changes the decision.
+  3. Guide exceptions are referred up to the Chief Underwriting Officer.
+  4. A correction no document supports is refused, a duplicate is spotted, and hidden instructions are ignored.
+  5. Visitors cannot open each other's files.
+  6. Bad uploads are refused and good ones are read.
+  7. Live AI reads a schedule written in thousands.
+  8. Every main page fits a computer and a phone, and passes automated accessibility checks (axe, WCAG 2 A and AA rules).
+
+The system tests found three accessibility problems: a missing label on phones, and a table and a document viewer that could not be scrolled by keyboard. All are fixed.
 
 ## Staying inside the free AI limits
 
@@ -111,7 +124,8 @@ npm run dev
 
 | Command | What it does |
 |---|---|
-| `npm test` | Runs the automated tests, no AI needed |
+| `npm test` | Runs the unit tests, no AI needed |
+| `npm run test:system` | Uses the built app in Chrome or Edge. Run `npm run build` first. Add `-- --no-ai` to skip the live AI test |
 | `npm run evaluate` | Compares the reading agent with known answers |
 | `npm run prepare-samples` | Saves the agents' results for the ready-made samples |
 | `npm run samples` | Writes the sample files again |

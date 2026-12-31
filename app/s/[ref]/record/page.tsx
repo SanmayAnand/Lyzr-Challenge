@@ -22,8 +22,8 @@ export default async function Record({ params }: { params: Promise<{ ref: string
   return (
     <>
       <div className="page-head">
-        <div><h1>{s.data.facts?.businessName ?? s.data.title}</h1><p className="hint">Audit record for {ref}. <Link href={`/s/${ref}`}>Open the submission</Link></p></div>
-        {person.job === "compliance" ? <a className="button" href={`/api/record/${ref}`}>Export this record</a> : <p className="hint">Compliance can export this record.</p>}
+        <div><h1>{s.data.facts?.businessName ?? s.data.title}</h1><p className="lead">Audit record for {ref}. <Link href={`/s/${ref}`}>Open the submission</Link></p></div>
+        {person.job === "compliance" ? <a className="button" href={`/api/record/${ref}`}>Export this record</a> : <p className="note">Compliance can export this record.</p>}
       </div>
       <section className="panel">
         <p className={intact ? "ok" : "error"}>{intact ? "Checked. Every entry is unchanged and in order." : "Warning: this record does not match its fingerprints. An entry was changed or removed."}</p>

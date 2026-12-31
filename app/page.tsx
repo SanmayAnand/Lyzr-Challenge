@@ -1,77 +1,80 @@
 import Link from "next/link";
 import { deciderRank, personById } from "@/lib/people";
 import { getSession, getSubmissions } from "@/lib/session";
-import { statusNames, type Submission } from "@/lib/store";
+import type { Submission } from "@/lib/store";
 import { day, usd } from "@/lib/view";
 import { blockers } from "@/lib/workflow";
 
-function nextStep(s: Submission) {
+function need(s: Submission): { text: string; tone?: "bad" | "ok" } {
   const a = s.data.assessment;
-  if (s.status === "review") {
-    const stops = blockers(s);
-    return stops[0] ? stops[0] + (stops.length > 1 ? `, and ${stops.length - 1} more` : "") : "Ready to send";
+  const last = s.data.decisions.at(-1);
+  switch (s.status) {
+    case "queued": return { text: "Being read" };
+    case "failed": return { text: "The files could not be read", tone: "bad" };
+    case "review": {
+      if (a!.conflicts.length) return { text: "Insured values disagree", tone: "bad" };
+      if (a!.missing.length) return { text: a!.missing.length === 1 ? a!.missing[0].message : `${a!.missing.length} details missing`, tone: "bad" };
+      if (s.data.duplicates.length && !s.data.duplicateChecked) return { text: "Possible duplicate", tone: "bad" };
+      return blockers(s).length ? { text: "Check the insured value" } : { text: "Ready to send", tone: "ok" };
+    }
+    case "waiting": return { text: `Asked ${s.data.broker.contact || "the broker"}` };
+    case "ready": return a!.exceptions.length ? { text: `${a!.exceptions.length} guide exception${a!.exceptions.length > 1 ? "s" : ""}`, tone: "bad" } : { text: "Within the guide", tone: "ok" };
+    default: return { text: `${last!.action === "quote" ? "Quoted" : "Declined"} by ${last!.by}`, tone: last!.action === "quote" ? "ok" : undefined };
   }
-  if (s.status === "waiting") return "Request sent";
-  if (s.status === "ready" && a) return a.recommendation === "refer" ? `${a.exceptions.length} guide exception${a.exceptions.length === 1 ? "" : "s"}` : "Within the guide";
-  if (s.status === "failed") return "Read again or ask for new files";
-  return s.data.decisions.at(-1)?.reason ?? statusNames[s.status];
 }
 
-function List({ title, note, items, empty }: { title: string; note?: string; items: Submission[]; empty?: string }) {
-  if (!items.length && !empty) return null;
+function Row({ s }: { s: Submission }) {
+  const a = s.data.assessment;
+  const n = need(s);
+  const owner = s.status === "ready" ? personById(s.data.assigneeId)?.name : null;
   return (
-    <section className="list">
-      <h2>{title} <span className="count">{items.length}</span></h2>
-      {note && <p className="hint">{note}</p>}
-      {items.length === 0 ? <p className="empty">{empty}</p> : (
-        <div className="scroll">
-          <table className="queue">
-            <thead><tr><th>Business</th><th className="num">Insured value</th><th>What it needs</th><th>With</th><th>Received</th></tr></thead>
-            <tbody>
-              {items.map((s) => {
-                const a = s.data.assessment;
-                return (
-                  <tr key={s.id}>
-                    <td><Link href={`/s/${s.ref}`}>{s.data.facts?.businessName ?? s.data.title}</Link><small>{s.ref}{s.data.broker.firm && `, ${s.data.broker.firm}`}</small></td>
-                    <td className="num">{a ? (a.tiv !== null ? usd(a.tiv) : <span className="bad">Not agreed</span>) : "–"}</td>
-                    <td>{nextStep(s)}{s.data.duplicates.length > 0 && !s.data.duplicateChecked && s.status === "review" && !/duplicate/.test(nextStep(s)) && <small className="bad">Possible duplicate</small>}</td>
-                    <td>{personById(s.data.assigneeId)?.name ?? (s.status === "waiting" ? s.data.broker.contact : "Assistants")}</td>
-                    <td>{day(s.receivedDate)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </section>
+    <li>
+      <Link href={`/s/${s.ref}`} className="row">
+        <span className="who"><strong>{s.data.facts?.businessName ?? s.data.title}</strong><small>{s.ref}{s.data.broker.firm && `, ${s.data.broker.firm}`}</small></span>
+        <span className={`what ${n.tone ?? ""}`}>{n.text}{owner && <small>With {owner}</small>}</span>
+        <span className="amount">{a?.tiv ? usd(a.tiv) : a ? "Not agreed" : ""}</span>
+        <span className="when">{day(s.receivedDate).replace(/, \d+$/, "")}</span>
+      </Link>
+    </li>
   );
 }
 
-export default async function Queue() {
+export default async function Queue({ searchParams }: { searchParams: Promise<{ show?: string }> }) {
   const { person } = await getSession();
   const all = await getSubmissions();
   const by = (...status: string[]) => all.filter((s) => status.includes(s.status));
-  const review = by("review", "failed", "queued");
-  const complete = review.filter((s) => s.data.assessment && s.data.assessment.recommendation !== "hold");
-  const incomplete = review.filter((s) => !complete.includes(s));
+  const checking = by("review", "failed", "queued");
+  const complete = checking.filter((s) => s.data.assessment && s.data.assessment.recommendation !== "hold");
   const ready = by("ready");
   const mine = ready.filter((s) => s.data.assigneeId === person.id);
-  const assistant = person.job === "assistant";
   const decider = deciderRank(person.job) >= 0;
+
+  const stages = [
+    ...(decider ? [{ id: "mine", name: "With you", items: mine, empty: "Nothing is waiting for you. An assistant has to check a submission first. To do that yourself, choose Maya Okafor under “Working as”." }] : []),
+    { id: "complete", name: "Complete", items: complete, empty: "No complete submissions to check." },
+    { id: "missing", name: "Incomplete", items: checking.filter((s) => !complete.includes(s)), empty: "Nothing is incomplete." },
+    { id: "waiting", name: "Waiting for broker", items: by("waiting"), empty: "No brokers have been asked for anything." },
+    { id: "ready", name: decider ? "Other underwriters" : "With underwriters", items: ready.filter((s) => !decider || !mine.includes(s)), empty: "Nothing here yet." },
+    { id: "decided", name: "Decided", items: by("quoted", "declined"), empty: "No decisions yet." },
+  ];
+  const asked = (await searchParams).show;
+  const stage = stages.find((x) => x.id === asked) ?? stages[0];
+  const lead = decider
+    ? mine.length ? `${mine.length} ${mine.length === 1 ? "file is" : "files are"} ready for your decision.` : "No files are waiting for your decision."
+    : person.job === "compliance" ? "Every submission, wherever it is in the process."
+    : complete.length ? `${complete.length} ${complete.length === 1 ? "submission is" : "submissions are"} complete and can get an answer today.` : "Every complete submission has been checked.";
   return (
     <>
       <div className="page-head">
-        <h1>{assistant ? "Submissions to check" : decider ? "Files for your decision" : "All submissions"}</h1>
-        {assistant && <Link className="button" href="/new">Add a submission</Link>}
+        <div><h1>{person.job === "assistant" ? "Submissions" : decider ? "Your decisions" : "All submissions"}</h1><p className="lead">{lead}</p></div>
+        {person.job === "assistant" && <Link className="button" href="/new">Add a submission</Link>}
       </div>
-      {decider && <List title="With you" items={mine} empty={ready.length ? "Nothing is waiting for you." : "Nothing is waiting for you yet. An assistant has to check a submission first. To try that, choose Maya Okafor under “Working as”."} />}
-      {!assistant && <List title={decider ? "With other underwriters" : "Ready for a decision"} items={decider ? ready.filter((s) => !mine.includes(s)) : ready} />}
-      <List title="Complete" note={assistant ? "These come first, so brokers can get an answer the same day." : undefined} items={complete} empty={assistant ? "No complete submissions to check." : undefined} />
-      <List title="Something is missing" note={assistant ? "A request to the broker is already drafted for each one." : undefined} items={incomplete} />
-      <List title="Waiting for the broker" items={by("waiting")} />
-      {assistant && <List title="With underwriters" items={ready} />}
-      <List title="Decided" items={by("quoted", "declined")} />
+      <section className="sheet-panel queue">
+        <div className="stages" role="navigation" aria-label="Stages">
+          {stages.map((x) => <Link key={x.id} href={`/?show=${x.id}`} scroll={false} aria-current={x === stage ? "true" : undefined}>{x.name}<span>{x.items.length}</span></Link>)}
+        </div>
+        {stage.items.length ? <ul className="rows">{stage.items.map((s) => <Row key={s.id} s={s} />)}</ul> : <p className="empty">{stage.empty}</p>}
+      </section>
     </>
   );
 }

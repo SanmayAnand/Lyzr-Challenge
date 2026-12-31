@@ -15,12 +15,13 @@ export default async function Audit({ searchParams }: { searchParams: Promise<{ 
   return (
     <>
       <div className="page-head">
-        <div><h1>Audit records</h1><p className="hint">What was known, what was recommended, who decided and why, for every submission.</p></div>
+        <div><h1>Audit records</h1><p className="lead">What was known, what was recommended, who decided and why, for every submission.</p></div>
         {random && <Link className="button" href={`/s/${random.ref}/record`} prefetch={false}>Open one at random</Link>}
       </div>
-      <form className="form" role="search"><label>Find by business, reference, broker or underwriter<input name="q" defaultValue={q} /></label></form>
-      <div className="scroll">
-        <table className="queue">
+      <section className="panel">
+      <form className="search" role="search"><label>Find by business, reference, broker or underwriter<input name="q" defaultValue={q} /></label><button className="plain">Find</button></form>
+      <div className="scroll" tabIndex={0} role="region" aria-label="Table">
+        <table className="records">
           <thead><tr><th>Business</th><th>Status</th><th>Last decision</th><th>Decided by</th><th>Received</th></tr></thead>
           <tbody>
             {found.map((s) => {
@@ -31,6 +32,7 @@ export default async function Audit({ searchParams }: { searchParams: Promise<{ 
         </table>
         {!found.length && <p className="empty">Nothing matches “{q}”.</p>}
       </div>
+      </section>
       <form action={startOver}><button className="plain">Start again with fresh samples</button></form>
     </>
   );

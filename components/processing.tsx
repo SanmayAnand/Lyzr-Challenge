@@ -29,5 +29,5 @@ export function Processing({ refName }: { refName: string }) {
     ask();
     return () => { stopped = true; clearTimeout(timer); };
   }, [refName, router]);
-  return <section className="panel reading" role="status"><span className="pulse" aria-hidden /><p>{message}</p></section>;
+  return <section className="panel reading" role="status" style={{ display: "flex" }}><span className="pulse" aria-hidden /><p>{message}</p></section>;
 }

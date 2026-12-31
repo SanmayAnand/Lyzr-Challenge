@@ -37,6 +37,9 @@ drop trigger if exists events_are_final on events;
 create trigger events_are_final before update or delete on events for each row execute function refuse_change();
 `;
 
+// Only one server can use a local database at a time, so tests point this somewhere else.
+const LOCAL_DB = process.env.LOCAL_DB || ".data/db";
+
 async function connect(): Promise<Db> {
   if (process.env.DATABASE_URL) {
     const { Pool } = await import("pg");
@@ -65,8 +68,8 @@ async function connect(): Promise<Db> {
   }
   if (process.env.VERCEL) throw new Error("DATABASE_URL is not set. Connect a Postgres database to this Vercel project.");
   const { PGlite } = await import("@electric-sql/pglite");
-  if (process.env.TEST_DB !== "memory") (await import("node:fs")).mkdirSync(".data", { recursive: true });
-  const lite = process.env.TEST_DB === "memory" ? new PGlite() : new PGlite(".data/db");
+  if (process.env.TEST_DB !== "memory") (await import("node:fs")).mkdirSync(LOCAL_DB, { recursive: true });
+  const lite = process.env.TEST_DB === "memory" ? new PGlite() : new PGlite(LOCAL_DB);
   type Lite = { query(sql: string, params?: unknown[]): Promise<{ rows: unknown[] }>; exec(sql: string): Promise<unknown> };
   const wrap = (q: Lite, nested: boolean): Db => ({
     query: async <T>(sql: string, params: unknown[] = []) => (await q.query(sql, params)).rows as T[],
