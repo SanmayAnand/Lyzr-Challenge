@@ -11,8 +11,12 @@ import { getSubmission, listSubmissions, UserError, type Submission } from "../l
 import * as work from "../lib/workflow.ts";
 import { readFile } from "node:fs/promises";
 import { readDocument } from "../lib/documents.ts";
-import { fieldChecks, performance } from "../lib/insights.ts";
+import { fieldChecks, performance, testFiles } from "../lib/insights.ts";
 import { checkSources } from "../lib/reader.ts";
+import { firstGuide } from "../lib/guide.ts";
+import { guideInUse } from "../lib/guide-in-use.ts";
+import { byUrgency, urgency } from "../lib/priority.ts";
+import { ask } from "../lib/questions.ts";
 import { draftReminder, reminderDue } from "../lib/reminders.ts";
 
 process.env.TEST_DB = "memory";
@@ -197,4 +201,104 @@ test("performance counts and corrections come from the visitor's own records", a
   assert.equal(year.corrected, 1);
   assert.equal(year.latest.text, "1912 changed to 2012");
   assert.deepEqual(await fieldChecks(db, "someone-else"), []);
+});
+
+/** Loads a sample and uses its saved reading, so no AI is involved. */
+async function loadSaved(id: string) {
+  const ref = await load(id);
+  assert.equal(await processSubmission(db, await get(ref), { allowLive: false }), "done");
+  return ref;
+}
+
+test("a missing page is noticed from the page numbers, and the broker is asked for it", async () => {
+  const s = await get(await loadSaved("TF-1019"));
+  assert.ok(s.data.assessment!.missing.some((m) => m.message === "Page 2 of 3 of schedule.pdf is missing"));
+  await work.sendRequest(db, maya, s, "Missing page", "Please send page 2.");
+  await work.receiveReply(db, await get(s.ref), null);
+  assert.equal(await processSubmission(db, await get(s.ref), { allowLive: false }), "done");
+  assert.equal((await get(s.ref)).data.assessment!.recommendation, "quote");
+});
+
+test("a test file records whether the planted mistake was caught, and never goes further", async () => {
+  const missed = await loadSaved("TF-1021");
+  let s = await get(missed);
+  assert.equal(s.data.facts!.locations[1].yearBuilt, 1996);
+  assert.deepEqual(work.openChecks(s.data), [], "nothing on screen gives the test away");
+  await work.confirmTiv(db, maya, s);
+  await work.sendToUnderwriter(db, maya, await get(missed), { allowLive: false });
+  s = await get(missed);
+  assert.deepEqual([s.status, s.data.testResult!.caught, s.data.policyRecord, s.data.assigneeId], ["tested", false, undefined, undefined]);
+
+  const caught = await loadSaved("TF-1021");
+  await work.correctValue(db, maya, await get(caught), "locations.1.yearBuilt", "1961", "That was the roof", { allowLive: false });
+  s = await get(caught);
+  assert.deepEqual([s.status, s.data.testResult!.caught], ["tested", true]);
+  await refused(work.decide(db, anita, s, decision("quote", "Within the guide")), /not ready/);
+
+  const all = await listSubmissions(db, WS);
+  assert.equal(testFiles(all).done.length, 2);
+  assert.equal(performance(all).total, all.length - 2);
+  assert.ok(!(await fieldChecks(db, WS)).some((f) => f.latest.ref === caught), "a planted mistake is not counted against the agent");
+});
+
+test("a new guide needs the Chief Underwriting Officer, changes open files and leaves decided ones alone", async () => {
+  const ws = "guide";
+  const { seedWorkspace } = work;
+  await seedWorkspace(db, ws);
+  const at = async (ref: string) => (await getSubmission(db, ws, ref))!;
+  await work.confirmTiv(db, maya, await at("TF-1001"));
+  await work.sendToUnderwriter(db, maya, await at("TF-1001"), { allowLive: false });
+  await work.decide(db, hannah, await at("TF-1001"), decision("quote", "Within the guide"));
+  const settings = { ...firstGuide.settings, underwriterMax: 7_000_000 };
+  await refused(work.approveGuide(db, anita, ws, settings, "Too much with one person"), /Chief Underwriting Officer/);
+  await refused(work.approveGuide(db, victor, ws, firstGuide.settings, "Too much with one person"), /Nothing is different/);
+  await refused(work.approveGuide(db, victor, ws, { ...settings, seniorMax: 5_000_000 }, "Too much with one person"), /higher/);
+  assert.equal((await at("TF-1007")).data.assessment!.requiredRole, "senior");
+  const before = (await at("TF-1013")).data.assessment!;
+  await work.approveGuide(db, victor, ws, settings, "Too much with one person");
+  const [open, decided] = [await at("TF-1013"), await at("TF-1001")];
+  assert.deepEqual([before.requiredRole, open.data.assessment!.requiredRole, open.data.assessment!.guideVersion], ["underwriter", "senior", "2026.12-demo-3"]);
+  assert.deepEqual([decided.data.assessment!.requiredRole, decided.data.assessment!.guideVersion], ["underwriter", firstGuide.version]);
+  assert.equal((await readEvents(db, ws, null)).intact, true);
+  assert.equal((await at("TF-1004")).data.assessment!.guideVersion, "2026.12-demo-3");
+  assert.deepEqual(await guideInUse(db, "someone-else"), firstGuide);
+});
+
+test("the queue puts the nearest start date and the longest wait first, and ignores the broker", async () => {
+  const s = await get(await loadSaved("TF-1005"));
+  const now = new Date("2026-12-31T15:00:00Z");
+  const make = (startDate: string, receivedDate: string, firm = "A") => ({ ...s, receivedDate, data: { ...s.data, broker: { ...s.data.broker, firm }, facts: { ...s.data.facts!, startDate } } });
+  assert.equal(urgency(make("2027-01-10", "2026-12-31"), now).reason, "Starts in 10 days");
+  assert.equal(urgency(make("2027-06-01", "2026-12-24"), now).reason, "Waiting 5 working days");
+  assert.equal(urgency(make("2026-12-30", "2026-12-31"), now).reason, "Start date has passed");
+  assert.deepEqual(urgency(make("2027-01-10", "2026-12-31", "A"), now), urgency(make("2027-01-10", "2026-12-31", "Zed"), now));
+  const order = byUrgency([make("2027-06-01", "2026-12-31"), make("2027-01-10", "2026-12-31"), make("2027-06-01", "2026-12-24")], now).map((x) => x.u.reason);
+  assert.deepEqual(order, ["Starts in 10 days", "Waiting 5 working days", "High insured value"]);
+});
+
+test("questions are few, need a source, and are given back when the AI is busy", async () => {
+  const ref = await loadSaved("TF-1001");
+  const reply = (a: object): ModelClient => async () => JSON.stringify(a);
+  const put = async (who: typeof maya, q: string, client: ModelClient, allowLive = true) => {
+    await db.query("delete from model_cooldowns");
+    await db.query("delete from model_calls");
+    return ask(db, who, await get(ref), q, { client, allowLive });
+  };
+  const good = { found: true, answer: "One claim of $18,500, and one of $999,999.", sources: [{ file: "claims-history.pdf", ref: "p1", quote: "$18,500" }, { file: "claims-history.pdf", ref: "p1", quote: "$999,999" }] };
+  await refused(put(grace, "Any claims?", reply(good)), /Only assistants and underwriters/);
+  await refused(put(hannah, "Any claims?", reply(good), false), /not available where you are/);
+  const busy: ModelClient = async () => { throw Object.assign(new Error("Quota exceeded per day"), { status: 429 }); };
+  await refused(put(hannah, "Any claims?", busy), /did not use up a question/);
+  assert.equal((await db.query("select 1 from questions")).length, 0);
+
+  await put(hannah, "Any claims?", reply(good));
+  await put(hannah, "Who owns the building?", reply({ found: true, answer: "Bob owns it.", sources: [{ file: "email.txt", ref: "body", quote: "owned by Bob" }] }));
+  const [first, second] = (await get(ref)).data.questions!;
+  assert.deepEqual([first.sources.length, first.warnings], [1, ["999,999 is not written in the files."]]);
+  assert.match(second.answer, /could not show where/);
+  await refused(put(hannah, "One more thing?", reply(good)), /had its 2 questions/);
+
+  await db.query("insert into questions (id, workspace) select 'x' || n, $1 from generate_series(1, 5) n", [WS]);
+  const other = await loadSaved("TF-1005");
+  await refused(ask(db, hannah, await get(other), "Any claims here?", { client: reply(good), allowLive: true }), /today's 5 questions/);
 });

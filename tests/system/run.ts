@@ -158,6 +158,40 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
     await open("/agents");
     await see("Insured value on the application");
   },
+  async "a test file shows whether a person checked, and stops there"({ page, as, open, see, click, check }) {
+    await open("/s/TF-1021");
+    await see("Nothing is missing, nothing conflicts");
+    check(!/test file|planted/i.test(await page.content()), "the page gives the test away");
+    await page.getByRole("button", { name: "1996" }).click();
+    await page.locator(".mark").first().waitFor();
+    await page.getByText("Fix a misread value").click();
+    await page.getByLabel("What the file says").fill("1961");
+    await click("Save");
+    await see("This was a test file");
+    await see(/Maya Okafor caught the mistake/);
+    await as("grace");
+    await open("/performance");
+    await see("of 1 caught");
+    await see("None are in the queue now");
+  },
+  async "a guide change is tried first, then approved by the Chief Underwriting Officer"({ page, as, open, see, click, check }) {
+    await open("/agents/guide");
+    await page.getByLabel(/^Underwriter can quote up to/).fill("7,000,000");
+    await see("submissions would get a different result");
+    await see("Only the Chief Underwriting Officer can approve them");
+    check(await page.getByRole("button", { name: /Approve/ }).count() === 0, "an assistant was offered the approval");
+    await as("victor");
+    await open("/agents/guide");
+    await page.getByLabel(/^Senior underwriter can quote up to/).fill("5,000,000");
+    await see("must be higher than an underwriter's");
+    await page.getByLabel(/^Senior underwriter can quote up to/).fill("50,000,000");
+    await page.getByLabel(/^Underwriter can quote up to/).fill("7,000,000");
+    await page.getByLabel("Why is it changing?").fill("Two large losses last quarter.");
+    await click("Approve and use this guide");
+    await see("Underwriter can quote up to: $10,000,000 to $7,000,000");
+    await open("/s/TF-1001");
+    await see("Needs a senior underwriter. Set by guide 2026.12-demo-3");
+  },
   async "visitors are separate, and wrong addresses are handled"({ page, open, see, check, browser }) {
     await open("/s/TF-1002");
     const link = await page.getByRole("link", { name: "Open the original file" }).getAttribute("href");
@@ -167,8 +201,7 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
     const records = await (await other.request.get(`${url}/api/policy-system`)).json();
     check(records.records.length === 0, "another visitor sees policy records");
     await other.close();
-    const missing = await page.goto(`${url}/s/TF-9999`);
-    check(missing!.status() === 404 || (await page.getByText("That page was not found").count()) > 0, "an unknown reference is not handled");
+    await open("/s/TF-9999");
     await see("That page was not found");
   },
   async "uploads: bad files refused, good files read, names shown safely"({ page, open, see, click, check }) {
@@ -194,6 +227,17 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
     await see("The files could not be read");
   },
   ...(live && {
+    async "live AI answers a question and shows where"({ page, as, open, see, click }: Tools) {
+      await open("/s/TF-1007");
+      await as("anita");
+      await page.getByLabel("Your question").fill("Is there a spray area?");
+      await click("Ask");
+      await page.locator(".answers .value").first().waitFor({ timeout: 45_000 });
+      await see("1 of 2 questions left");
+      await page.locator(".answers .value").first().click();
+      await page.locator(".mark").first().waitFor();
+      await see("Source of an answer");
+    },
     async "live AI and our own text recognition read a new scan"({ page, open, see, click, check }: Tools) {
       const file = (name: string) => readFileSync(`samples/files/TF-1013/${name}`);
       await open("/new");
@@ -230,7 +274,7 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
     const problems: string[] = [];
     for (const [width, height] of [[1440, 900], [390, 844]]) {
       await page.setViewportSize({ width, height });
-      for (const path of ["/", "/s/TF-1004", "/s/TF-1008/record", "/new", "/audit", "/agents", "/performance", "/policy-system"]) {
+      for (const path of ["/", "/s/TF-1004", "/s/TF-1008/record", "/new", "/audit", "/agents", "/performance", "/agents/guide", "/policy-system"]) {
         await open(path);
         await page.locator("main h1").waitFor();
         if (path === "/s/TF-1004") await page.locator(".mark").first().waitFor();

@@ -9,6 +9,8 @@ import { getSession, liveAllowed } from "./session";
 import { getSubmission, UserError, type Submission } from "./store";
 import * as work from "./workflow";
 import { changes } from "./changes";
+import { settingNames, type GuideSettings } from "./guide";
+import { ask as askQuestion } from "./questions";
 
 export type Result = { error?: string; done?: string };
 type Session = Awaited<ReturnType<typeof getSession>>;
@@ -59,6 +61,22 @@ export const sendToUnderwriter = async (_: Result, f: FormData) =>
   act(f, async ({ db, person, s }) => work.sendToUnderwriter(db, person, s, { allowLive: await liveAllowed() }), "Sent to the underwriter");
 export const decide = async (_: Result, f: FormData) =>
   act(f, ({ db, person, s }) => work.decide(db, person, s, { action: text(f, "action"), reason: text(f, "reason"), note: text(f, "note"), override: text(f, "override"), referTo: text(f, "referTo") }), "Decision recorded");
+
+export const ask = async (_: Result, f: FormData) => act(f, async ({ db, person, s }) => askQuestion(db, person, s, text(f, "question"), { allowLive: await liveAllowed() }), "Answered");
+
+export async function approveGuide(_: Result, f: FormData): Promise<Result> {
+  const { db, workspace, person } = await getSession();
+  const settings = Object.fromEntries(Object.keys(settingNames).map((k) => [k, Number(text(f, k) || NaN)])) as GuideSettings;
+  try {
+    await work.approveGuide(db, person, workspace, settings, text(f, "note"));
+  } catch (error) {
+    if (error instanceof UserError) return { error: error.message };
+    console.error(error);
+    return { error: "Something went wrong. Reload the page to see which guide is in use." };
+  }
+  refresh();
+  return { done: "Approved. Files still being checked now use this guide." };
+}
 
 async function create(run: (x: Session) => Promise<string>): Promise<Result> {
   let ref: string;

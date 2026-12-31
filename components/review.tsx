@@ -30,7 +30,7 @@ function Selected({ field, canEdit, refName, scanned }: { field: Field; canEdit:
     corrected: `Corrected by ${field.by}. The agent read: ${field.original}.`,
     confirmed: `Confirmed by ${field.by}: ${field.note}`,
   }[field.state];
-  const editable = canEdit && !field.path.startsWith("brokerComments") && field.path !== "scheduleUnit";
+  const editable = canEdit && !/^(brokerComments|questions)/.test(field.path) && field.path !== "scheduleUnit";
   return (
     <div className="selected">
       <h2>{field.label}</h2>

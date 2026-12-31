@@ -32,6 +32,8 @@ create table if not exists model_calls (
 );
 create index if not exists model_calls_by_model on model_calls (model, started_at);
 create table if not exists model_cooldowns (model text primary key, until timestamptz not null);
+-- One row per question answered by live AI, so the small limits hold across every server.
+create table if not exists questions (id text primary key, workspace text not null, asked_at timestamptz not null default now());
 create or replace function refuse_change() returns trigger language plpgsql as $$ begin raise exception 'The audit record cannot be changed'; end $$;
 drop trigger if exists events_are_final on events;
 create trigger events_are_final before update or delete on events for each row execute function refuse_change();

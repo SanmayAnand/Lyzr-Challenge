@@ -4,7 +4,10 @@ import { addEvent, sha256 } from "./audit.ts";
 import { whatChanged } from "./changed.ts";
 import type { Db } from "./db.ts";
 import { databaseGate } from "./dbgate.ts";
-import type { SourceDocument } from "./documents.ts";
+import { missingPages, type SourceDocument } from "./documents.ts";
+import { guideInUse } from "./guide-in-use.ts";
+import { buildGuide } from "./guide.ts";
+import { plant } from "./planted.ts";
 import { BusyError, geminiClient, type ModelClient } from "./gemini.ts";
 import { checkSources, isVerified, READER_VERSION, readSubmission, toFacts, type Extraction } from "./reader.ts";
 import { prepared, type Saved } from "./prepared.ts";
@@ -17,13 +20,13 @@ export const readKey = (documents: SourceDocument[]) =>
   `${READER_VERSION}:${sha256(documents.map((d) => `${d.name}=${sha256(d.bytes)}`).sort().join("\n"))}`;
 export const writeKey = (evidence: unknown) => `${WRITER_VERSION}:${sha256(JSON.stringify(evidence))}`;
 
-async function recall<T>(db: Db, key: string): Promise<Saved<T> | null> {
+export async function recall<T>(db: Db, key: string): Promise<Saved<T> | null> {
   const ready = prepared<T>(key);
   if (ready) return ready;
   const [row] = await db.query<{ value: string }>("select value from ai_cache where key = $1", [key]);
   return row ? JSON.parse(row.value) : null;
 }
-async function remember(db: Db, key: string, saved: Saved<unknown>) {
+export async function remember(db: Db, key: string, saved: Saved<unknown>) {
   await db.query("insert into ai_cache (key, value) values ($1, $2) on conflict (key) do update set value = excluded.value, created_at = now()", [key, JSON.stringify(saved)]);
 }
 const run = (version: string, s: Saved<unknown>, reused: boolean): AiRun => ({ version, model: s.model, at: s.at, reused });
@@ -58,8 +61,9 @@ export function findDuplicates(ref: string, facts: Facts, others: Submission[]) 
 /** Recalculates everything the rules decide. No AI involved. */
 export async function reassess(db: Db, s: Submission) {
   const x = applyHuman(s.data.extraction!, s.data.human);
-  s.data.facts = toFacts(x, s.receivedDate);
-  s.data.assessment = assess(s.data.facts);
+  s.data.guide = await guideInUse(db, s.workspace);
+  s.data.facts = toFacts(x, s.receivedDate, s.data.missingPages);
+  s.data.assessment = assess(s.data.facts, buildGuide(s.data.guide));
   s.data.evidence = buildEvidence(s.data.facts, s.data.assessment, x.brokerComments.filter((c) => s.data.checks!.some((k) => k.verified && k.path === `brokerComments.${x.brokerComments.indexOf(c)}`)).map((c) => c.value));
   s.data.duplicates = findDuplicates(s.ref, s.data.facts, await listSubmissions(db, s.workspace));
 }
@@ -105,10 +109,15 @@ export async function processSubmission(db: Db, s: Submission, given: PipelineOp
       await remember(db, key, saved);
     }
     const replied = Boolean(s.data.beforeReply);
-    s.data.extraction = saved.value;
-    s.data.checks = checkSources(saved.value, documents).map(({ path, verified }) => ({ path, verified }));
+    const test = plant(s.data.sampleId, saved.value);
+    const read = test?.extraction ?? saved.value;
+    if (test) s.data.planted = test.planted;
+    s.data.extraction = read;
+    s.data.missingPages = missingPages(documents);
+    for (const q of s.data.questions ?? []) q.old = true; // Answered from files that may have changed since.
+    s.data.checks = checkSources(read, documents).map(({ path, verified }) => ({ path, verified }));
     // Keep a person's earlier check only where the agent read the same value again.
-    s.data.human = Object.fromEntries(Object.entries(s.data.human).filter(([path, h]) => isDeepStrictEqual(at(saved.value, path), h.from)));
+    s.data.human = Object.fromEntries(Object.entries(s.data.human).filter(([path, h]) => isDeepStrictEqual(at(read, path), h.from)));
     delete s.data.tivConfirmed;
     delete s.data.error;
     delete s.data.readFresh;

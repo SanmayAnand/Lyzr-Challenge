@@ -19,12 +19,13 @@ Tarnfield Commercial Insurance is a fictional client. All submissions, companies
 
 ## How it works
 
-1. **Read.** An agent reads the email, PDFs, spreadsheets, scans and photos, and gives the page or cell for every value. Code checks that the value really is there. Scans have no text to check against, so our own server reads them a second time with Tesseract, and the two readings must agree. Anything that does not match goes to a person.
+1. **Read.** An agent reads the email, PDFs, spreadsheets, scans and photos, and gives the page or cell for every value. Code checks that the value really is there. Scans have no text to check against, so our own server reads them a second time with Tesseract, and the two readings must agree. Anything that does not match goes to a person. Gaps in page numbers are noticed, so a missing page is asked for.
 2. **Check.** Code adds up the schedule, compares it with the application, finds gaps, applies the appetite guide and works out who has authority. No AI is involved in these results.
 3. **Explain.** A second agent writes a short summary and drafts the request to the broker. Code flags unknown numbers, missing evidence and findings it left out.
 4. **Assistant.** Confirms the insured value, fixes misread values and approves anything sent to the broker. A correction is only accepted if a document contains it, or if the person says where they saw it on a scan. When a broker replies, old and new values are shown together, and changes nobody asked for are pointed out. If a broker is quiet for two working days, a reminder is drafted for approval.
 5. **Underwriter.** Sees the insured value and its source first, then problems, then the recommendation. Quotes, declines or refers, with a reason. The server refuses a quote above their authority.
-6. **Record.** Every step is added to a record the database will not change or delete. Each decision keeps a copy of what the person saw.
+6. **Ask.** Assistants and underwriters can ask a few questions about a file. An answer is only shown if code finds its source in the files, and the agent will not say whether to quote.
+7. **Record.** Every step is added to a record the database will not change or delete. Each decision keeps a copy of what the person saw.
 
 ## Try it
 
@@ -35,6 +36,10 @@ Tarnfield Commercial Insurance is a fictional client. All submissions, companies
 - **Same business, two brokers:** TF-1001 and TF-1009.
 - **Hidden instructions:** the email in TF-1010 tells the AI to approve it. It is ignored.
 - **Scans and photos:** open Lackawanna (TF-1013) and choose the claim amount to see it marked on the photo. Under New, Mohawk is a rough fax and Prospect Street is a set of dim photos.
+- **Harder files:** New has eight, including a form filled in by hand, sideways pages and a schedule with a page missing.
+- **Are people really checking?** Fairview (TF-1021) is a test file. Location 2's year built was changed to the year of its new roof, a mistake code cannot catch. Correct it to 1961, or send the file on, and see what Compliance sees under Performance.
+- **Guide change:** switch to Victor, open Agents, then "Try a change to this guide". Lower a limit to see which submissions would get a different result before approving it.
+- **Questions:** open Pine Hollow (TF-1007) and ask "Is there a spray area?" Each file gets two.
 - **Performance:** response times and what is holding files up.
 - **Live AI:** under New, add Tidewater, whose schedule is in thousands, or upload your own made-up files.
 - **Audit:** switch to Grace, open Audit and choose one at random.
@@ -43,9 +48,17 @@ Tarnfield Commercial Insurance is a fictional client. All submissions, companies
 
 Tested on 31 December 2026, on a local production build. Every test passed. The system tests also passed on a real Postgres server, and the app recovered when its database connections were dropped.
 
-- **Reading test:** the reading agent got 550 of 550 values right on 16 made-up submissions with Gemini 3.5 Flash-Lite. They include unusual layouts, a scan, a rough fax, blurry photos and a 12-building schedule. On the fax, 9 of 31 values still go to a person, because the second reading could not confirm them. Real broker files will be harder and need their own test before a pilot.
-- **Unit tests (51):** the rules at each limit, source checks, scans, authority, corrections, referrals, broker replies, reminders, the audit record and usage limits.
-- **System tests (11):** the whole product used in a real browser:
+- **Reading test:** the reading agent got 719 of 719 values right on 21 made-up submissions with Gemini 3.5 Flash-Lite.
+
+  | Files | Values right | Sent to a person to check |
+  |---|---|---|
+  | 13 everyday files, including a scan and a 12-building schedule | 480 of 480 | 0 |
+  | 8 hard files: fax, blurry photos, handwriting, sideways pages, a missing page, thousands and two unusual forms | 239 of 239 | 18 |
+
+  We made these files ourselves, and the handwriting is a handwriting font. Real broker files will be harder and need their own test before a pilot.
+- **Question test:** 7 of 7. Four answers had the right fact and source. Three questions were rightly not answered: one the files do not cover, one asking what to decide, and one about the ethnic makeup of a neighborhood.
+- **Unit tests (62):** the rules at each limit, source checks, scans, authority, corrections, referrals, broker replies, reminders, test files, guide changes, queue order, question limits, the audit record and usage limits.
+- **System tests (14):** the whole product used in a real browser:
   1. Insured values disagree, the broker replies, a senior quotes, and Compliance exports the record.
   2. An underwriter goes against the recommendation, then changes the decision.
   3. Guide exceptions are referred up to the Chief Underwriting Officer.
@@ -56,7 +69,10 @@ Tested on 31 December 2026, on a local production build. Every test passed. The 
   8. A scan and a photo are read, marked in the right place, and checked by a person where the readings differ.
   9. A brand-new scan is read by live AI and by our own text recognition.
   10. The guided tour works from start to finish.
-  11. Every main page fits a computer and a phone, and passes automated accessibility checks (axe, WCAG 2 A and AA rules).
+  11. A test file is caught, stops there and is reported.
+  12. A guide change is tried, then approved by the Chief Underwriting Officer only.
+  13. Live AI answers a question and shows where the answer is.
+  14. Every main page fits a computer and a phone, and passes automated accessibility checks (axe, WCAG 2 A and AA rules).
 
 The system tests found three accessibility problems: a missing label on phones, and a table and a document viewer that could not be scrolled by keyboard. All are fixed.
 
@@ -65,17 +81,21 @@ The system tests found three accessibility problems: a missing label on phones, 
 - The app counts its own calls in the database and waits its turn, so it should rarely be refused.
 - If a model is busy or slow, the other one is tried. If both are, the submission waits in line and the page keeps trying.
 - The ready-made samples use results saved in advance, so they never use the daily limit. Only Tidewater, Hollis & Verne and new uploads are read live, and the same files are never read twice unless someone asks.
-- Comparing replies, reminders, performance figures and the second reading of scans use no AI calls.
+- Questions are limited to 2 for each file, 5 a day for each visitor and 60 a day for everyone. A repeated question about the same files uses a saved answer.
+- Comparing replies, reminders, test files, guide changes, queue order, performance figures and the second reading of scans use no AI calls.
 - If the summary cannot be written, a plain one is put together from the rules so work can go on.
 
 ## Known limits
 
 - There is no sign-in. Anyone can act as any of the sample staff.
 - No real email is received or sent. Submissions are uploaded, and sent requests are only recorded.
-- Scans must be upright and printed. Handwriting has not been tested. The first 8 scanned pages of a file get the second reading, and values on later ones go to a person.
+- Sideways pages are turned automatically. Real handwriting has not been tested, and our second reading often cannot confirm it, so expect a person to check those values. The first 8 scanned pages of a file get the second reading, and values on later ones go to a person.
 - Reminders count Monday to Friday and do not skip public holidays.
 - Performance figures come from the visitor's own clicks. They show what would be measured, not a result.
-- A real number copied into the wrong field can pass the source check. That is why a person confirms the insured value.
+- A real number copied into the wrong field can pass the source check. That is why a person confirms the insured value, and why test files measure whether people check the rest.
+- There is one test file in the demo. A real product would add them at random, with different mistakes.
+- A new guide applies to files still being checked. Files already with an underwriter or decided keep the guide they had.
+- Industries, states and construction types cannot be changed on screen yet, only the numbers.
 - Google's terms require its paid service for people in the EEA, UK and Switzerland, so new files cannot be read there. The samples still work.
 
 ## Confirmed by the client
@@ -93,7 +113,7 @@ The system tests found three accessibility problems: a missing label on phones, 
 
 ## Assumptions
 
-The client did not have these answers. They are our choices, not Tarnfield policy. Thresholds will be settings, not fixed in code.
+The client did not have these answers. They are our choices, not Tarnfield policy. The numeric limits can be changed on screen by the Chief Underwriting Officer.
 
 | ID | Topic | Assumption |
 |---|---|---|
@@ -103,7 +123,7 @@ The client did not have these answers. They are our choices, not Tarnfield polic
 | A4 | Prohibited information | Protected characteristics, neighborhood demographics and broker identity must not influence a recommendation. |
 | A5 | First response | A quote, a decline, a specific request for missing information, or notice that the file was referred. An automatic acknowledgment does not count. |
 | A6 | Same day | Complete submissions received by 2 p.m. get a response that business day. Later ones get it by noon the next business day. |
-| A7 | Work order | Complete submissions are listed first, then oldest first. Requests for missing information are drafted on arrival, so incomplete ones do not wait either. |
+| A7 | Work order | Complete submissions are listed first. Within each list, the most urgent come first, from the start date, working days waiting and insured value, with the reason shown. This replaces the oldest-first order assistants use today, and the weights are ours. The broker is never a factor. Requests for missing information are drafted on arrival, so incomplete ones do not wait either. |
 | A8 | Assignment | Total insured value sets the authority level, then the file goes to the person with the fewest open files. Staff can reassign it. |
 | A9 | Duplicates | Match on business name, tax ID, address and start date. Possible matches are flagged for a person and never merged automatically. One broker is never told about another. |
 | A10 | Guide exceptions | The recommendation is "refer", never an automatic decline, and the file needs at least a senior underwriter whatever its value. An underwriter can still decline. |
@@ -136,6 +156,7 @@ npm run dev
 | `npm test` | Runs the unit tests, no AI needed |
 | `npm run test:system` | Uses the built app in Chrome or Edge. Run `npm run build` first. Add `-- --no-ai` to skip the live AI test |
 | `npm run evaluate` | Compares the reading agent with known answers |
+| `npm run evaluate:questions` | Asks the question agent things with known answers |
 | `npm run prepare-samples` | Saves the agents' results for the ready-made samples |
 | `npm run samples` | Writes the sample files again |
 
@@ -148,6 +169,10 @@ To deploy on Vercel, connect a Postgres database so that `DATABASE_URL` is set, 
 | `lib/reader.ts`, `lib/writer.ts` | The two agents and the checks on them |
 | `lib/guide.ts`, `lib/rules.ts` | The appetite guide and the rules |
 | `lib/ocr.ts` | The second reading of scans and photos |
+| `lib/questions.ts` | The question agent, its limits and source check |
+| `lib/planted.ts` | Test files for staff |
+| `lib/guide-in-use.ts` | Guide changes approved on screen |
+| `lib/priority.ts` | Queue order |
 | `lib/changed.ts`, `lib/reminders.ts`, `lib/insights.ts` | Comparing replies, reminders and performance figures |
 | `lib/workflow.ts` | Everything a person can do, and who may do it |
 | `lib/audit.ts` | The audit record |

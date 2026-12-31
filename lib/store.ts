@@ -6,14 +6,15 @@ import { readDocument, type InputFile, type SourceDocument } from "./documents.t
 import type { Changes } from "./changed.ts";
 import { OCR_VERSION, type ScannedPage } from "./ocr.ts";
 import { prepared } from "./prepared.ts";
-import type { Extraction } from "./reader.ts";
+import type { GuideInUse } from "./guide.ts";
+import type { Cited, Extraction } from "./reader.ts";
 import type { Assessment, Facts } from "./rules.ts";
 import type { Brief, Evidence } from "./writer.ts";
 
-export type Status = "queued" | "failed" | "review" | "waiting" | "ready" | "quoted" | "declined";
+export type Status = "queued" | "failed" | "review" | "waiting" | "ready" | "quoted" | "declined" | "tested";
 export const statusNames: Record<Status, string> = {
   queued: "Being read", failed: "Could not be read", review: "To check", waiting: "Waiting for broker",
-  ready: "Ready for decision", quoted: "Quoted", declined: "Declined",
+  ready: "Ready for decision", quoted: "Quoted", declined: "Declined", tested: "Test file",
 };
 
 export type Check = { path: string; verified: boolean };
@@ -25,6 +26,7 @@ export type Decision = {
   by: string; role: string; at: string; referredTo: string | null;
 };
 export type Message = { by: string; at: string; subject: string; body: string };
+export type Question = { question: string; answer: string; sources: { file: string; ref: string; quote: string }[]; warnings: string[]; by: string; at: string; model: string; old?: boolean };
 export type SubmissionData = {
   title: string;
   broker: { firm: string; contact: string; email: string };
@@ -33,6 +35,12 @@ export type SubmissionData = {
   /** Someone asked for a new reading, so saved results are not reused. */
   readFresh?: boolean;
   extraction?: Extraction;
+  missingPages?: string[];
+  guide?: GuideInUse;
+  /** A mistake put there on purpose. Never sent to the screen until the test is over. */
+  planted?: { path: string; truth: Cited; shown: Cited };
+  testResult?: { caught: boolean; by: string; at: string };
+  questions?: Question[];
   checks?: Check[];
   human: Record<string, HumanCheck>;
   facts?: Facts;

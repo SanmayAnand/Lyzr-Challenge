@@ -16,7 +16,14 @@ const etDay = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: "America/Ne
 
 export type HoldUp = { why: string; refs: { ref: string; name: string }[]; value: number };
 
-export function performance(all: Submission[], now = new Date()) {
+/** How test files went: were the planted mistakes noticed? */
+export function testFiles(all: Submission[]) {
+  const done = all.filter((s) => s.status === "tested");
+  return { open: all.filter((s) => s.data.planted && s.status !== "tested").length, done: done.map((s) => ({ ref: s.ref, name: s.data.facts?.businessName ?? s.data.title, ...s.data.testResult! })) };
+}
+
+export function performance(everything: Submission[], now = new Date()) {
+  const all = everything.filter((s) => s.status !== "tested");
   const answered = all.filter((s) => s.data.firstResponseAt);
   // Measured from when a file reached the product, because the samples carry fixed dates.
   const waits = answered.map((s) => +new Date(s.data.firstResponseAt!) - +s.createdAt);
@@ -63,7 +70,7 @@ export type FieldChecks = { field: string; corrected: number; confirmed: number;
 /** Which values people had to fix or confirm. Taken from the audit record, so nothing drops out when a file is read again. */
 export async function fieldChecks(db: Db, workspace: string): Promise<FieldChecks[]> {
   const rows = await db.query<{ ref: string; body: string }>(
-    "select s.ref, e.body from events e join submissions s on s.id = e.submission_id where e.workspace = $1 order by e.id", [workspace]);
+    "select s.ref, e.body from events e join submissions s on s.id = e.submission_id where e.workspace = $1 and s.status <> 'tested' order by e.id", [workspace]);
   const found = new Map<string, FieldChecks>();
   for (const r of rows) {
     const e = JSON.parse(r.body) as EventBody;

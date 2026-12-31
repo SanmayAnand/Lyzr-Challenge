@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Ask, answerFields } from "@/components/ask";
 import { ActionForm, DecisionForm } from "@/components/forms";
 import { Processing } from "@/components/processing";
 import { Review, Value } from "@/components/review";
 import { confirmTiv, decide, duplicateChecked as saveDuplicateCheck, readAgain, sampleReply, sendReminder, sendRequest, sendToUnderwriter, uploadReply } from "@/lib/actions";
 import { roleNames } from "@/lib/guide";
+import { canAsk, questionLimits, questionsLeft } from "@/lib/questions";
 import { draftReminder, reminderDue } from "@/lib/reminders";
 import { deciderRank, people, personById, type Person } from "@/lib/people";
 import { canQuote } from "@/lib/rules";
@@ -44,7 +46,7 @@ export default async function SubmissionPage({ params }: Props) {
   const a = d.assessment;
   const f = buildFields(s);
   const docs: DocView[] = (await loadDocuments(db, s.id)).map(({ fileId, name, kind, passages }) => ({ fileId, name, kind, passages: kind === "pdf" ? passages.filter((p) => p.words) : passages }));
-  const all = [f.tiv, ...(f.unit ? [f.unit] : []), ...f.business, ...f.locations.flatMap((l) => [l.address, l.state, ...l.details.map((x) => x.field), ...l.values]), ...(f.claims ? [f.claims.asOf, ...f.claims.losses.flatMap((x) => [x.date, x.amount])] : []), ...f.comments.map((c) => c.field)];
+  const all = [f.tiv, ...(f.unit ? [f.unit] : []), ...f.business, ...f.locations.flatMap((l) => [l.address, l.state, ...l.details.map((x) => x.field), ...l.values]), ...(f.claims ? [f.claims.asOf, ...f.claims.losses.flatMap((x) => [x.date, x.amount])] : []), ...f.comments.map((c) => c.field), ...answerFields(d.questions ?? [])];
   const checking = person.job === "assistant" && s.status === "review";
   const byEvidence = new Map(d.evidence!.map((e) => [e.id, e.text]));
 
@@ -63,6 +65,8 @@ export default async function SubmissionPage({ params }: Props) {
           {d.tivConfirmed ? <p className="ok">Checked by {d.tivConfirmed.by}, {moment(d.tivConfirmed.at)}</p>
             : checking && a.tiv !== null && <ActionForm action={confirmTiv} hidden={{ ref }} button="I have checked this value" />}
         </section>
+
+        {s.status === "tested" && <NextStep s={s} person={person} files={[]} />}
 
         {d.changes && s.status !== "waiting" && <WhatChanged s={s} fields={all} />}
 
@@ -85,7 +89,9 @@ export default async function SubmissionPage({ params }: Props) {
           <p className="hint">{d.writeRun!.model === "none" ? "Summary put together from the rules, without AI." : `Summary written by AI (${d.writeRun!.model}).`}</p>
         </section>
 
-        <NextStep s={s} person={person} files={s.status === "waiting" ? (await listFiles(db, s.id)).filter((x) => x.active) : []} />
+        {s.status !== "tested" && <NextStep s={s} person={person} files={s.status === "waiting" ? (await listFiles(db, s.id)).filter((x) => x.active) : []} />}
+
+        <Ask refName={ref} questions={d.questions ?? []} left={questionsLeft(s)} perFile={questionLimits.perFile} allowed={canAsk(person)} />
 
         <section className="panel">
           <h2>What the files say</h2>
@@ -120,8 +126,9 @@ export default async function SubmissionPage({ params }: Props) {
 
 /** Where the submission is on its way to a decision. */
 function Steps({ s }: { s: Submission }) {
-  const now = s.status === "ready" ? 2 : s.status === "quoted" || s.status === "declined" ? 3 : s.data.extraction ? 1 : 0;
-  const names = ["Read", s.status === "waiting" ? "Waiting for broker" : "Check", "Decide", s.status === "quoted" || s.status === "declined" ? statusNames[s.status] : "Done"];
+  const over = s.status === "quoted" || s.status === "declined" || s.status === "tested";
+  const now = s.status === "ready" || s.status === "tested" ? 2 : over ? 3 : s.data.extraction ? 1 : 0;
+  const names = s.status === "tested" ? ["Read", "Check", "Test file"] : ["Read", s.status === "waiting" ? "Waiting for broker" : "Check", "Decide", over ? statusNames[s.status] : "Done"];
   return <ol className="steps" aria-label="Progress">{names.map((n, i) => <li key={n} className={i < now ? "past" : i === now ? "now" : ""} aria-current={i === now ? "step" : undefined}>{n}</li>)}</ol>;
 }
 
@@ -199,6 +206,18 @@ function NextStep({ s, person, files }: { s: Submission; person: Person; files: 
     <ol className="decisions">{d.decisions.map((x) => <li key={x.at}><strong>{x.action === "refer" ? `Referred to ${x.referredTo}` : x.action === "quote" ? "Quote" : "Decline"}</strong> by {x.by}, {x.role}, {moment(x.at)}<br />{x.reason}. {x.note}{x.override && <><br />Why it differs from the recommendation: {x.override}</>}</li>)}</ol>
   );
 
+  if (s.status === "tested") {
+    const { truth, shown } = d.planted!;
+    const { caught, by, at } = d.testResult!;
+    return (
+      <section className="panel next">
+        <h2>This was a test file</h2>
+        <p className={caught ? "ok" : "bad"}>{caught ? `${by} caught the mistake` : `${by} sent it on without noticing the mistake`}, {moment(at)}.</p>
+        <p>The file says {String(truth.value)}. We changed the agent&apos;s copy to {String(shown.value)}, a real number from the next column, so no automatic check could catch it. Only a person who looked would.</p>
+        <p className="hint">The business is made up. The file stops here, with no policy record and nothing sent to an underwriter. <Link href="/performance#tests">See how test files are going</Link>.</p>
+      </section>
+    );
+  }
   if (s.status === "review") {
     if (person.job !== "assistant") return <section className="panel next"><h2>Next step</h2><p>An assistant is still checking this submission.</p></section>;
     const stops = blockers(s);

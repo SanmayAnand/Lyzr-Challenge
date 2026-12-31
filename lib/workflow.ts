@@ -4,7 +4,8 @@ import { samples } from "../samples/submissions.ts";
 import { addEvent, sha256 } from "./audit.ts";
 import type { Db } from "./db.ts";
 import { isScanned, type InputFile } from "./documents.ts";
-import { guide } from "./guide.ts";
+import { buildGuide, firstGuide, guideProblem, settingNames, type GuideSettings } from "./guide.ts";
+import { approvedGuides, guideInUse } from "./guide-in-use.ts";
 import { deciderRank, people, type Person } from "./people.ts";
 import { at, applyHuman, findInDocuments, processSubmission, reassess, refreshBrief, type PipelineOptions } from "./pipeline.ts";
 import { createRecord } from "./policy-system.ts";
@@ -117,6 +118,16 @@ export async function correctValue(db: Db, p: Person, s: Submission, path: strin
   await refreshBrief(db, s, { ...options, allowLive: false }, 0);
   await save(db, s);
   await addEvent(db, s.workspace, s.id, event(p, "corrected", `Corrected ${path} from ${from ? JSON.stringify(from.value) : "blank"} to ${JSON.stringify(value)}`, { path, from, to: { value, source }, note }));
+  if (s.data.planted?.path === path && s.data.planted.truth.value === value) await endTest(db, p, s, true);
+}
+
+/** A test file stops here. It never gets a policy record and never reaches an underwriter. */
+async function endTest(db: Db, p: Person, s: Submission, caught: boolean) {
+  const { path, truth, shown } = s.data.planted!;
+  s.data.testResult = { caught, by: p.name, at: now() };
+  s.status = "tested";
+  await save(db, s);
+  await addEvent(db, s.workspace, s.id, event(p, "test-file", caught ? "This was a test file. The planted mistake was caught" : "This was a test file. The planted mistake was missed", { caught, path, planted: shown, inTheFile: truth }));
 }
 
 export async function confirmValue(db: Db, p: Person, s: Submission, path: string, note: string) {
@@ -219,6 +230,7 @@ export async function sendToUnderwriter(db: Db, p: Person, s: Submission, option
   inReview(s);
   const stops = blockers(s);
   need(!stops.length, `Not ready yet: ${stops.join("; ")}.`);
+  if (s.data.planted) return endTest(db, p, s, false);
   if (s.data.writeRun?.model === "none") await refreshBrief(db, s, options, 30_000);
   const f = s.data.facts!;
   s.data.policyRecord ??= await createRecord(db, s.workspace, s.ref, {
@@ -253,7 +265,7 @@ export async function decide(db: Db, p: Person, s: Submission, input: { action: 
   const owner = people.find((x) => x.id === s.data.assigneeId);
   need(!owner || rank >= deciderRank(owner.job), `This file is with ${owner?.name}. It needs a ${owner?.title.toLowerCase()} or above.`);
   const a = s.data.assessment!;
-  need(action !== "quote" || canQuote(p.job as never, a), a.requiredRole ? `You cannot quote this. It needs ${guide.authority.find((x) => x.role === a.requiredRole)!.role === "cuo" ? "the Chief Underwriting Officer" : "a senior underwriter"} or above.` : "The insured value is not agreed.");
+  need(action !== "quote" || canQuote(p.job as never, a), a.requiredRole ? `You cannot quote this. It needs ${a.requiredRole === "cuo" ? "the Chief Underwriting Officer" : "a senior underwriter"} or above.` : "The insured value is not agreed.");
   need(reasons[action].includes(input.reason), "Choose a reason.");
   need(input.note.trim().length >= 10, "Add a short note explaining the decision.");
   const against = goesAgainst(s, p, action);
@@ -279,8 +291,31 @@ export async function decide(db: Db, p: Person, s: Submission, input: { action: 
       seen: {
         files: files.filter((f) => f.active).map((f) => ({ name: f.name, sha256: f.sha })),
         values: applyHuman(s.data.extraction!, s.data.human), humanChecks: s.data.human, facts: s.data.facts, assessment: a, brief: s.data.brief, briefWarnings: s.data.briefProblems,
-        guide, readRun: s.data.readRun, writeRun: s.data.writeRun, policyRecord: s.data.policyRecord, changes: s.data.changes,
+        guide: buildGuide(s.data.guide ?? firstGuide), questions: s.data.questions, readRun: s.data.readRun, writeRun: s.data.writeRun, policyRecord: s.data.policyRecord, changes: s.data.changes,
       },
     }));
   });
+}
+
+/** Puts a new guide into use. Files still being checked are checked again; anything with an underwriter or decided keeps the guide it had. */
+export async function approveGuide(db: Db, p: Person, workspace: string, settings: GuideSettings, note: string) {
+  need(p.job === "cuo", "Only the Chief Underwriting Officer can approve a guide.");
+  const problem = guideProblem(settings);
+  need(!problem, problem ?? "");
+  need(note.trim().length >= 10, "Say why the guide is changing.");
+  const before = await guideInUse(db, workspace);
+  const changed = (Object.keys(settingNames) as (keyof GuideSettings)[]).filter((k) => settings[k] !== before.settings[k]);
+  need(changed.length, "Nothing is different from the guide in use.");
+  const version = `2026.12-demo-${3 + (await approvedGuides(db, workspace)).length}`;
+  const show = (k: keyof GuideSettings, v: number) => (settingNames[k].money ? usd(v) : String(v));
+  await addEvent(db, workspace, null, event(p, "guide-approved", `Approved guide ${version}`, { version, settings, note: note.trim(), replaces: before.version, changes: changed.map((k) => `${settingNames[k].label}: ${show(k, before.settings[k])} to ${show(k, settings[k])}`) }));
+  for (const old of (await listSubmissions(db, workspace)).filter((s) => s.status === "review")) {
+    const was = old.data.assessment!;
+    await reassess(db, old);
+    await refreshBrief(db, old, { allowLive: false }, 0);
+    await save(db, old);
+    const a = old.data.assessment!;
+    if (a.recommendation !== was.recommendation || a.requiredRole !== was.requiredRole || a.exceptions.length !== was.exceptions.length || a.missing.length !== was.missing.length)
+      await addEvent(db, workspace, old.id, { actor: "Rules", role: "system", type: "checked", summary: `Checked again with guide ${version}: ${a.missing.length} missing, ${a.conflicts.length} conflicting, ${a.exceptions.length} guide exceptions`, detail: a });
+  }
 }

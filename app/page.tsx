@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TourOffer } from "@/components/tour";
 import { deciderRank, personById } from "@/lib/people";
+import { byUrgency, type Urgency } from "@/lib/priority";
 import { reminderDue } from "@/lib/reminders";
 import { getSession, getSubmissions } from "@/lib/session";
 import type { Submission } from "@/lib/store";
@@ -21,11 +22,12 @@ function need(s: Submission): { text: string; tone?: "bad" | "ok" } {
     }
     case "waiting": return reminderDue(s.data).due ? { text: "Reminder due", tone: "bad" } : { text: `Asked ${s.data.broker.contact || "the broker"}` };
     case "ready": return a!.exceptions.length ? { text: `${a!.exceptions.length} guide exception${a!.exceptions.length > 1 ? "s" : ""}`, tone: "bad" } : { text: "Within the guide", tone: "ok" };
+    case "tested": return s.data.testResult!.caught ? { text: "Test file: mistake caught", tone: "ok" } : { text: "Test file: mistake missed", tone: "bad" };
     default: return { text: `${last!.action === "quote" ? "Quoted" : "Declined"} by ${last!.by}`, tone: last!.action === "quote" ? "ok" : undefined };
   }
 }
 
-function Row({ s }: { s: Submission }) {
+function Row({ s, urgency }: { s: Submission; urgency: Urgency | null }) {
   const a = s.data.assessment;
   const n = need(s);
   const owner = s.status === "ready" ? personById(s.data.assigneeId)?.name : null;
@@ -35,7 +37,7 @@ function Row({ s }: { s: Submission }) {
         <span className="who"><strong>{s.data.facts?.businessName ?? s.data.title}</strong><small>{s.ref}{s.data.broker.firm && `, ${s.data.broker.firm}`}</small></span>
         <span className={`what ${n.tone ?? ""}`}>{n.text}{owner && <small>With {owner}</small>}</span>
         <span className="amount">{a?.tiv ? usd(a.tiv) : a ? "Not agreed" : ""}</span>
-        <span className="when">{day(s.receivedDate).replace(/, \d+$/, "")}</span>
+        <span className="when">{urgency && <span>{urgency.reason}</span>}<small>Received {day(s.receivedDate).replace(/, \d+$/, "")}</small></span>
       </Link>
     </li>
   );
@@ -57,7 +59,7 @@ export default async function Queue({ searchParams }: { searchParams: Promise<{ 
     { id: "missing", name: "Incomplete", items: checking.filter((s) => !complete.includes(s)), empty: "Nothing is incomplete." },
     { id: "waiting", name: "Waiting for broker", items: by("waiting"), empty: "No brokers have been asked for anything." },
     { id: "ready", name: decider ? "Other underwriters" : "With underwriters", items: ready.filter((s) => !decider || !mine.includes(s)), empty: "Nothing here yet." },
-    { id: "decided", name: "Decided", items: by("quoted", "declined"), empty: "No decisions yet." },
+    { id: "decided", name: "Decided", items: by("quoted", "declined", "tested"), empty: "No decisions yet." },
   ];
   const asked = (await searchParams).show;
   const stage = stages.find((x) => x.id === asked) ?? stages[0];
@@ -76,7 +78,12 @@ export default async function Queue({ searchParams }: { searchParams: Promise<{ 
         <div className="stages" role="navigation" aria-label="Stages">
           {stages.map((x) => <Link key={x.id} href={`/?show=${x.id}`} scroll={false} aria-current={x === stage ? "true" : undefined}>{x.name}<span>{x.items.length}</span></Link>)}
         </div>
-        {stage.items.length ? <ul className="rows">{stage.items.map((s) => <Row key={s.id} s={s} />)}</ul> : <p className="empty">{stage.empty}</p>}
+        {stage.items.length ? (
+          <>
+            {stage.id !== "decided" && stage.items.length > 1 && <p className="order hint">Most urgent first, by start date, time waiting and insured value. The broker is never a factor.</p>}
+            <ul className="rows">{stage.id === "decided" ? stage.items.map((s) => <Row key={s.id} s={s} urgency={null} />) : byUrgency(stage.items).map(({ s, u }) => <Row key={s.id} s={s} urgency={u} />)}</ul>
+          </>
+        ) : <p className="empty">{stage.empty}</p>}
       </section>
     </>
   );
