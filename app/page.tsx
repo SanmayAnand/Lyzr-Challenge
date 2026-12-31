@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { TourOffer } from "@/components/tour";
 import { deciderRank, personById } from "@/lib/people";
+import { reminderDue } from "@/lib/reminders";
 import { getSession, getSubmissions } from "@/lib/session";
 import type { Submission } from "@/lib/store";
 import { day, usd } from "@/lib/view";
@@ -17,7 +19,7 @@ function need(s: Submission): { text: string; tone?: "bad" | "ok" } {
       if (s.data.duplicates.length && !s.data.duplicateChecked) return { text: "Possible duplicate", tone: "bad" };
       return blockers(s).length ? { text: "Check the insured value" } : { text: "Ready to send", tone: "ok" };
     }
-    case "waiting": return { text: `Asked ${s.data.broker.contact || "the broker"}` };
+    case "waiting": return reminderDue(s.data).due ? { text: "Reminder due", tone: "bad" } : { text: `Asked ${s.data.broker.contact || "the broker"}` };
     case "ready": return a!.exceptions.length ? { text: `${a!.exceptions.length} guide exception${a!.exceptions.length > 1 ? "s" : ""}`, tone: "bad" } : { text: "Within the guide", tone: "ok" };
     default: return { text: `${last!.action === "quote" ? "Quoted" : "Declined"} by ${last!.by}`, tone: last!.action === "quote" ? "ok" : undefined };
   }
@@ -69,6 +71,7 @@ export default async function Queue({ searchParams }: { searchParams: Promise<{ 
         <div><h1>{person.job === "assistant" ? "Submissions" : decider ? "Your decisions" : "All submissions"}</h1><p className="lead">{lead}</p></div>
         {person.job === "assistant" && <Link className="button" href="/new">Add a submission</Link>}
       </div>
+      <TourOffer />
       <section className="sheet-panel queue">
         <div className="stages" role="navigation" aria-label="Stages">
           {stages.map((x) => <Link key={x.id} href={`/?show=${x.id}`} scroll={false} aria-current={x === stage ? "true" : undefined}>{x.name}<span>{x.items.length}</span></Link>)}
