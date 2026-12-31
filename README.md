@@ -45,7 +45,7 @@ Tested on 31 December 2026, on a local production build. Every test passed. The 
 
 - **Reading test:** the reading agent got 550 of 550 values right on 16 made-up submissions with Gemini 3.5 Flash-Lite. They include unusual layouts, a scan, a rough fax, blurry photos and a 12-building schedule. On the fax, 9 of 31 values still go to a person, because the second reading could not confirm them. Real broker files will be harder and need their own test before a pilot.
 - **Unit tests (51):** the rules at each limit, source checks, scans, authority, corrections, referrals, broker replies, reminders, the audit record and usage limits.
-- **System tests (10):** the whole product used in a real browser:
+- **System tests (11):** the whole product used in a real browser:
   1. Insured values disagree, the broker replies, a senior quotes, and Compliance exports the record.
   2. An underwriter goes against the recommendation, then changes the decision.
   3. Guide exceptions are referred up to the Chief Underwriting Officer.
@@ -54,8 +54,9 @@ Tested on 31 December 2026, on a local production build. Every test passed. The 
   6. Bad uploads are refused and good ones are read.
   7. Live AI reads a schedule written in thousands.
   8. A scan and a photo are read, marked in the right place, and checked by a person where the readings differ.
-  9. The guided tour works from start to finish.
-  10. Every main page fits a computer and a phone, and passes automated accessibility checks (axe, WCAG 2 A and AA rules).
+  9. A brand-new scan is read by live AI and by our own text recognition.
+  10. The guided tour works from start to finish.
+  11. Every main page fits a computer and a phone, and passes automated accessibility checks (axe, WCAG 2 A and AA rules).
 
 The system tests found three accessibility problems: a missing label on phones, and a table and a document viewer that could not be scrolled by keyboard. All are fixed.
 

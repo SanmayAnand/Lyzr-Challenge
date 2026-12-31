@@ -194,6 +194,23 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
     await see("The files could not be read");
   },
   ...(live && {
+    async "live AI and our own text recognition read a new scan"({ page, open, see, click, check }: Tools) {
+      const file = (name: string) => readFileSync(`samples/files/TF-1013/${name}`);
+      await open("/new");
+      await page.locator('input[type="file"]').setInputFiles([
+        // A changed ending makes the file new, so no saved reading can be used.
+        { name: "scan.pdf", mimeType: "application/pdf", buffer: Buffer.concat([file("application-scan.pdf"), Buffer.from(`\n% ${Date.now()}\n`)]) },
+        { name: "photo.jpg", mimeType: "image/jpeg", buffer: file("claims-photo.jpg") },
+        { name: "email.txt", mimeType: "text/plain", buffer: file("email.txt") },
+        { name: "schedule.xlsx", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buffer: file("schedule.xlsx") },
+      ]);
+      await click("Add submission");
+      await page.waitForURL(/TF-2\d+/);
+      await page.locator('.tiv, [data-status="failed"]').first().waitFor({ timeout: 60_000 });
+      check(await page.locator('[data-status="failed"]').count() === 0, "the new scan could not be read");
+      await see("$9,350,000");
+      await see("Two separate readings of this scan agree");
+    },
     async "live AI reads a schedule in thousands"({ page, open, see, click }: Tools) {
       await open("/new");
       await click(/Tidewater/);
@@ -201,7 +218,7 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
       await page.getByText("Schedule is in", { exact: true }).waitFor({ timeout: 50_000 });
       await see("1 value to check against the source");
       await page.getByRole("button", { name: /Thousands of dollars/ }).click();
-      await page.locator("td.hit").waitFor();
+      await page.locator("td.hit, .email mark").first().waitFor(); // The heading and the email both say it.
       await page.getByLabel("How did you check it?").fill("The heading and the email both say so.");
       await click("Confirm it is right");
       await click("I have checked this value");
