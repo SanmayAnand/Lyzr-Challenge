@@ -40,6 +40,8 @@ Tarnfield Commercial Insurance is a fictional client. All submissions, companies
 - **Are people really checking?** Fairview (TF-1021) is a test file. Location 2's year built was changed to the year of its new roof, a mistake code cannot catch. Correct it to 1961, or send the file on, and see what Compliance sees under Performance.
 - **Guide change:** switch to Victor, open Agents, then "Try a change to this guide". Lower a limit to see which submissions would get a different result before approving it.
 - **Questions:** open Pine Hollow (TF-1007) and ask "Is there a spray area?" Each file gets two.
+- **Older incomplete files:** the first page says how many have waited two working days or more without a request to the broker, until someone asks.
+- **Proposed pilot:** linked from Performance. Where to start, how assistants' work changes, and what should make Tarnfield go on or stop.
 - **Performance:** response times and what is holding files up.
 - **Live AI:** under New, add Tidewater, whose schedule is in thousands, or upload your own made-up files.
 - **Audit:** switch to Grace, open Audit and choose one at random.
@@ -57,8 +59,8 @@ Tested on 31 December 2026, on a local production build. Every test passed. The 
 
   We made these files ourselves, and the handwriting is a handwriting font. Real broker files will be harder and need their own test before a pilot.
 - **Question test:** 7 of 7. Four answers had the right fact and source. Three questions were rightly not answered: one the files do not cover, one asking what to decide, and one about the ethnic makeup of a neighborhood.
-- **Unit tests (62):** the rules at each limit, source checks, scans, authority, corrections, referrals, broker replies, reminders, test files, guide changes, queue order, question limits, the audit record and usage limits.
-- **System tests (14):** the whole product used in a real browser:
+- **Unit tests (63):** the rules at each limit, source checks, scans, authority, corrections, referrals, broker replies, reminders, test files, guide changes, queue order, question limits, the audit record and usage limits.
+- **System tests (15):** the whole product used in a real browser:
   1. Insured values disagree, the broker replies, a senior quotes, and Compliance exports the record.
   2. An underwriter goes against the recommendation, then changes the decision.
   3. Guide exceptions are referred up to the Chief Underwriting Officer.
@@ -72,7 +74,8 @@ Tested on 31 December 2026, on a local production build. Every test passed. The 
   11. A test file is caught, stops there and is reported.
   12. A guide change is tried, then approved by the Chief Underwriting Officer only.
   13. Live AI answers a question and shows where the answer is.
-  14. Every main page fits a computer and a phone, and passes automated accessibility checks (axe, WCAG 2 A and AA rules).
+  14. Older incomplete files are pointed out until the broker is asked.
+  15. Every main page fits a computer and a phone, and passes automated accessibility checks (axe, WCAG 2 A and AA rules).
 
 The system tests found three accessibility problems: a missing label on phones, and a table and a document viewer that could not be scrolled by keyboard. All are fixed.
 
@@ -104,6 +107,7 @@ The system tests found three accessibility problems: a missing label on phones, 
 - Any exception to the appetite guide is referred.
 - The appetite guide covers accepted industries, building types, states and referral rules. We may write our own version for the demo.
 - Assistants work oldest first and write the requests for missing information.
+- Underwriters would like to see start date and broker alongside age. The client is concerned about older, incomplete files being left waiting.
 - The policy system has an API that can create and read records.
 - A person approves anything sent to a broker.
 - Brokers resolve conflicting values.
@@ -123,7 +127,7 @@ The client did not have these answers. They are our choices, not Tarnfield polic
 | A4 | Prohibited information | Protected characteristics, neighborhood demographics and broker identity must not influence a recommendation. |
 | A5 | First response | A quote, a decline, a specific request for missing information, or notice that the file was referred. An automatic acknowledgment does not count. |
 | A6 | Same day | Complete submissions received by 2 p.m. get a response that business day. Later ones get it by noon the next business day. |
-| A7 | Work order | Complete submissions are listed first. Within each list, the most urgent come first, from the start date, working days waiting and insured value, with the reason shown. This replaces the oldest-first order assistants use today, and the weights are ours. The broker is never a factor. Requests for missing information are drafted on arrival, so incomplete ones do not wait either. |
+| A7 | Work order | Complete submissions are listed first, because they can get an answer the same day. The most urgent come first, from the start date, working days waiting and insured value. Incomplete ones are listed longest waiting first, and the first page points out any that have waited two working days without a request. We asked about this order and the client did not confirm or refuse it, so the weights are ours. The broker is shown but never changes the order. |
 | A8 | Assignment | Total insured value sets the authority level, then the file goes to the person with the fewest open files. Staff can reassign it. |
 | A9 | Duplicates | Match on business name, tax ID, address and start date. Possible matches are flagged for a person and never merged automatically. One broker is never told about another. |
 | A10 | Guide exceptions | The recommendation is "refer", never an automatic decline, and the file needs at least a senior underwriter whatever its value. An underwriter can still decline. |
@@ -140,6 +144,8 @@ The client did not have these answers. They are our choices, not Tarnfield polic
 | A21 | Keeping and viewing records | Kept for seven years, as a setting. Compliance can view and export every record but cannot change one. |
 | A22 | Changes to agents | Changes to the guide, agent instructions or AI model get a new version, a test run and a named approver before use. |
 | A23 | AI and customer data | The demo uses made-up data only, because it runs on Google's free Gemini service, where content may be used to improve Google's products and may be read by people. Real submissions would need a paid service and Tarnfield's approval of its data terms. |
+| A24 | Test files | A made-up file with one planted mistake sometimes joins the queue. The client has no position on this. Assistants should be told first, and results are for training, not for ranking people. |
+| A25 | Pilot | Two assistants, one underwriter and one senior, on common business up to $10 million, for six weeks. The first two run beside today's process. The client has not chosen a pilot, so its targets and stop rules are our proposal. |
 
 ## Run it yourself
 

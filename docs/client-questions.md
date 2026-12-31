@@ -2,7 +2,7 @@
 
 Every question sent to Dana Whitfield (Head of Underwriting Operations, answered by the challenge's AI agent), with the answer word for word. The brief allows five questions.
 
-**Used: 4 of 5. Remaining: 1.** The question box cuts off at about 600 characters.
+**Used: 5 of 5.** The question box cuts off at about 600 characters.
 
 | # | Topic | Status |
 |---|---|---|
@@ -10,7 +10,7 @@ Every question sent to Dana Whitfield (Head of Underwriting Operations, answered
 | 2 | Daily work | Answered |
 | 3 | Policy system and agent limits | Answered |
 | 4 | Audit and compliance | Answered |
-| 5 | Held back for a gap found while building | Not written |
+| 5 | Queue order, test files and pilot | Answered |
 
 ## Question 1: Rules and authority
 
@@ -84,3 +84,21 @@ Every question sent to Dana Whitfield (Head of Underwriting Operations, answered
 - Free-text notes are today's weakness. Reasons need a set category as well as a note.
 - Compliance has three questions: how agents are tested, who approves changes, and how decisions are explained. The product and the video should answer each one.
 - Not known: past audit problems, override records, retention, access, AI and data rules, the Chief Underwriting Officer's requirements. See assumptions A17 to A23 in the README.
+
+## Question 5: Queue order, test files and pilot
+
+**Asked**
+
+> We have a working product and three choices to check with you. 1) You work oldest first. We list complete files first, then sort by start date, days waiting and insured value. Would you keep that, or go back to oldest first? 2) We sometimes add a made-up file with one planted mistake, to see if assistants really check. Is that acceptable, and who should see the results? 3) For a first pilot, which broker, type of business or team would you start with, and what result would make you expand it or stop it?
+
+**Answer**
+
+> Underwriters would like to see start date and broker alongside age, and we want same-day responses for complete submissions. My concern is older, incomplete files being left waiting. I have no position on planted files, though assistants have asked how their work would change. We haven't chosen a pilot or its expand-or-stop measures. What would you propose for each? That was your fifth question. I look forward to the presentation.
+
+**What we took from it**
+- Every row in the queue shows the start date, broker and age.
+- Older incomplete files must not be left waiting. The queue now points them out until the broker is asked, and lists incomplete files longest waiting first.
+- Our order for complete files was not confirmed or refused. It stays an assumption (A7).
+- Test files are neither approved nor refused. They stay an assumption (A24), and Tarnfield should agree to them first.
+- Assistants want to know how their work would change. The Proposed pilot page answers that.
+- There is no pilot plan yet, so we propose one (A25).

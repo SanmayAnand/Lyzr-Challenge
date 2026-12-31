@@ -6,6 +6,6 @@ const links = [["/", "Queue"], ["/new", "New"], ["/performance", "Performance"],
 
 export function Nav() {
   const path = usePathname();
-  const active = path.endsWith("/record") ? "/audit" : path.startsWith("/s/") ? "/" : path.startsWith("/agents") ? "/agents" : path;
+  const active = path.endsWith("/record") ? "/audit" : path.startsWith("/s/") ? "/" : path.startsWith("/agents") ? "/agents" : path === "/pilot" ? "/performance" : path;
   return <nav aria-label="Main">{links.map(([href, label]) => <Link key={href} href={href} aria-current={active === href ? "page" : undefined}>{label}</Link>)}</nav>;
 }

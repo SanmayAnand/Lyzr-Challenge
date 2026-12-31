@@ -2,6 +2,7 @@
 import type { Db } from "./db.ts";
 import type { EventBody } from "./audit.ts";
 import { personById } from "./people.ts";
+import { waited } from "./priority.ts";
 import { reminderDue } from "./reminders.ts";
 import type { Submission } from "./store.ts";
 
@@ -14,7 +15,7 @@ const median = (list: number[]) => {
 };
 const etDay = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 
-export type HoldUp = { why: string; refs: { ref: string; name: string }[]; value: number };
+export type HoldUp = { why: string; refs: { ref: string; name: string }[]; value: number; oldest: number };
 
 /** How test files went: were the planted mistakes noticed? */
 export function testFiles(all: Submission[]) {
@@ -29,9 +30,10 @@ export function performance(everything: Submission[], now = new Date()) {
   const waits = answered.map((s) => +new Date(s.data.firstResponseAt!) - +s.createdAt);
   const held = new Map<string, HoldUp>();
   const hold = (why: string, s: Submission) => {
-    const h = held.get(why) ?? { why, refs: [], value: 0 };
+    const h = held.get(why) ?? { why, refs: [], value: 0, oldest: 0 };
     h.refs.push({ ref: s.ref, name: s.data.facts?.businessName ?? s.data.title });
     h.value += s.data.assessment?.tiv ?? s.data.assessment?.scheduleTiv ?? 0;
+    h.oldest = Math.max(h.oldest, waited(s, now));
     held.set(why, h);
   };
   for (const s of all) {

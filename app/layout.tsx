@@ -29,7 +29,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
         </header>
         <main id="content">{children}</main>
         <Tour />
-        <footer>Demonstration for a fictional insurer. All businesses, people and documents are made up. <Link href="/policy-system">Policy system stand-in</Link> <TourButton kind="link">Take the tour</TourButton></footer>
+        <footer>Demonstration for a fictional insurer. All businesses, people and documents are made up. <Link href="/policy-system">Policy system stand-in</Link> <Link href="/pilot">Proposed pilot</Link> <TourButton kind="link">Take the tour</TourButton></footer>
       </body>
     </html>
   );

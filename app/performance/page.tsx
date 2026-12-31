@@ -24,7 +24,7 @@ export default async function Performance() {
   const open = p.held.reduce((n, h) => n + h.refs.length, 0);
   return (
     <>
-      <div className="page-head"><div><h1>Performance</h1><p className="lead">How fast brokers get a first response, and what is holding files up.</p></div></div>
+      <div className="page-head"><div><h1>Performance</h1><p className="lead">How fast brokers get a first response, and what is holding files up.</p></div><Link className="button plain" href="/pilot">Proposed pilot</Link></div>
       <section className="sheet-panel figures">
         <div><h2>Typical first response</h2><p className="figure">{p.medianMs === null ? "None yet" : length(p.medianMs)}</p><p className="hint">Today it averages {today.firstResponseDays} working days.</p></div>
         <div><h2>Answered the same day</h2><p className="figure">{p.sameDay} <span>of {p.answered}</span></p><p className="hint">The goal is every complete submission.</p></div>
@@ -39,7 +39,7 @@ export default async function Performance() {
               {p.held.map((h) => (
                 <li key={h.why}>
                   <span className="count">{h.refs.length}</span>
-                  <div><strong>{h.why}</strong><small>{h.value ? `${usd(h.value)} insured value` : "Insured value not known yet"}</small>
+                  <div><strong>{h.why}</strong><small>{h.value ? `${usd(h.value)} insured value` : "Insured value not known yet"}. {h.oldest === 0 ? "All arrived today." : `The oldest has waited ${h.oldest} working day${h.oldest === 1 ? "" : "s"}.`}</small>
                     <p>{h.refs.map((r, i) => <span key={r.ref}>{i > 0 && ", "}<Link href={`/s/${r.ref}`}>{r.name}</Link></span>)}</p></div>
                 </li>
               ))}

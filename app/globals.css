@@ -62,7 +62,7 @@ summary { cursor: pointer; color: var(--navy); width: fit-content; } details[ope
 .stages { display: flex; gap: 6px 30px; padding: 0 36px; border-bottom: 1px solid var(--hair); overflow-x: auto; } .stages a { display: flex; gap: 8px; padding: 22px 0 18px; color: var(--soft); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; } .stages a:hover { color: var(--ink); } .stages a[aria-current] { color: var(--ink); border-color: var(--orange); } .stages span { color: var(--soft); }
 .rows { list-style: none; padding: 8px 0 12px; } .rows li + li { border-top: 1px solid var(--hair); margin: 0 36px; } .rows li:first-child { margin: 0 36px; }
 .row { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr) 140px 170px; gap: 24px; align-items: center; padding: 18px 0; color: inherit; text-decoration: none; } .row strong { font-size: 19px; font-weight: 400; letter-spacing: -0.02em; } .row:hover strong { color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.what.bad small, .what.ok small { color: var(--soft); } .amount { text-align: right; font-size: 18px; letter-spacing: -0.02em; } .when { text-align: right; display: grid; } .order { padding: 18px 36px 0; }
+.what.bad small, .what.ok small { color: var(--soft); } .amount { text-align: right; font-size: 18px; letter-spacing: -0.02em; } .when { text-align: right; display: grid; } .order { padding: 18px 36px 0; } .late { margin-top: 8px; }
 .empty { padding: 44px 36px 52px; color: var(--soft); max-width: 40em; }
 
 /* Submission */
@@ -121,7 +121,7 @@ pre.raw { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; max-h
 .answers { list-style: none; padding: 0 !important; display: grid; gap: 0; } .answers > li { display: grid; gap: 8px; padding: 18px 0; border-top: 1px solid var(--hair); } .answers > li:first-child { border-top: 0; padding-top: 4px; } .answers .asked { font-size: 18px; letter-spacing: -0.02em; } .answers ul { list-style: none; padding: 0 !important; display: grid; gap: 6px; }
 
 /* Guided tour */
-button.link { background: none; border: 0; padding: 4px 2px; color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; } footer .link { margin-left: 12px; padding: 0; }
+button.link { background: none; border: 0; padding: 4px 2px; color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; } footer .link { padding: 0; } footer a, footer .link { margin-right: 12px; }
 .offer { display: flex; align-items: center; justify-content: space-between; gap: 14px 28px; flex-wrap: wrap; background: var(--white); border-radius: 14px; padding: 16px 20px 16px 36px; box-shadow: var(--lift); } .offer > div { display: flex; gap: 18px; align-items: center; }
 .tour { position: fixed; right: 28px; bottom: 28px; z-index: 20; width: 370px; max-width: calc(100vw - 24px); display: grid; gap: 10px; padding: 24px 26px; background: var(--navy); color: var(--white); border-radius: 14px; box-shadow: 0 24px 60px #022a5666; } .tour.left { right: auto; left: 28px; } .tour-count { font-size: 14px; color: #bcd9f1; } .tour h2 { margin-bottom: 6px; } .tour-end { display: flex; gap: 18px; align-items: center; margin-top: 6px; } .tour .link { color: #dcecfb; }
 

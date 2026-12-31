@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { TourOffer } from "@/components/tour";
 import { deciderRank, personById } from "@/lib/people";
-import { byUrgency, type Urgency } from "@/lib/priority";
+import { byAge, byUrgency, LEFT_WAITING_DAYS, leftWaiting, waitedText, type Urgency } from "@/lib/priority";
 import { reminderDue } from "@/lib/reminders";
 import { getSession, getSubmissions } from "@/lib/session";
 import type { Submission } from "@/lib/store";
@@ -37,7 +37,7 @@ function Row({ s, urgency }: { s: Submission; urgency: Urgency | null }) {
         <span className="who"><strong>{s.data.facts?.businessName ?? s.data.title}</strong><small>{s.ref}{s.data.broker.firm && `, ${s.data.broker.firm}`}</small></span>
         <span className={`what ${n.tone ?? ""}`}>{n.text}{owner && <small>With {owner}</small>}</span>
         <span className="amount">{a?.tiv ? usd(a.tiv) : a ? "Not agreed" : ""}</span>
-        <span className="when">{urgency && <span>{urgency.reason}</span>}<small>Received {day(s.receivedDate).replace(/, \d+$/, "")}</small></span>
+        <span className="when">{urgency ? <><span>{urgency.starts}</span><small className={urgency.waited >= LEFT_WAITING_DAYS && a?.recommendation === "hold" ? "bad" : ""}>{waitedText(urgency.waited)}</small></> : <small>Received {day(s.receivedDate).replace(/, \d+$/, "")}</small>}</span>
       </Link>
     </li>
   );
@@ -51,6 +51,7 @@ export default async function Queue({ searchParams }: { searchParams: Promise<{ 
   const complete = checking.filter((s) => s.data.assessment && s.data.assessment.recommendation !== "hold");
   const ready = by("ready");
   const mine = ready.filter((s) => s.data.assigneeId === person.id);
+  const late = leftWaiting(all);
   const decider = deciderRank(person.job) >= 0;
 
   const stages = [
@@ -70,7 +71,7 @@ export default async function Queue({ searchParams }: { searchParams: Promise<{ 
   return (
     <>
       <div className="page-head">
-        <div><h1>{person.job === "assistant" ? "Submissions" : decider ? "Your decisions" : "All submissions"}</h1><p className="lead">{lead}</p></div>
+        <div><h1>{person.job === "assistant" ? "Submissions" : decider ? "Your decisions" : "All submissions"}</h1><p className="lead">{lead}</p>{late.length > 0 && <p className="late"><Link href="/?show=missing">{late.length} incomplete {late.length === 1 ? "file has" : "files have"} waited {LEFT_WAITING_DAYS} working days or more</Link> and nobody has asked the broker yet.</p>}</div>
         {person.job === "assistant" && <Link className="button" href="/new">Add a submission</Link>}
       </div>
       <TourOffer />
@@ -80,8 +81,8 @@ export default async function Queue({ searchParams }: { searchParams: Promise<{ 
         </div>
         {stage.items.length ? (
           <>
-            {stage.id !== "decided" && stage.items.length > 1 && <p className="order hint">Most urgent first, by start date, time waiting and insured value. The broker is never a factor.</p>}
-            <ul className="rows">{stage.id === "decided" ? stage.items.map((s) => <Row key={s.id} s={s} urgency={null} />) : byUrgency(stage.items).map(({ s, u }) => <Row key={s.id} s={s} urgency={u} />)}</ul>
+            {stage.id !== "decided" && stage.items.length > 1 && <p className="order hint">{stage.id === "missing" ? "Longest waiting first, so older files are not left behind." : "Most urgent first, by start date, time waiting and insured value. The broker never changes the order."}</p>}
+            <ul className="rows">{stage.id === "decided" ? stage.items.map((s) => <Row key={s.id} s={s} urgency={null} />) : (stage.id === "missing" ? byAge : byUrgency)(stage.items).map(({ s, u }) => <Row key={s.id} s={s} urgency={u} />)}</ul>
           </>
         ) : <p className="empty">{stage.empty}</p>}
       </section>

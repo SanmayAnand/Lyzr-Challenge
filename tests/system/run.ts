@@ -192,6 +192,18 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
     await open("/s/TF-1001");
     await see("Needs a senior underwriter. Set by guide 2026.12-demo-3");
   },
+  async "older incomplete files are pointed out until the broker is asked"({ page, open, see, click, check }) {
+    await open("/");
+    await page.getByRole("link", { name: /3 incomplete files have waited/ }).click();
+    await see("Longest waiting first");
+    const first = page.locator(".rows .row").first();
+    check(/Brightwater.*Halden & Moss.*Starts in|Brightwater.*Start date/s.test(await first.innerText()) && /Waiting \d+ working days/.test(await first.innerText()), "the oldest file is not first, or its broker, start date or age is missing");
+    await first.click();
+    await click("Approve and send");
+    await see("sent this request");
+    await open("/");
+    await see("2 incomplete files have waited");
+  },
   async "visitors are separate, and wrong addresses are handled"({ page, open, see, check, browser }) {
     await open("/s/TF-1002");
     const link = await page.getByRole("link", { name: "Open the original file" }).getAttribute("href");
@@ -274,7 +286,7 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
     const problems: string[] = [];
     for (const [width, height] of [[1440, 900], [390, 844]]) {
       await page.setViewportSize({ width, height });
-      for (const path of ["/", "/s/TF-1004", "/s/TF-1008/record", "/new", "/audit", "/agents", "/performance", "/agents/guide", "/policy-system"]) {
+      for (const path of ["/", "/s/TF-1004", "/s/TF-1008/record", "/new", "/audit", "/agents", "/performance", "/agents/guide", "/pilot", "/policy-system"]) {
         await open(path);
         await page.locator("main h1").waitFor();
         if (path === "/s/TF-1004") await page.locator(".mark").first().waitFor();

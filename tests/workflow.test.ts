@@ -15,7 +15,7 @@ import { fieldChecks, performance, testFiles } from "../lib/insights.ts";
 import { checkSources } from "../lib/reader.ts";
 import { firstGuide } from "../lib/guide.ts";
 import { guideInUse } from "../lib/guide-in-use.ts";
-import { byUrgency, urgency } from "../lib/priority.ts";
+import { byAge, byUrgency, leftWaiting, urgency } from "../lib/priority.ts";
 import { ask } from "../lib/questions.ts";
 import { draftReminder, reminderDue } from "../lib/reminders.ts";
 
@@ -268,12 +268,12 @@ test("the queue puts the nearest start date and the longest wait first, and igno
   const s = await get(await loadSaved("TF-1005"));
   const now = new Date("2026-12-31T15:00:00Z");
   const make = (startDate: string, receivedDate: string, firm = "A") => ({ ...s, receivedDate, data: { ...s.data, broker: { ...s.data.broker, firm }, facts: { ...s.data.facts!, startDate } } });
-  assert.equal(urgency(make("2027-01-10", "2026-12-31"), now).reason, "Starts in 10 days");
-  assert.equal(urgency(make("2027-06-01", "2026-12-24"), now).reason, "Waiting 5 working days");
-  assert.equal(urgency(make("2026-12-30", "2026-12-31"), now).reason, "Start date has passed");
+  assert.equal(urgency(make("2027-01-10", "2026-12-31"), now).starts, "Starts in 10 days");
+  assert.equal(urgency(make("2027-06-01", "2026-12-24"), now).waited, 5);
+  assert.equal(urgency(make("2026-12-30", "2026-12-31"), now).starts, "Start date has passed");
   assert.deepEqual(urgency(make("2027-01-10", "2026-12-31", "A"), now), urgency(make("2027-01-10", "2026-12-31", "Zed"), now));
-  const order = byUrgency([make("2027-06-01", "2026-12-31"), make("2027-01-10", "2026-12-31"), make("2027-06-01", "2026-12-24")], now).map((x) => x.u.reason);
-  assert.deepEqual(order, ["Starts in 10 days", "Waiting 5 working days", "High insured value"]);
+  const order = byUrgency([make("2027-06-01", "2026-12-31"), make("2027-01-10", "2026-12-31"), make("2027-06-01", "2026-12-24")], now).map((x) => `${x.s.data.facts!.startDate} ${x.u.waited}`);
+  assert.deepEqual(order, ["2027-01-10 0", "2027-06-01 5", "2027-06-01 0"]);
 });
 
 test("questions are few, need a source, and are given back when the AI is busy", async () => {
@@ -301,4 +301,15 @@ test("questions are few, need a source, and are given back when the AI is busy",
   await db.query("insert into questions (id, workspace) select 'x' || n, $1 from generate_series(1, 5) n", [WS]);
   const other = await loadSaved("TF-1005");
   await refused(ask(db, hannah, await get(other), "Any claims here?", { client: reply(good), allowLive: true }), /today's 5 questions/);
+});
+
+test("older incomplete files are pointed out until the broker is asked", async () => {
+  const ref = await loadSaved("TF-1002"); // Received December 28.
+  const late = async (day: string) => leftWaiting(await listSubmissions(db, WS), new Date(`${day}T15:00:00Z`)).some((s) => s.ref === ref);
+  assert.deepEqual([await late("2026-12-29"), await late("2026-12-30")], [false, true]);
+  const newer = await get(await loadSaved("TF-1019"));
+  const soon = { ...newer, data: { ...newer.data, facts: { ...newer.data.facts!, startDate: "2027-01-02" } } };
+  assert.equal(byAge([soon, await get(ref)], new Date("2026-12-31T15:00:00Z"))[0].s.ref, ref, "age comes before a near start date");
+  await work.sendRequest(db, maya, await get(ref), "Claims history", "Please send the claims history.");
+  assert.equal(await late("2026-12-30"), false);
 });
