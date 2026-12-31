@@ -46,8 +46,8 @@ export default async function Agents() {
         <h2>Product tests</h2>
         <p>Last full run on Dec 31, 2026: every test passed.</p>
         <ul>
-          <li>40 unit tests cover the rules at each limit, source checks, authority, corrections, the audit record and AI usage limits.</li>
-          <li>8 system tests use the whole product in a real browser, from a broker's files to a decision and its exported record. One reads new files with live AI.</li>
+          <li>51 unit tests cover the rules at each limit, source checks, scans, authority, corrections, reminders, the audit record and AI usage limits.</li>
+          <li>10 system tests use the whole product in a real browser, from a broker's files to a decision and its exported record. One reads new files with live AI.</li>
           <li>They also check that visitors cannot see each other's files, that bad uploads are refused, and that every page fits a phone and passes automated accessibility checks.</li>
         </ul>
       </section>

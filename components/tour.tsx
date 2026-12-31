@@ -6,9 +6,9 @@ const FILE = "/s/TF-1004";
 const status = (...names: string[]) => names.map((n) => `[data-status="${n}"]`).join(",");
 const decided = status("quoted", "declined");
 /** `done` is something on the page that shows the visitor has finished the step, so the tour moves on by itself. */
-type Step = { title: string; text: string; path: string; target: string; done?: string };
+type Step = { title: string; text: string; path: string; target: string; done?: string; left?: true };
 const steps: Step[] = [
-  { path: FILE, target: ".tiv", title: "Two files disagree", text: "The application and the schedule give different insured values, so nobody can quote yet. Choose the underlined $9,600,000 to see where it came from." },
+  { path: FILE, target: ".tiv", left: true, title: "Two files disagree", text: "The application and the schedule give different insured values, so nobody can quote yet. Choose the underlined $9,600,000 to see where it came from." },
   { path: FILE, target: ".next", title: "Ask the broker", text: "The agent drafted this request. Nothing goes out until a person approves it. Read it, then choose Approve and send.", done: `${status("waiting", "ready")},${decided},[data-changed]` },
   { path: FILE, target: ".next", title: "The broker replies", text: "Choose Receive the broker's sample reply. The agent reads the new application.", done: "[data-changed]" },
   { path: FILE, target: ".changed", title: "See what changed", text: "Old and new values side by side. At $11,350,000 an ordinary underwriter can no longer quote this. It needs a senior." },
@@ -78,8 +78,8 @@ export function Tour() {
   const last = at === steps.length - 1;
   return (
     <>
-      <style>{`:is(${step.target}) { box-shadow: 0 0 0 3px var(--orange) !important; }`}</style>
-      <aside className="tour" aria-label="Guided tour">
+      <style>{`:is(${step.target}) { box-shadow: 0 0 0 3px var(--orange) !important; border-radius: 12px; }`}</style>
+      <aside className={step.left ? "tour left" : "tour"} aria-label="Guided tour">
         <p className="tour-count">Step {at + 1} of {steps.length}</p>
         <div aria-live="polite"><h2>{step.title}</h2><p>{step.text}</p></div>
         <div className="tour-end">

@@ -21,7 +21,7 @@ export default async function Performance() {
     <>
       <div className="page-head"><div><h1>Performance</h1><p className="lead">How fast brokers get a first response, and what is holding files up.</p></div></div>
       <section className="sheet-panel figures">
-        <div><h2>First response, half are faster than</h2><p className="figure">{p.medianMs === null ? "None yet" : length(p.medianMs)}</p><p className="hint">Today it averages {today.firstResponseDays} working days.</p></div>
+        <div><h2>Typical first response</h2><p className="figure">{p.medianMs === null ? "None yet" : length(p.medianMs)}</p><p className="hint">Today it averages {today.firstResponseDays} working days.</p></div>
         <div><h2>Answered the same day</h2><p className="figure">{p.sameDay} <span>of {p.answered}</span></p><p className="hint">The goal is every complete submission.</p></div>
         <div><h2>Still open</h2><p className="figure">{open} <span>of {p.total}</span></p><p className="hint">{p.decided.quote} quoted, {p.decided.decline} declined, {p.decided.refer} referred up.</p></div>
       </section>

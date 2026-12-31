@@ -2,7 +2,7 @@
 
 Agents that prepare commercial insurance submissions so an underwriter can decide sooner. A person makes every decision to quote, decline or refer.
 
-**Status: working locally, not deployed yet.**
+**Live:** https://lyzr-challenge.vercel.app
 
 Tarnfield Commercial Insurance is a fictional client. All submissions, companies and client systems in this project are made up.
 
@@ -19,31 +19,33 @@ Tarnfield Commercial Insurance is a fictional client. All submissions, companies
 
 ## How it works
 
-1. **Read.** An agent reads the email, PDFs and spreadsheets, and gives the page or cell for every value. Code checks that the value really is there. Anything that does not match goes to a person.
+1. **Read.** An agent reads the email, PDFs, spreadsheets, scans and photos, and gives the page or cell for every value. Code checks that the value really is there. Scans have no text to check against, so our own server reads them a second time with Tesseract, and the two readings must agree. Anything that does not match goes to a person.
 2. **Check.** Code adds up the schedule, compares it with the application, finds gaps, applies the appetite guide and works out who has authority. No AI is involved in these results.
 3. **Explain.** A second agent writes a short summary and drafts the request to the broker. Code flags unknown numbers, missing evidence and findings it left out.
-4. **Assistant.** Confirms the insured value, fixes misread values and approves anything sent to the broker. A correction is only accepted if a document contains it.
+4. **Assistant.** Confirms the insured value, fixes misread values and approves anything sent to the broker. A correction is only accepted if a document contains it, or if the person says where they saw it on a scan. When a broker replies, old and new values are shown together, and changes nobody asked for are pointed out. If a broker is quiet for two working days, a reminder is drafted for approval.
 5. **Underwriter.** Sees the insured value and its source first, then problems, then the recommendation. Quotes, declines or refers, with a reason. The server refuses a quote above their authority.
 6. **Record.** Every step is added to a record the database will not change or delete. Each decision keeps a copy of what the person saw.
 
 ## Try it
 
-You start as Maya, an underwriting assistant. Switch people with "Working as" at the top right. Each visitor gets their own copy of the samples.
+**Start the tour** on the first page follows one submission to a decision in about two minutes. You start as Maya, an underwriting assistant. Switch people with "Working as" at the top right. Each visitor gets their own copy of the samples.
 
 - **Insured values disagree:** open Cedar Hollow (TF-1004), send the request, receive the sample reply, confirm the value and send it on. The corrected value now needs a senior, so Hannah cannot quote it but Anita can.
 - **Outside the guide:** Pine Hollow (TF-1007) breaks four rules and goes to a senior.
 - **Same business, two brokers:** TF-1001 and TF-1009.
 - **Hidden instructions:** the email in TF-1010 tells the AI to approve it. It is ignored.
-- **Live AI:** under New submission, add Tidewater, whose schedule is in thousands, or upload your own made-up files.
-- **Audit:** switch to Grace, open Audit records and choose one at random.
+- **Scans and photos:** open Lackawanna (TF-1013) and choose the claim amount to see it marked on the photo. Under New, Mohawk is a rough fax and Prospect Street is a set of dim photos.
+- **Performance:** response times and what is holding files up.
+- **Live AI:** under New, add Tidewater, whose schedule is in thousands, or upload your own made-up files.
+- **Audit:** switch to Grace, open Audit and choose one at random.
 
 ## Testing
 
 Tested on 31 December 2026, on a local production build. Every test passed. The system tests also passed on a real Postgres server, and the app recovered when its database connections were dropped.
 
-- **Reading test:** the reading agent got 340 of 340 values right on 12 made-up submissions with Gemini 3.5 Flash-Lite. Two use unusual layouts. Real broker files will be harder and need their own test before a pilot.
-- **Unit tests (40):** the rules at each limit, source checks, authority, corrections, referrals, the audit record and usage limits.
-- **System tests (8):** the whole product used in a real browser:
+- **Reading test:** the reading agent got 550 of 550 values right on 16 made-up submissions with Gemini 3.5 Flash-Lite. They include unusual layouts, a scan, a rough fax, blurry photos and a 12-building schedule. On the fax, 9 of 31 values still go to a person, because the second reading could not confirm them. Real broker files will be harder and need their own test before a pilot.
+- **Unit tests (51):** the rules at each limit, source checks, scans, authority, corrections, referrals, broker replies, reminders, the audit record and usage limits.
+- **System tests (10):** the whole product used in a real browser:
   1. Insured values disagree, the broker replies, a senior quotes, and Compliance exports the record.
   2. An underwriter goes against the recommendation, then changes the decision.
   3. Guide exceptions are referred up to the Chief Underwriting Officer.
@@ -51,7 +53,9 @@ Tested on 31 December 2026, on a local production build. Every test passed. The 
   5. Visitors cannot open each other's files.
   6. Bad uploads are refused and good ones are read.
   7. Live AI reads a schedule written in thousands.
-  8. Every main page fits a computer and a phone, and passes automated accessibility checks (axe, WCAG 2 A and AA rules).
+  8. A scan and a photo are read, marked in the right place, and checked by a person where the readings differ.
+  9. The guided tour works from start to finish.
+  10. Every main page fits a computer and a phone, and passes automated accessibility checks (axe, WCAG 2 A and AA rules).
 
 The system tests found three accessibility problems: a missing label on phones, and a table and a document viewer that could not be scrolled by keyboard. All are fixed.
 
@@ -59,13 +63,17 @@ The system tests found three accessibility problems: a missing label on phones, 
 
 - The app counts its own calls in the database and waits its turn, so it should rarely be refused.
 - If a model is busy or slow, the other one is tried. If both are, the submission waits in line and the page keeps trying.
-- The ready-made samples use results saved in advance, so they never use the daily limit.
+- The ready-made samples use results saved in advance, so they never use the daily limit. Only Tidewater, Hollis & Verne and new uploads are read live, and the same files are never read twice unless someone asks.
+- Comparing replies, reminders, performance figures and the second reading of scans use no AI calls.
 - If the summary cannot be written, a plain one is put together from the rules so work can go on.
 
 ## Known limits
 
 - There is no sign-in. Anyone can act as any of the sample staff.
 - No real email is received or sent. Submissions are uploaded, and sent requests are only recorded.
+- Scans must be upright and printed. Handwriting has not been tested. The first 8 scanned pages of a file get the second reading, and values on later ones go to a person.
+- Reminders count Monday to Friday and do not skip public holidays.
+- Performance figures come from the visitor's own clicks. They show what would be measured, not a result.
 - A real number copied into the wrong field can pass the source check. That is why a person confirms the insured value.
 - Google's terms require its paid service for people in the EEA, UK and Switzerland, so new files cannot be read there. The samples still work.
 
@@ -138,6 +146,8 @@ To deploy on Vercel, connect a Postgres database so that `DATABASE_URL` is set, 
 |---|---|
 | `lib/reader.ts`, `lib/writer.ts` | The two agents and the checks on them |
 | `lib/guide.ts`, `lib/rules.ts` | The appetite guide and the rules |
+| `lib/ocr.ts` | The second reading of scans and photos |
+| `lib/changed.ts`, `lib/reminders.ts`, `lib/insights.ts` | Comparing replies, reminders and performance figures |
 | `lib/workflow.ts` | Everything a person can do, and who may do it |
 | `lib/audit.ts` | The audit record |
 | `lib/quota.ts`, `lib/gemini.ts` | Usage limits and switching between models |

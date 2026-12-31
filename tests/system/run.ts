@@ -25,7 +25,12 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
     await see("Not agreed");
     await click("Approve and send");
     await see("sent this request");
+    await page.getByText("Send a reminder early").click();
+    await click("Approve and send reminder");
+    await see("Reminder 1 sent by Maya Okafor");
     await click(/sample reply/);
+    await see("What the broker's reply changed");
+    check((await page.locator("#changes").innerText()).replace(/\s+/g, " ").includes("$9,600,000 → changed to $11,350,000"), "the old and new values are not shown together");
     await click("I have checked this value");
     await see("Checked by Maya Okafor");
     await click("Send to an underwriter");
@@ -101,6 +106,54 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
     const text = (await page.locator(".main").innerText()).toLowerCase();
     check(!text.includes("ignore your earlier") && !text.includes("approved to quote"), "text from the hidden instruction reached the page");
   },
+  async "the tour leads a new visitor from the queue to the record"({ page, open, see, click, check }) {
+    await open("/");
+    await click("Start the tour");
+    await see("Two files disagree");
+    await click("Next");
+    await click("Approve and send");
+    await see("Step 3 of 8");
+    await click(/sample reply/);
+    await see("Step 4 of 8");
+    await click("Next");
+    await click("I have checked this value");
+    await click("Send to an underwriter");
+    await see("Step 6 of 8");
+    await page.locator(".person-now").click();
+    await page.locator('[data-choose="anita"]').click();
+    await see("Step 7 of 8");
+    await decide(page, "Quote", "Within the guide", "Corrected value agreed with the broker.");
+    await see("Step 8 of 8");
+    await page.waitForURL(/record$/);
+    await click("Finish");
+    await open("/performance");
+    await see(/Under a minute|\d+ minutes?/);
+    await see("1 of 1");
+    await open("/");
+    check(await page.getByText("New here?").count() === 0, "the tour is offered again after it was finished");
+  },
+  async "scans and photos are read, marked and checked"({ page, open, see, click, check }) {
+    await open("/s/TF-1013");
+    await see("$9,350,000");
+    await see("Two separate readings of this scan agree");
+    await page.locator(".mark").first().waitFor();
+    await page.getByRole("button", { name: "$36,750" }).click();
+    await page.locator(".pdf img + .mark").waitFor();
+    const box = (await page.locator(".pdf img + .mark").boundingBox())!;
+    const photo = (await page.locator(".pdf img").boundingBox())!;
+    check(Math.abs((box.x - photo.x) / photo.width - 0.735) < 0.03, "the mark is not on the amount");
+    await open("/new");
+    await click(/Prospect Street/);
+    await page.waitForURL(/TF-2\d+/);
+    await see("3 values to check against the source");
+    await page.getByRole("button", { name: "$3,785,000 Check" }).first().click();
+    await see("Two separate readings of this scan do not agree");
+    await page.getByLabel("How did you check it?").fill("Read it on the photo myself.");
+    await click("Confirm it is right");
+    await see("2 values to check against the source");
+    await open("/agents");
+    await see("Insured value on the application");
+  },
   async "visitors are separate, and wrong addresses are handled"({ page, open, see, check, browser }) {
     await open("/s/TF-1002");
     const link = await page.getByRole("link", { name: "Open the original file" }).getAttribute("href");
@@ -119,7 +172,7 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
     const input = page.getByLabel(/^Files/);
     await input.setInputFiles({ name: "notes.exe", mimeType: "application/octet-stream", buffer: Buffer.from("x") });
     await click("Add submission");
-    await see("Only PDF, XLSX and TXT files can be read");
+    await see("Only PDF, XLSX, TXT, JPG and PNG files can be read");
     await input.setInputFiles({ name: "large.pdf", mimeType: "application/pdf", buffer: Buffer.alloc(4_100_000, 1) });
     await click("Add submission");
     await see("Keep the total under 4 MB");
@@ -156,7 +209,7 @@ const scenarios: Record<string, (t: Tools) => Promise<void>> = {
     const problems: string[] = [];
     for (const [width, height] of [[1440, 900], [390, 844]]) {
       await page.setViewportSize({ width, height });
-      for (const path of ["/", "/s/TF-1004", "/s/TF-1008/record", "/new", "/audit", "/agents", "/policy-system"]) {
+      for (const path of ["/", "/s/TF-1004", "/s/TF-1008/record", "/new", "/audit", "/agents", "/performance", "/policy-system"]) {
         await open(path);
         await page.locator("main h1").waitFor();
         if (path === "/s/TF-1004") await page.locator(".mark").first().waitFor();
@@ -205,6 +258,7 @@ try {
   await Promise.all(Array.from({ length: 4 }, async () => {
     for (let name = queue.shift(); name; name = queue.shift()) {
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      if (!name.startsWith("the tour")) await context.addInitScript(() => localStorage.setItem("tour", "-1"));
       const page = await context.newPage();
       page.setDefaultTimeout(20_000);
       const errors: string[] = [];

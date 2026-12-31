@@ -82,7 +82,7 @@ summary { cursor: pointer; color: var(--navy); width: fit-content; } details[ope
 .diff { list-style: none; padding: 0; } .diff li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 4px 20px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--hair); } .diff li:first-child { border-top: 0; padding-top: 2px; } .diff .unasked small { color: var(--red); }
 .diff-values { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-size: 18px; letter-spacing: -0.02em; } .diff del { color: var(--soft); text-decoration-thickness: 1px; } .diff ins { text-decoration: none; }
 .main > .changed .pair { padding-top: 18px; border-top: 1px solid var(--hair); }
-.reminder { display: grid; gap: 14px; }
+.reminder { display: grid; gap: 14px; } .reminder .hint + .form { margin-top: 14px; }
 
 /* A figure that leads to its source */
 .value { background: none; border: 0; padding: 1px 2px; margin: 0 -2px; border-radius: 3px; cursor: pointer; text-align: inherit; text-decoration: underline; text-decoration-color: #7db4e2; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
@@ -114,13 +114,13 @@ pre.raw { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; max-h
 
 /* Guided tour */
 button.link { background: none; border: 0; padding: 4px 2px; color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; } footer .link { margin-left: 12px; padding: 0; }
-.offer { display: flex; align-items: center; justify-content: space-between; gap: 14px 28px; flex-wrap: wrap; background: #ffffffe6; border-radius: 14px; padding: 16px 20px 16px 36px; box-shadow: var(--lift); } .offer > div { display: flex; gap: 18px; align-items: center; }
-.tour { position: fixed; right: 28px; bottom: 28px; z-index: 20; width: 370px; max-width: calc(100vw - 24px); display: grid; gap: 10px; padding: 24px 26px; background: var(--navy); color: var(--white); border-radius: 14px; box-shadow: 0 24px 60px #022a5666; } .tour-count { font-size: 14px; color: #bcd9f1; } .tour h2 { margin-bottom: 6px; } .tour-end { display: flex; gap: 18px; align-items: center; margin-top: 6px; } .tour .link { color: #dcecfb; }
+.offer { display: flex; align-items: center; justify-content: space-between; gap: 14px 28px; flex-wrap: wrap; background: var(--white); border-radius: 14px; padding: 16px 20px 16px 36px; box-shadow: var(--lift); } .offer > div { display: flex; gap: 18px; align-items: center; }
+.tour { position: fixed; right: 28px; bottom: 28px; z-index: 20; width: 370px; max-width: calc(100vw - 24px); display: grid; gap: 10px; padding: 24px 26px; background: var(--navy); color: var(--white); border-radius: 14px; box-shadow: 0 24px 60px #022a5666; } .tour.left { right: auto; left: 28px; } .tour-count { font-size: 14px; color: #bcd9f1; } .tour h2 { margin-bottom: 6px; } .tour-end { display: flex; gap: 18px; align-items: center; margin-top: 6px; } .tour .link { color: #dcecfb; }
 
 @media (max-width: 1100px) { :root { --gap: 32px; } .split { grid-template-columns: minmax(0, 1fr); } .source { position: static; max-height: none; } .top { flex-wrap: wrap; gap: 12px 28px; } nav { order: 3; flex-basis: 100%; overflow-x: auto; } .person { margin-left: auto; } }
 @media (max-width: 680px) {
   :root { --gap: 18px; } .page-head { padding: 26px 0 12px; min-height: 0; } .top { gap: 10px 16px; } nav { gap: 14px; font-size: 15px; justify-content: space-between; }
   .panel, .main > .panel { padding: 24px 20px; } .source { padding: 20px; } .stages { padding: 0 20px; gap: 22px; } .rows li, .rows li + li, .rows li:first-child { margin: 0 20px; } .empty { padding: 32px 20px; }
-  .figures, .wide-narrow { grid-template-columns: minmax(0, 1fr); } .figures > div { padding: 22px 20px; } .figures > div + div { border-left: 0; border-top: 1px solid var(--hair); } .offer { padding: 16px 20px; } .tour { right: 12px; bottom: 12px; padding: 18px 20px; } .diff li { grid-template-columns: minmax(0, 1fr); }
+  .figures, .wide-narrow { grid-template-columns: minmax(0, 1fr); } .figures > div { padding: 22px 20px; } .figures > div + div { border-left: 0; border-top: 1px solid var(--hair); } .offer { padding: 16px 20px; } .tour, .tour.left { left: 12px; right: 12px; width: auto; bottom: 12px; padding: 18px 20px; } .diff li { grid-template-columns: minmax(0, 1fr); }
   .row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; } .row .who { grid-column: 1 / -1; } .row .when { display: none; } .trail > li { grid-template-columns: minmax(0, 1fr); } .steps { max-width: 100%; overflow-x: auto; } .steps li { padding: 7px 10px; }
 }
