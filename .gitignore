@@ -1,0 +1,16 @@
+# Local working files
+CLAUDE.md
+.claude/
+docs/build-plan.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.next/
+__pycache__/
+*.log
+.DS_Store

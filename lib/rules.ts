@@ -1,0 +1,131 @@
+import { guide, type Role } from "./guide.ts";
+
+export type Location = {
+  id: string;
+  address: string;
+  state: string | null;
+  construction: string | null;
+  yearBuilt: number | null;
+  areaSqFt: number | null;
+  sprinklered: boolean | null;
+  buildingValue: number | null;
+  contentsValue: number | null;
+  incomeValue: number | null;
+};
+
+export type Facts = {
+  receivedDate: string; // YYYY-MM-DD
+  businessName: string | null;
+  taxId: string | null;
+  industry: string | null;
+  startDate: string | null;
+  statedTiv: number | null;
+  locations: Location[];
+  claims: { asOf: string | null; losses: { date: string; amount: number }[] } | null;
+};
+
+export type Finding = { rule: string; message: string; locationId?: string };
+
+export type Assessment = {
+  guideVersion: string;
+  missing: Finding[];
+  conflicts: Finding[];
+  exceptions: Finding[];
+  scheduleTiv: number | null;
+  /** Null until the insured value is known and agreed. */
+  tiv: number | null;
+  requiredRole: Role | null;
+  recommendation: "quote" | "refer" | "hold";
+};
+
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+const DAY = 86_400_000;
+const time = (d: string) => Date.parse(`${d}T00:00:00Z`);
+
+export function requiredRole(tiv: number): Role {
+  return guide.authority.find((a) => tiv <= a.maxTiv)!.role;
+}
+
+/** Whether someone in this role may quote. Unknown insured value always means no. */
+export function canQuote(role: Role, tiv: number | null): boolean {
+  if (tiv === null) return false;
+  const rank = (r: Role) => guide.authority.findIndex((a) => a.role === r);
+  return rank(role) >= rank(requiredRole(tiv));
+}
+
+export function assess(f: Facts): Assessment {
+  const missing: Finding[] = [];
+  const conflicts: Finding[] = [];
+  const exceptions: Finding[] = [];
+
+  const need = (value: unknown, rule: string, label: string, locationId?: string) => {
+    if (value === null || value === "") missing.push({ rule, message: `${label} is missing`, locationId });
+  };
+
+  need(f.businessName, "M-NAME", "Business name");
+  need(f.taxId, "M-TAXID", "Tax ID");
+  need(f.industry, "M-INDUSTRY", "Industry");
+  need(f.startDate, "M-START", "Start date");
+  need(f.statedTiv, "M-TIV", "Total insured value on the application");
+  if (f.locations.length === 0) missing.push({ rule: "M-LOCATIONS", message: "Schedule of locations is missing" });
+
+  if (f.industry && !(guide.industries.accepted as readonly string[]).includes(f.industry.toLowerCase()))
+    exceptions.push({ rule: "G-INDUSTRY", message: `Industry "${f.industry}" is not in the guide` });
+
+  let scheduleTiv: number | null = f.locations.length ? 0 : null;
+  for (const l of f.locations) {
+    need(l.state, "M-STATE", "State", l.id);
+    need(l.construction, "M-CONSTRUCTION", "Construction type", l.id);
+    need(l.yearBuilt, "M-YEAR", "Year built", l.id);
+    need(l.areaSqFt, "M-AREA", "Floor area", l.id);
+    need(l.sprinklered, "M-SPRINKLERS", "Sprinkler information", l.id);
+    need(l.buildingValue, "M-BUILDING-VALUE", "Building value", l.id);
+    need(l.contentsValue, "M-CONTENTS-VALUE", "Contents value", l.id);
+    need(l.incomeValue, "M-INCOME-VALUE", "Business income value", l.id);
+
+    if (l.buildingValue === null || l.contentsValue === null || l.incomeValue === null) scheduleTiv = null;
+    else if (scheduleTiv !== null) scheduleTiv += l.buildingValue + l.contentsValue + l.incomeValue;
+
+    if (l.state && !(guide.states.accepted as readonly string[]).includes(l.state.toUpperCase()))
+      exceptions.push({ rule: "G-STATE", message: `${l.state} is not in the guide`, locationId: l.id });
+    if (l.construction && !(guide.construction.accepted as readonly string[]).includes(l.construction.toLowerCase()))
+      exceptions.push({ rule: "G-CONSTRUCTION", message: `Construction type "${l.construction}" is not in the guide`, locationId: l.id });
+    if (l.yearBuilt !== null && l.yearBuilt < guide.buildings.oldestYearBuilt)
+      exceptions.push({ rule: "G-AGE", message: `Built in ${l.yearBuilt}, before ${guide.buildings.oldestYearBuilt}`, locationId: l.id });
+    if (l.sprinklered === false && (l.buildingValue ?? 0) > guide.buildings.sprinklersRequiredAbove)
+      exceptions.push({ rule: "G-SPRINKLERS", message: `No sprinklers in a building worth over ${usd(guide.buildings.sprinklersRequiredAbove)}`, locationId: l.id });
+  }
+
+  if (f.statedTiv !== null && scheduleTiv !== null && f.statedTiv !== scheduleTiv)
+    conflicts.push({ rule: "C-TIV", message: `Application says ${usd(f.statedTiv)}, but the schedule adds up to ${usd(scheduleTiv)}` });
+
+  const c = guide.claims;
+  if (!f.claims) missing.push({ rule: "M-CLAIMS", message: "Claims history is missing" });
+  else {
+    if (!f.claims.asOf) missing.push({ rule: "M-CLAIMS-DATE", message: "Claims history has no date" });
+    else if (time(f.receivedDate) - time(f.claims.asOf) > c.maxAgeDays * DAY)
+      missing.push({ rule: "M-CLAIMS-OLD", message: `Claims history is more than ${c.maxAgeDays} days old` });
+
+    const from = new Date(time(f.receivedDate));
+    from.setUTCFullYear(from.getUTCFullYear() - c.years);
+    const recent = f.claims.losses.filter((x) => time(x.date) >= from.getTime());
+    const total = recent.reduce((sum, x) => sum + x.amount, 0);
+    const largest = Math.max(0, ...recent.map((x) => x.amount));
+    if (recent.length > c.maxCount) exceptions.push({ rule: "G-CLAIMS-COUNT", message: `${recent.length} claims in ${c.years} years` });
+    if (total > c.maxTotal) exceptions.push({ rule: "G-CLAIMS-TOTAL", message: `${usd(total)} in losses over ${c.years} years` });
+    if (largest > c.maxSingle) exceptions.push({ rule: "G-CLAIMS-SINGLE", message: `Largest loss is ${usd(largest)}` });
+  }
+
+  const agreed = conflicts.length === 0 && f.statedTiv !== null && scheduleTiv !== null;
+  const tiv = agreed ? scheduleTiv : null;
+  return {
+    guideVersion: guide.version,
+    missing,
+    conflicts,
+    exceptions,
+    scheduleTiv,
+    tiv,
+    requiredRole: tiv === null ? null : requiredRole(tiv),
+    recommendation: missing.length || conflicts.length ? "hold" : exceptions.length ? "refer" : "quote",
+  };
+}

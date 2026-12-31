@@ -1,0 +1,48 @@
+// Compares the reading agent with the known facts. Usage: npm run evaluate -- TF-1001 TF-1004
+// Set GEMINI_READ_MODELS to a single model to test that model alone.
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { isDeepStrictEqual } from "node:util";
+import { readDocument } from "../lib/documents.ts";
+import { geminiClient } from "../lib/gemini.ts";
+import { checkSources, READER_VERSION, readSubmission, toFacts } from "../lib/reader.ts";
+import { assess } from "../lib/rules.ts";
+import { samples } from "../samples/submissions.ts";
+
+const wanted = process.argv.slice(2);
+const chosen = wanted.length ? samples.filter((s) => wanted.includes(s.id)) : samples;
+const client = geminiClient();
+await mkdir("results", { recursive: true });
+
+/** Flattens facts to path/value pairs so each field is scored on its own. */
+function flatten(node: unknown, path = "", out = new Map<string, unknown>()) {
+  if (node !== null && typeof node === "object" && Object.keys(node).length)
+    for (const [k, v] of Object.entries(node)) flatten(v, path ? `${path}.${k}` : k, out);
+  else out.set(path, typeof node === "string" ? node.toLowerCase() : node);
+  return out;
+}
+
+let failed = 0;
+for (const s of chosen) {
+  try {
+    const dir = `samples/files/${s.id}`;
+    const documents = await Promise.all((await readdir(dir)).map(async (name) => readDocument({ name, bytes: new Uint8Array(await readFile(`${dir}/${name}`)) })));
+    const started = Date.now();
+    const { value, model, skipped } = await readSubmission(client, documents);
+    const facts = toFacts(value, s.facts.receivedDate);
+    const expected = flatten(s.facts);
+    const actual = flatten(facts);
+    const wrong = [...new Set([...expected.keys(), ...actual.keys()])].filter((k) => !isDeepStrictEqual(expected.get(k), actual.get(k)));
+    const unverified = checkSources(value, documents).filter((r) => !r.verified);
+    const recommendation = assess(facts).recommendation;
+    if (wrong.length || recommendation !== s.expected.recommendation) failed++;
+    console.log(`${s.id} ${model} ${((Date.now() - started) / 1000).toFixed(1)}s: ${expected.size - wrong.length}/${expected.size} fields right, ${unverified.length} unverified, ${recommendation} (expected ${s.expected.recommendation})`);
+    for (const k of wrong) console.log(`  wrong ${k}: got ${JSON.stringify(actual.get(k))}, expected ${JSON.stringify(expected.get(k))}`);
+    for (const r of unverified) console.log(`  unverified ${r.path}: ${JSON.stringify(r.item)}`);
+    await writeFile(`results/${s.id}.${model}.json`, JSON.stringify({ readerVersion: READER_VERSION, model, skipped, extraction: value, wrong, unverified: unverified.map((r) => r.path) }, null, 2));
+  } catch (error) {
+    failed++;
+    console.log(`${s.id} failed: ${error instanceof Error ? error.message : error}`);
+  }
+}
+console.log(`${chosen.length - failed} of ${chosen.length} submissions read correctly`);
+process.exitCode = failed ? 1 : 0;
