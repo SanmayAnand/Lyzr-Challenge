@@ -1,4 +1,4 @@
-import { guide, type Role } from "./guide.ts";
+import { guide as firstVersion, type Guide, type Role } from "./guide.ts";
 
 export type Location = {
   id: string;
@@ -21,6 +21,8 @@ export type Facts = {
   startDate: string | null;
   statedTiv: number | null;
   locations: Location[];
+  /** Pages that the numbering says should be there, such as "Page 2 of 3 of schedule.pdf". */
+  missingPages?: string[];
   claims: { asOf: string | null; losses: { date: string | null; amount: number | null }[] } | null;
 };
 
@@ -41,23 +43,23 @@ export type Assessment = {
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 export const constructionClass = (s: string) => {
   const key = s.toLowerCase().trim();
-  return guide.construction.aliases[key] ?? key;
+  return firstVersion.construction.aliases[key] ?? key;
 };
 const DAY = 86_400_000;
 const time = (d: string) => Date.parse(`${d}T00:00:00Z`);
 
-export function requiredRole(tiv: number): Role {
+export function requiredRole(tiv: number, guide: Guide = firstVersion as never): Role {
   return guide.authority.find((a) => tiv <= a.maxTiv)!.role;
 }
 
-const rank = (r: Role) => guide.authority.findIndex((a) => a.role === r);
+const rank = (r: Role) => firstVersion.authority.findIndex((a) => a.role === r);
 
 /** Whether someone in this role may quote. If the insured value is not agreed, nobody can. */
 export function canQuote(role: Role, a: Pick<Assessment, "requiredRole">): boolean {
   return a.requiredRole !== null && rank(role) >= rank(a.requiredRole);
 }
 
-export function assess(f: Facts): Assessment {
+export function assess(f: Facts, guide: Guide = firstVersion as never): Assessment {
   const missing: Finding[] = [];
   const conflicts: Finding[] = [];
   const exceptions: Finding[] = [];
@@ -71,6 +73,7 @@ export function assess(f: Facts): Assessment {
   need(f.industry, "M-INDUSTRY", "Industry");
   need(f.startDate, "M-START", "Start date");
   need(f.statedTiv, "M-TIV", "Total insured value on the application");
+  for (const page of f.missingPages ?? []) missing.push({ rule: "M-PAGE", message: `${page} is missing` });
   if (f.locations.length === 0) missing.push({ rule: "M-LOCATIONS", message: "Schedule of locations is missing" });
 
   if (f.industry && !(guide.industries.accepted as readonly string[]).includes(f.industry.toLowerCase()))
@@ -127,7 +130,7 @@ export function assess(f: Facts): Assessment {
 
   const agreed = conflicts.length === 0 && f.statedTiv !== null && scheduleTiv !== null;
   const tiv = agreed ? scheduleTiv : null;
-  let role = tiv === null ? null : requiredRole(tiv);
+  let role = tiv === null ? null : requiredRole(tiv, guide);
   if (role && exceptions.length && rank(role) < rank(guide.exceptionMinimumRole)) role = guide.exceptionMinimumRole;
   return {
     guideVersion: guide.version,

@@ -1,0 +1,346 @@
+{
+  "readerVersion": "reader-5",
+  "key": "reader-5:bcb0bb6b932269bc62a53303f6712e674131efd8d0b5dd13b673673e6751d2d9",
+  "model": "gemini-3.5-flash-lite",
+  "total": 41,
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Spindle City Lighting Inc",
+      "source": {
+        "file": "CPG-101.pdf",
+        "ref": "p1",
+        "quote": "Spindle City Lighting Inc"
+      }
+    },
+    "taxId": {
+      "value": "00-3490628",
+      "source": {
+        "file": "CPG-101.pdf",
+        "ref": "p1",
+        "quote": "00-3490628"
+      }
+    },
+    "industry": {
+      "value": "Assembly of lighting fixtures",
+      "source": {
+        "file": "CPG-101.pdf",
+        "ref": "p1",
+        "quote": "Assembly of lighting fixtures"
+      }
+    },
+    "industryClass": "light manufacturing",
+    "startDate": {
+      "value": "2027-03-22",
+      "source": {
+        "file": "CPG-101.pdf",
+        "ref": "p1",
+        "quote": "03/22/2027"
+      }
+    },
+    "statedTiv": {
+      "value": 17905000,
+      "source": {
+        "file": "CPG-101.pdf",
+        "ref": "p1",
+        "quote": "17,905,000"
+      }
+    },
+    "scheduleUnit": null,
+    "locations": [
+      {
+        "id": "Bldg 1",
+        "address": {
+          "value": "200 Canal St, Lowell",
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "200 Canal St, Lowell"
+          }
+        },
+        "state": {
+          "value": "MA",
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "MA"
+          }
+        },
+        "construction": {
+          "value": "ISO 4",
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "ISO 4"
+          }
+        },
+        "yearBuilt": {
+          "value": 1988,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "1988"
+          }
+        },
+        "areaSqFt": {
+          "value": 72500,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "72,500"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "Full"
+          }
+        },
+        "buildingValue": {
+          "value": 5340000,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "5,340,000"
+          }
+        },
+        "contentsValue": {
+          "value": 3415000,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "3,415,000"
+          }
+        },
+        "incomeValue": {
+          "value": 1250000,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "1,250,000"
+          }
+        }
+      },
+      {
+        "id": "Bldg 2",
+        "address": {
+          "value": "31 Broadway, Lawrence",
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "31 Broadway, Lawrence"
+          }
+        },
+        "state": {
+          "value": "MA",
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "MA"
+          }
+        },
+        "construction": {
+          "value": "ISO 6",
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "ISO 6"
+          }
+        },
+        "yearBuilt": {
+          "value": 2004,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "2004"
+          }
+        },
+        "areaSqFt": {
+          "value": 38600,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "38,600"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "Full"
+          }
+        },
+        "buildingValue": {
+          "value": 2890000,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "2,890,000"
+          }
+        },
+        "contentsValue": {
+          "value": 1720000,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "1,720,000"
+          }
+        },
+        "incomeValue": {
+          "value": 610000,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "610,000"
+          }
+        }
+      },
+      {
+        "id": "Bldg 3",
+        "address": {
+          "value": "9 Depot Rd, Nashua",
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "9 Depot Rd, Nashua"
+          }
+        },
+        "state": {
+          "value": "NH",
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "NH"
+          }
+        },
+        "construction": {
+          "value": "ISO 3",
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "ISO 3"
+          }
+        },
+        "yearBuilt": {
+          "value": 1993,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "1993"
+          }
+        },
+        "areaSqFt": {
+          "value": 24100,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "24,100"
+          }
+        },
+        "sprinklered": {
+          "value": false,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "None"
+          }
+        },
+        "buildingValue": {
+          "value": 1455000,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "1,455,000"
+          }
+        },
+        "contentsValue": {
+          "value": 930000,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "930,000"
+          }
+        },
+        "incomeValue": {
+          "value": 295000,
+          "source": {
+            "file": "CPG-140 property.pdf",
+            "ref": "p1",
+            "quote": "295,000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-12-02",
+        "source": {
+          "file": "loss runs.pdf",
+          "ref": "p1",
+          "quote": "12/02/2026"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2022-06-14",
+            "source": {
+              "file": "loss runs.pdf",
+              "ref": "p1",
+              "quote": "06/14/2022"
+            }
+          },
+          "amount": {
+            "value": 48900,
+            "source": {
+              "file": "loss runs.pdf",
+              "ref": "p1",
+              "quote": "$48,900"
+            }
+          }
+        },
+        {
+          "date": {
+            "value": "2024-11-03",
+            "source": {
+              "file": "loss runs.pdf",
+              "ref": "p1",
+              "quote": "11/03/2024"
+            }
+          },
+          "amount": {
+            "value": 72350,
+            "source": {
+              "file": "loss runs.pdf",
+              "ref": "p1",
+              "quote": "$72,350"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "Spindle City Lighting for your review.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Spindle City Lighting for your review."
+        }
+      },
+      {
+        "value": "Our own forms are attached.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Our own forms are attached."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}

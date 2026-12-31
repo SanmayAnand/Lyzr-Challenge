@@ -3,9 +3,10 @@
 import { existsSync } from "node:fs";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { sha256 } from "../lib/audit.ts";
-import { readDocument } from "../lib/documents.ts";
+import { missingPages, readDocument } from "../lib/documents.ts";
 import { geminiClient } from "../lib/gemini.ts";
 import { readKey, writeKey } from "../lib/pipeline.ts";
+import { plant } from "../lib/planted.ts";
 import { OCR_VERSION, type ScannedPage } from "../lib/ocr.ts";
 import { memoryGate } from "../lib/quota.ts";
 import { checkSources, READER_VERSION, readSubmission, toFacts, type Extraction } from "../lib/reader.ts";
@@ -38,19 +39,21 @@ const load = async (dir: string) => new Map(await Promise.all((await readdir(dir
 
 const jobs = (await Promise.all(samples.filter((s) => s.extra !== "live").map(async (s) => {
   const files = await load(`samples/files/${s.id}`);
-  const first = { s, label: s.id, files };
-  return s.reply ? [first, { s, label: `${s.id} after reply`, files: new Map([...files, ...(await load(`samples/replies/${s.id}`))]) }] : [first];
+  const first = { s, label: s.id, files, planted: false };
+  if (s.planted) return [first, { s, label: `${s.id} with the planted mistake`, files, planted: true }];
+  return s.reply ? [first, { s, label: `${s.id} after reply`, planted: false, files: new Map([...files, ...(await load(`samples/replies/${s.id}`))]) }] : [first];
 }))).flat();
 
-await pool(jobs, 3, async ({ s, label, files }) => {
+await pool(jobs, 3, async ({ s, label, files, planted }) => {
   try {
     const documents = await Promise.all([...files].map(([name, bytes]) => readDocument({ name, bytes }, keepScan)));
     documents.sort((a, b) => (a.name < b.name ? -1 : 1));
     const rk = readKey(documents);
     kept[rk] = old[rk] ?? tested.get(rk) ?? (await readSubmission(client, documents, { gate, budgetMs: 55_000 }).then((r) => ({ value: r.value, model: r.model, at: new Date().toISOString() })));
-    const x = kept[rk].value as Extraction;
+    const read = kept[rk].value as Extraction;
+    const x = (planted && plant(s.id, read)?.extraction) || read;
     const checks = checkSources(x, documents);
-    const facts = toFacts(x, s.facts.receivedDate);
+    const facts = toFacts(x, s.facts.receivedDate, missingPages(documents));
     const a = assess(facts);
     const comments = x.brokerComments.filter((_, i) => checks.some((c) => c.verified && c.path === `brokerComments.${i}`)).map((c) => c.value);
     const evidence = buildEvidence(facts, a, comments);

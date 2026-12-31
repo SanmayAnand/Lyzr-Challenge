@@ -9150,5 +9150,3610 @@
   },
   "model": "gemini-3.5-flash-lite",
   "at": "2026-12-31T03:03:03.876Z"
+ },
+ "reader-5:24446fa23e54869dfacd9f134a7ef6681b7fc284277429f9440040d07d847b65": {
+  "value": {
+   "businessName": {
+    "value": "Lakeview Office Partners LP",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Lakeview Office Partners LP"
+    }
+   },
+   "taxId": {
+    "value": "00-8051372",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-8051372"
+    }
+   },
+   "industry": {
+    "value": "building owner",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "building owner"
+    }
+   },
+   "industryClass": "building owner",
+   "startDate": {
+    "value": "2027-03-15",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-03-15"
+    }
+   },
+   "statedTiv": {
+    "value": 9610000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$9,610,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "2200 Lakeview Dr, Racine",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "2200 Lakeview Dr, Racine"
+      }
+     },
+     "state": {
+      "value": "WI",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "WI"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1990,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "1990"
+      }
+     },
+     "areaSqFt": {
+      "value": 12400,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "12,400"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1310000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$1,310,000"
+      }
+     },
+     "contentsValue": {
+      "value": 120000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$120,000"
+      }
+     },
+     "incomeValue": {
+      "value": 190000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$190,000"
+      }
+     }
+    },
+    {
+     "id": "2",
+     "address": {
+      "value": "2212 Lakeview Dr, Racine",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "2212 Lakeview Dr, Racine"
+      }
+     },
+     "state": {
+      "value": "WI",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "WI"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1992,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "1992"
+      }
+     },
+     "areaSqFt": {
+      "value": 11800,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "11,800"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1240000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$1,240,000"
+      }
+     },
+     "contentsValue": {
+      "value": 110000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$110,000"
+      }
+     },
+     "incomeValue": {
+      "value": 175000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$175,000"
+      }
+     }
+    },
+    {
+     "id": "3",
+     "address": {
+      "value": "15 Harbor Ct, Kenosha",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "15 Harbor Ct, Kenosha"
+      }
+     },
+     "state": {
+      "value": "WI",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "WI"
+      }
+     },
+     "construction": {
+      "value": "non-combustible",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 2001,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "2001"
+      }
+     },
+     "areaSqFt": {
+      "value": 9600,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "9,600"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1080000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$1,080,000"
+      }
+     },
+     "contentsValue": {
+      "value": 95000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$95,000"
+      }
+     },
+     "incomeValue": {
+      "value": 150000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$150,000"
+      }
+     }
+    },
+    {
+     "id": "7",
+     "address": {
+      "value": "9 Taylor Ave, Racine",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "9 Taylor Ave, Racine"
+      }
+     },
+     "state": {
+      "value": "WI",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "WI"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1983,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "1983"
+      }
+     },
+     "areaSqFt": {
+      "value": 10700,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "10,700"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1190000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "$1,190,000"
+      }
+     },
+     "contentsValue": {
+      "value": 100000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "$100,000"
+      }
+     },
+     "incomeValue": {
+      "value": 130000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "$130,000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-15",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-12-15"
+     }
+    },
+    "losses": []
+   },
+   "brokerComments": [
+    {
+     "value": "Lakeview Office Partners attached, seven buildings.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Lakeview Office Partners attached, seven buildings."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T13:43:54.373Z"
+ },
+ "ocr-1:ff34a0aff9134c9f939bde8ac55a5686b29d6e71e2049385e46eca04de9d82d6": {
+  "value": [
+   {
+    "text": "Claims History\n\nInsured Electric City Cycles LLC\n\nInformation as of 20 206-1 2- 07\n\nDate of loss Total incurred\n2023-05-24 $17,460\n2025-10-11 $4,295\nFictional sample document created for a demonstration\n",
+    "words": [
+     {
+      "text": "Claims",
+      "x": 0.0942,
+      "y": 0.065,
+      "w": 0.0886,
+      "h": 0.0165
+     },
+     {
+      "text": "History",
+      "x": 0.1937,
+      "y": 0.066,
+      "w": 0.0936,
+      "h": 0.0204
+     },
+     {
+      "text": "Insured",
+      "x": 0.0937,
+      "y": 0.1116,
+      "w": 0.0468,
+      "h": 0.0081
+     },
+     {
+      "text": "Electric",
+      "x": 0.3815,
+      "y": 0.1079,
+      "w": 0.0714,
+      "h": 0.013
+     },
+     {
+      "text": "City",
+      "x": 0.4619,
+      "y": 0.1097,
+      "w": 0.0373,
+      "h": 0.0133
+     },
+     {
+      "text": "Cycles",
+      "x": 0.5097,
+      "y": 0.1076,
+      "w": 0.0573,
+      "h": 0.0168
+     },
+     {
+      "text": "LLC",
+      "x": 0.5792,
+      "y": 0.1084,
+      "w": 0.0377,
+      "h": 0.0123
+     },
+     {
+      "text": "Information",
+      "x": 0.0934,
+      "y": 0.1394,
+      "w": 0.0714,
+      "h": 0.0077
+     },
+     {
+      "text": "as",
+      "x": 0.1702,
+      "y": 0.1418,
+      "w": 0.0141,
+      "h": 0.006
+     },
+     {
+      "text": "of",
+      "x": 0.1903,
+      "y": 0.1398,
+      "w": 0.0109,
+      "h": 0.0081
+     },
+     {
+      "text": "20",
+      "x": 0.3816,
+      "y": 0.1369,
+      "w": 0.025,
+      "h": 0.0123
+     },
+     {
+      "text": "206-1",
+      "x": 0.4098,
+      "y": 0.1361,
+      "w": 0.045,
+      "h": 0.0176
+     },
+     {
+      "text": "2-",
+      "x": 0.4598,
+      "y": 0.1367,
+      "w": 0.02,
+      "h": 0.0126
+     },
+     {
+      "text": "07",
+      "x": 0.4839,
+      "y": 0.1379,
+      "w": 0.0255,
+      "h": 0.0133
+     },
+     {
+      "text": "Date",
+      "x": 0.0924,
+      "y": 0.1877,
+      "w": 0.0341,
+      "h": 0.0098
+     },
+     {
+      "text": "of",
+      "x": 0.132,
+      "y": 0.1882,
+      "w": 0.0155,
+      "h": 0.0091
+     },
+     {
+      "text": "loss",
+      "x": 0.1524,
+      "y": 0.1884,
+      "w": 0.0309,
+      "h": 0.0091
+     },
+     {
+      "text": "Total",
+      "x": 0.7129,
+      "y": 0.1917,
+      "w": 0.0368,
+      "h": 0.0095
+     },
+     {
+      "text": "incurred",
+      "x": 0.7561,
+      "y": 0.1921,
+      "w": 0.0641,
+      "h": 0.0098
+     },
+     {
+      "text": "2023-05-24",
+      "x": 0.0931,
+      "y": 0.2077,
+      "w": 0.1323,
+      "h": 0.0154
+     },
+     {
+      "text": "$17,460",
+      "x": 0.7231,
+      "y": 0.212,
+      "w": 0.0841,
+      "h": 0.0147
+     },
+     {
+      "text": "2025-10-11",
+      "x": 0.0928,
+      "y": 0.2339,
+      "w": 0.1177,
+      "h": 0.014
+     },
+     {
+      "text": "$4,295",
+      "x": 0.7228,
+      "y": 0.2369,
+      "w": 0.0786,
+      "h": 0.0147
+     },
+     {
+      "text": "Fictional",
+      "x": 0.0846,
+      "y": 0.9062,
+      "w": 0.0468,
+      "h": 0.007
+     },
+     {
+      "text": "sample",
+      "x": 0.1368,
+      "y": 0.9072,
+      "w": 0.0405,
+      "h": 0.0081
+     },
+     {
+      "text": "document",
+      "x": 0.1819,
+      "y": 0.9076,
+      "w": 0.0564,
+      "h": 0.006
+     },
+     {
+      "text": "created",
+      "x": 0.2432,
+      "y": 0.9076,
+      "w": 0.0423,
+      "h": 0.0067
+     },
+     {
+      "text": "for",
+      "x": 0.2905,
+      "y": 0.9074,
+      "w": 0.0136,
+      "h": 0.007
+     },
+     {
+      "text": "a",
+      "x": 0.3091,
+      "y": 0.9093,
+      "w": 0.0055,
+      "h": 0.0053
+     },
+     {
+      "text": "demonstration",
+      "x": 0.32,
+      "y": 0.9082,
+      "w": 0.0809,
+      "h": 0.0067
+     }
+    ]
+   }
+  ],
+  "model": "tesseract",
+  "at": "2026-12-31T13:44:08.552Z"
+ },
+ "ocr-1:66e1a2de2159f9d0cd6df57b088a02e0a8655d873de99d74ebf42cce113c437a": {
+  "value": [
+   {
+    "text": "Commercial Property and General Liability Application\nApplicant Electric City Cycles LLC\n\nMailing address 218% Peun Ave, Scrantow, PA\n\nFederal tax ID 00-731504¢6\n\nIndustry retail\n\nDescription of operations Bicycle shop With a small repair bench\nProposed start date 2027-03-01\n\nNumber of locations 1\n\nTotal insured value, all locations $2,475.000\n\nCoverage requested Property and aeneral liability\n\nBroker Northgate Risk partners, priya Raman\nFictional sample document created for a demonstration\n",
+    "words": [
+     {
+      "text": "Commercial",
+      "x": 0.0938,
+      "y": 0.0652,
+      "w": 0.1559,
+      "h": 0.0165
+     },
+     {
+      "text": "Property",
+      "x": 0.2611,
+      "y": 0.0665,
+      "w": 0.1114,
+      "h": 0.0204
+     },
+     {
+      "text": "and",
+      "x": 0.382,
+      "y": 0.0671,
+      "w": 0.0468,
+      "h": 0.0161
+     },
+     {
+      "text": "General",
+      "x": 0.4397,
+      "y": 0.0673,
+      "w": 0.1005,
+      "h": 0.0165
+     },
+     {
+      "text": "Liability",
+      "x": 0.5511,
+      "y": 0.0684,
+      "w": 0.1023,
+      "h": 0.0207
+     },
+     {
+      "text": "Application",
+      "x": 0.6624,
+      "y": 0.0693,
+      "w": 0.1491,
+      "h": 0.0204
+     },
+     {
+      "text": "Applicant",
+      "x": 0.0929,
+      "y": 0.1059,
+      "w": 0.0595,
+      "h": 0.0172
+     },
+     {
+      "text": "Electric",
+      "x": 0.3816,
+      "y": 0.1079,
+      "w": 0.0714,
+      "h": 0.013
+     },
+     {
+      "text": "City",
+      "x": 0.462,
+      "y": 0.1097,
+      "w": 0.0373,
+      "h": 0.0133
+     },
+     {
+      "text": "Cycles",
+      "x": 0.5097,
+      "y": 0.1076,
+      "w": 0.0573,
+      "h": 0.0168
+     },
+     {
+      "text": "LLC",
+      "x": 0.5793,
+      "y": 0.108,
+      "w": 0.0373,
+      "h": 0.0126
+     },
+     {
+      "text": "Mailing",
+      "x": 0.093,
+      "y": 0.1392,
+      "w": 0.045,
+      "h": 0.0098
+     },
+     {
+      "text": "address",
+      "x": 0.1435,
+      "y": 0.1399,
+      "w": 0.0509,
+      "h": 0.0077
+     },
+     {
+      "text": "218%",
+      "x": 0.3803,
+      "y": 0.1352,
+      "w": 0.0418,
+      "h": 0.0151
+     },
+     {
+      "text": "Peun",
+      "x": 0.4313,
+      "y": 0.1373,
+      "w": 0.0432,
+      "h": 0.0119
+     },
+     {
+      "text": "Ave,",
+      "x": 0.4853,
+      "y": 0.138,
+      "w": 0.0418,
+      "h": 0.0137
+     },
+     {
+      "text": "Scrantow,",
+      "x": 0.5376,
+      "y": 0.1374,
+      "w": 0.0945,
+      "h": 0.0147
+     },
+     {
+      "text": "PA",
+      "x": 0.6421,
+      "y": 0.139,
+      "w": 0.025,
+      "h": 0.0123
+     },
+     {
+      "text": "Federal",
+      "x": 0.0928,
+      "y": 0.1666,
+      "w": 0.0473,
+      "h": 0.0084
+     },
+     {
+      "text": "tax",
+      "x": 0.1459,
+      "y": 0.1679,
+      "w": 0.0182,
+      "h": 0.0074
+     },
+     {
+      "text": "ID",
+      "x": 0.17,
+      "y": 0.1674,
+      "w": 0.0127,
+      "h": 0.0081
+     },
+     {
+      "text": "00-731504¢6",
+      "x": 0.3805,
+      "y": 0.1632,
+      "w": 0.135,
+      "h": 0.0161
+     },
+     {
+      "text": "Industry",
+      "x": 0.0929,
+      "y": 0.1901,
+      "w": 0.0509,
+      "h": 0.0165
+     },
+     {
+      "text": "retail",
+      "x": 0.3802,
+      "y": 0.19,
+      "w": 0.0545,
+      "h": 0.0154
+     },
+     {
+      "text": "Description",
+      "x": 0.0921,
+      "y": 0.2229,
+      "w": 0.0723,
+      "h": 0.0098
+     },
+     {
+      "text": "of",
+      "x": 0.1699,
+      "y": 0.2232,
+      "w": 0.0114,
+      "h": 0.0077
+     },
+     {
+      "text": "operations",
+      "x": 0.1857,
+      "y": 0.2242,
+      "w": 0.0673,
+      "h": 0.0091
+     },
+     {
+      "text": "Bicycle",
+      "x": 0.3794,
+      "y": 0.2184,
+      "w": 0.0645,
+      "h": 0.0154
+     },
+     {
+      "text": "shop",
+      "x": 0.4526,
+      "y": 0.221,
+      "w": 0.0473,
+      "h": 0.0137
+     },
+     {
+      "text": "With",
+      "x": 0.5094,
+      "y": 0.2196,
+      "w": 0.045,
+      "h": 0.0144
+     },
+     {
+      "text": "a",
+      "x": 0.563,
+      "y": 0.2251,
+      "w": 0.01,
+      "h": 0.0081
+     },
+     {
+      "text": "small",
+      "x": 0.5826,
+      "y": 0.2197,
+      "w": 0.0477,
+      "h": 0.0137
+     },
+     {
+      "text": "repair",
+      "x": 0.6426,
+      "y": 0.2219,
+      "w": 0.0614,
+      "h": 0.013
+     },
+     {
+      "text": "bench",
+      "x": 0.7121,
+      "y": 0.2192,
+      "w": 0.0582,
+      "h": 0.0165
+     },
+     {
+      "text": "Proposed",
+      "x": 0.0918,
+      "y": 0.2505,
+      "w": 0.0609,
+      "h": 0.0098
+     },
+     {
+      "text": "start",
+      "x": 0.1586,
+      "y": 0.2516,
+      "w": 0.0277,
+      "h": 0.0074
+     },
+     {
+      "text": "date",
+      "x": 0.1918,
+      "y": 0.2515,
+      "w": 0.0277,
+      "h": 0.0077
+     },
+     {
+      "text": "2027-03-01",
+      "x": 0.3805,
+      "y": 0.2474,
+      "w": 0.1245,
+      "h": 0.0144
+     },
+     {
+      "text": "Number",
+      "x": 0.0915,
+      "y": 0.2782,
+      "w": 0.0509,
+      "h": 0.0077
+     },
+     {
+      "text": "of",
+      "x": 0.1479,
+      "y": 0.2785,
+      "w": 0.0114,
+      "h": 0.0081
+     },
+     {
+      "text": "locations",
+      "x": 0.1642,
+      "y": 0.2787,
+      "w": 0.0564,
+      "h": 0.0081
+     },
+     {
+      "text": "1",
+      "x": 0.3797,
+      "y": 0.2758,
+      "w": 0.0055,
+      "h": 0.0112
+     },
+     {
+      "text": "Total",
+      "x": 0.0907,
+      "y": 0.3055,
+      "w": 0.0295,
+      "h": 0.0084
+     },
+     {
+      "text": "insured",
+      "x": 0.1262,
+      "y": 0.3065,
+      "w": 0.0464,
+      "h": 0.0077
+     },
+     {
+      "text": "value,",
+      "x": 0.1785,
+      "y": 0.3072,
+      "w": 0.0332,
+      "h": 0.0074
+     },
+     {
+      "text": "all",
+      "x": 0.2207,
+      "y": 0.3071,
+      "w": 0.0136,
+      "h": 0.0074
+     },
+     {
+      "text": "locations",
+      "x": 0.2398,
+      "y": 0.3073,
+      "w": 0.0568,
+      "h": 0.0077
+     },
+     {
+      "text": "$2,475.000",
+      "x": 0.3794,
+      "y": 0.3007,
+      "w": 0.1177,
+      "h": 0.0161
+     },
+     {
+      "text": "Coverage",
+      "x": 0.0904,
+      "y": 0.3337,
+      "w": 0.0618,
+      "h": 0.0102
+     },
+     {
+      "text": "requested",
+      "x": 0.1581,
+      "y": 0.3345,
+      "w": 0.0636,
+      "h": 0.0095
+     },
+     {
+      "text": "Property",
+      "x": 0.3786,
+      "y": 0.3301,
+      "w": 0.0859,
+      "h": 0.0168
+     },
+     {
+      "text": "and",
+      "x": 0.4727,
+      "y": 0.3292,
+      "w": 0.0318,
+      "h": 0.014
+     },
+     {
+      "text": "aeneral",
+      "x": 0.5145,
+      "y": 0.3278,
+      "w": 0.0723,
+      "h": 0.0228
+     },
+     {
+      "text": "liability",
+      "x": 0.5968,
+      "y": 0.3305,
+      "w": 0.0714,
+      "h": 0.0172
+     },
+     {
+      "text": "Broker",
+      "x": 0.0906,
+      "y": 0.3617,
+      "w": 0.0418,
+      "h": 0.0077
+     },
+     {
+      "text": "Northgate",
+      "x": 0.3797,
+      "y": 0.3569,
+      "w": 0.1068,
+      "h": 0.019
+     },
+     {
+      "text": "Risk",
+      "x": 0.492,
+      "y": 0.3574,
+      "w": 0.0459,
+      "h": 0.0144
+     },
+     {
+      "text": "partners,",
+      "x": 0.5469,
+      "y": 0.3604,
+      "w": 0.0982,
+      "h": 0.0126
+     },
+     {
+      "text": "priya",
+      "x": 0.6542,
+      "y": 0.3606,
+      "w": 0.0505,
+      "h": 0.0158
+     },
+     {
+      "text": "Raman",
+      "x": 0.712,
+      "y": 0.3597,
+      "w": 0.0686,
+      "h": 0.0137
+     },
+     {
+      "text": "Fictional",
+      "x": 0.0845,
+      "y": 0.9061,
+      "w": 0.0468,
+      "h": 0.007
+     },
+     {
+      "text": "sample",
+      "x": 0.1368,
+      "y": 0.9072,
+      "w": 0.0405,
+      "h": 0.0081
+     },
+     {
+      "text": "document",
+      "x": 0.1818,
+      "y": 0.9075,
+      "w": 0.0564,
+      "h": 0.006
+     },
+     {
+      "text": "created",
+      "x": 0.2431,
+      "y": 0.9075,
+      "w": 0.0423,
+      "h": 0.0067
+     },
+     {
+      "text": "for",
+      "x": 0.2904,
+      "y": 0.9074,
+      "w": 0.0136,
+      "h": 0.007
+     },
+     {
+      "text": "a",
+      "x": 0.309,
+      "y": 0.9093,
+      "w": 0.0055,
+      "h": 0.0053
+     },
+     {
+      "text": "demonstration",
+      "x": 0.3199,
+      "y": 0.9082,
+      "w": 0.0814,
+      "h": 0.0067
+     }
+    ]
+   }
+  ],
+  "model": "tesseract",
+  "at": "2026-12-31T13:44:10.651Z"
+ },
+ "reader-5:dc2e79280f81a80037228a352d59a0b9ac9ac34884d65a107b4b878580529380": {
+  "value": {
+   "businessName": {
+    "value": "Electric City Cycles LLC",
+    "source": {
+     "file": "application-scan.pdf",
+     "ref": "p1",
+     "quote": "Electric City Cycles LLC"
+    }
+   },
+   "taxId": {
+    "value": "00-7315046",
+    "source": {
+     "file": "application-scan.pdf",
+     "ref": "p1",
+     "quote": "00-7315046"
+    }
+   },
+   "industry": {
+    "value": "retail",
+    "source": {
+     "file": "application-scan.pdf",
+     "ref": "p1",
+     "quote": "retail"
+    }
+   },
+   "industryClass": "retail",
+   "startDate": {
+    "value": "2027-03-01",
+    "source": {
+     "file": "application-scan.pdf",
+     "ref": "p1",
+     "quote": "2027-03-01"
+    }
+   },
+   "statedTiv": {
+    "value": 2975000,
+    "source": {
+     "file": "application-scan.pdf",
+     "ref": "p1",
+     "quote": "$2,975,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "318 Penn Ave, Scranton",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "318 Penn Ave, Scranton"
+      }
+     },
+     "state": {
+      "value": "PA",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "PA"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1984,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "1984"
+      }
+     },
+     "areaSqFt": {
+      "value": 9400,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "9400"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1640000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "1640000"
+      }
+     },
+     "contentsValue": {
+      "value": 1015000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "1015000"
+      }
+     },
+     "incomeValue": {
+      "value": 320000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "320000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-07",
+     "source": {
+      "file": "claims-scan.pdf",
+      "ref": "p1",
+      "quote": "2026-12-07"
+     }
+    },
+    "losses": [
+     {
+      "date": {
+       "value": "2023-05-29",
+       "source": {
+        "file": "claims-scan.pdf",
+        "ref": "p1",
+        "quote": "2023-05-29"
+       }
+      },
+      "amount": {
+       "value": 17460,
+       "source": {
+        "file": "claims-scan.pdf",
+        "ref": "p1",
+        "quote": "$17,460"
+       }
+      }
+     },
+     {
+      "date": {
+       "value": "2025-10-11",
+       "source": {
+        "file": "claims-scan.pdf",
+        "ref": "p1",
+        "quote": "2025-10-11"
+       }
+      },
+      "amount": {
+       "value": 4385,
+       "source": {
+        "file": "claims-scan.pdf",
+        "ref": "p1",
+        "quote": "$4,385"
+       }
+      }
+     }
+    ]
+   },
+   "brokerComments": [
+    {
+     "value": "Electric City Cycles attached.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Electric City Cycles attached."
+     }
+    },
+    {
+     "value": "The owner filled in the form and the claims list by hand.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "The owner filled in the form and the claims list by hand."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T13:43:54.372Z"
+ },
+ "ocr-1:2aa043b59b233811fcc6acea3086d852cc27237172dcf4cde0936f995dda9780": {
+  "value": [
+   {
+    "text": "Commercial Property and General Liability Application\nApplicant Mill Race Supply Corp\n\nMailing address 77 Mill Race Rd, Elkhart, IN\n\nFederal tax ID 00-2684917\n\nIndustry wholesale distribution\n\nDescription of operations Wholesale distributor of plumbing parts\n\nProposed start date 2027-02-22\n\nNumber of locations 2\n\nTotal insured value, all locations $7,265,000\n\nCoverage requested Property (building, contents, business income) and general liability\nBroker Rivermark Brokerage, Elena Duarte\n\nFictional sample document created for a demonstration\n",
+    "words": [
+     {
+      "text": "Commercial",
+      "x": 0.9181,
+      "y": 0.0941,
+      "w": 0.0168,
+      "h": 0.1559
+     },
+     {
+      "text": "Property",
+      "x": 0.913,
+      "y": 0.2611,
+      "w": 0.0205,
+      "h": 0.1112
+     },
+     {
+      "text": "and",
+      "x": 0.9165,
+      "y": 0.3817,
+      "w": 0.0164,
+      "h": 0.0471
+     },
+     {
+      "text": "General",
+      "x": 0.916,
+      "y": 0.4394,
+      "w": 0.0168,
+      "h": 0.1006
+     },
+     {
+      "text": "Liability",
+      "x": 0.9112,
+      "y": 0.5511,
+      "w": 0.0205,
+      "h": 0.1024
+     },
+     {
+      "text": "Application",
+      "x": 0.9103,
+      "y": 0.6623,
+      "w": 0.0205,
+      "h": 0.1488
+     },
+     {
+      "text": "Applicant",
+      "x": 0.8789,
+      "y": 0.093,
+      "w": 0.0095,
+      "h": 0.0594
+     },
+     {
+      "text": "Mill",
+      "x": 0.8771,
+      "y": 0.3807,
+      "w": 0.01,
+      "h": 0.0241
+     },
+     {
+      "text": "Race",
+      "x": 0.8768,
+      "y": 0.4112,
+      "w": 0.01,
+      "h": 0.0388
+     },
+     {
+      "text": "Supply",
+      "x": 0.8742,
+      "y": 0.4559,
+      "w": 0.0118,
+      "h": 0.0512
+     },
+     {
+      "text": "Corp",
+      "x": 0.8739,
+      "y": 0.513,
+      "w": 0.0118,
+      "h": 0.0365
+     },
+     {
+      "text": "Mailing",
+      "x": 0.8521,
+      "y": 0.0933,
+      "w": 0.0095,
+      "h": 0.0447
+     },
+     {
+      "text": "address",
+      "x": 0.8535,
+      "y": 0.1433,
+      "w": 0.0073,
+      "h": 0.0512
+     },
+     {
+      "text": "77",
+      "x": 0.8507,
+      "y": 0.3804,
+      "w": 0.0095,
+      "h": 0.0176
+     },
+     {
+      "text": "Mill",
+      "x": 0.8501,
+      "y": 0.4045,
+      "w": 0.01,
+      "h": 0.0235
+     },
+     {
+      "text": "Race",
+      "x": 0.8499,
+      "y": 0.4351,
+      "w": 0.01,
+      "h": 0.0382
+     },
+     {
+      "text": "Rd,",
+      "x": 0.8487,
+      "y": 0.4798,
+      "w": 0.0109,
+      "h": 0.0241
+     },
+     {
+      "text": "Elkhart,",
+      "x": 0.8484,
+      "y": 0.5109,
+      "w": 0.0109,
+      "h": 0.0565
+     },
+     {
+      "text": "IN",
+      "x": 0.849,
+      "y": 0.5751,
+      "w": 0.01,
+      "h": 0.0147
+     },
+     {
+      "text": "Federal",
+      "x": 0.8271,
+      "y": 0.093,
+      "w": 0.0082,
+      "h": 0.0471
+     },
+     {
+      "text": "tax",
+      "x": 0.8268,
+      "y": 0.146,
+      "w": 0.0073,
+      "h": 0.0176
+     },
+     {
+      "text": "ID",
+      "x": 0.8267,
+      "y": 0.1701,
+      "w": 0.0082,
+      "h": 0.0129
+     },
+     {
+      "text": "00-2684917",
+      "x": 0.8232,
+      "y": 0.3795,
+      "w": 0.01,
+      "h": 0.0906
+     },
+     {
+      "text": "Industry",
+      "x": 0.7966,
+      "y": 0.0927,
+      "w": 0.0155,
+      "h": 0.0506
+     },
+     {
+      "text": "wholesale",
+      "x": 0.7969,
+      "y": 0.3792,
+      "w": 0.0095,
+      "h": 0.0753
+     },
+     {
+      "text": "distribution",
+      "x": 0.7964,
+      "y": 0.4604,
+      "w": 0.0095,
+      "h": 0.0818
+     },
+     {
+      "text": "Description",
+      "x": 0.7724,
+      "y": 0.0924,
+      "w": 0.0095,
+      "h": 0.0718
+     },
+     {
+      "text": "of",
+      "x": 0.7735,
+      "y": 0.1695,
+      "w": 0.0077,
+      "h": 0.0112
+     },
+     {
+      "text": "operations",
+      "x": 0.7714,
+      "y": 0.186,
+      "w": 0.0086,
+      "h": 0.0671
+     },
+     {
+      "text": "Wholesale",
+      "x": 0.7701,
+      "y": 0.3789,
+      "w": 0.01,
+      "h": 0.0794
+     },
+     {
+      "text": "distributor",
+      "x": 0.7695,
+      "y": 0.4636,
+      "w": 0.0095,
+      "h": 0.0747
+     },
+     {
+      "text": "of",
+      "x": 0.7692,
+      "y": 0.5436,
+      "w": 0.01,
+      "h": 0.0147
+     },
+     {
+      "text": "plumbing",
+      "x": 0.7662,
+      "y": 0.563,
+      "w": 0.0123,
+      "h": 0.0682
+     },
+     {
+      "text": "parts",
+      "x": 0.7663,
+      "y": 0.6377,
+      "w": 0.0114,
+      "h": 0.0376
+     },
+     {
+      "text": "Proposed",
+      "x": 0.7457,
+      "y": 0.0921,
+      "w": 0.0095,
+      "h": 0.0606
+     },
+     {
+      "text": "start",
+      "x": 0.7467,
+      "y": 0.1586,
+      "w": 0.0068,
+      "h": 0.0276
+     },
+     {
+      "text": "date",
+      "x": 0.7465,
+      "y": 0.1921,
+      "w": 0.0073,
+      "h": 0.0271
+     },
+     {
+      "text": "2027-02-22",
+      "x": 0.7432,
+      "y": 0.3786,
+      "w": 0.01,
+      "h": 0.0871
+     },
+     {
+      "text": "Number",
+      "x": 0.7202,
+      "y": 0.0919,
+      "w": 0.0082,
+      "h": 0.05
+     },
+     {
+      "text": "of",
+      "x": 0.72,
+      "y": 0.1477,
+      "w": 0.0077,
+      "h": 0.0112
+     },
+     {
+      "text": "locations",
+      "x": 0.7198,
+      "y": 0.1642,
+      "w": 0.0077,
+      "h": 0.0565
+     },
+     {
+      "text": "2",
+      "x": 0.7167,
+      "y": 0.3783,
+      "w": 0.01,
+      "h": 0.0088
+     },
+     {
+      "text": "Total",
+      "x": 0.694,
+      "y": 0.0916,
+      "w": 0.0082,
+      "h": 0.0288
+     },
+     {
+      "text": "insured",
+      "x": 0.6937,
+      "y": 0.1263,
+      "w": 0.0073,
+      "h": 0.0465
+     },
+     {
+      "text": "value,",
+      "x": 0.6934,
+      "y": 0.1786,
+      "w": 0.0068,
+      "h": 0.0329
+     },
+     {
+      "text": "all",
+      "x": 0.6932,
+      "y": 0.221,
+      "w": 0.0068,
+      "h": 0.0129
+     },
+     {
+      "text": "locations",
+      "x": 0.6929,
+      "y": 0.2398,
+      "w": 0.0073,
+      "h": 0.0565
+     },
+     {
+      "text": "$7,265,000",
+      "x": 0.6892,
+      "y": 0.378,
+      "w": 0.0114,
+      "h": 0.0853
+     },
+     {
+      "text": "Coverage",
+      "x": 0.6652,
+      "y": 0.0907,
+      "w": 0.0095,
+      "h": 0.0618
+     },
+     {
+      "text": "requested",
+      "x": 0.6652,
+      "y": 0.1583,
+      "w": 0.0086,
+      "h": 0.0635
+     },
+     {
+      "text": "Property",
+      "x": 0.661,
+      "y": 0.3783,
+      "w": 0.0123,
+      "h": 0.0641
+     },
+     {
+      "text": "(building,",
+      "x": 0.6606,
+      "y": 0.4483,
+      "w": 0.0118,
+      "h": 0.0671
+     },
+     {
+      "text": "contents,",
+      "x": 0.6619,
+      "y": 0.5218,
+      "w": 0.0095,
+      "h": 0.0676
+     },
+     {
+      "text": "business",
+      "x": 0.6619,
+      "y": 0.5965,
+      "w": 0.0095,
+      "h": 0.0659
+     },
+     {
+      "text": "income)",
+      "x": 0.6596,
+      "y": 0.6689,
+      "w": 0.0109,
+      "h": 0.06
+     },
+     {
+      "text": "and",
+      "x": 0.6611,
+      "y": 0.7342,
+      "w": 0.0095,
+      "h": 0.0271
+     },
+     {
+      "text": "general",
+      "x": 0.6581,
+      "y": 0.7671,
+      "w": 0.0123,
+      "h": 0.0565
+     },
+     {
+      "text": "liability",
+      "x": 0.6581,
+      "y": 0.8295,
+      "w": 0.0118,
+      "h": 0.0506
+     },
+     {
+      "text": "Broker",
+      "x": 0.6403,
+      "y": 0.091,
+      "w": 0.0082,
+      "h": 0.0412
+     },
+     {
+      "text": "Rivermark",
+      "x": 0.6365,
+      "y": 0.378,
+      "w": 0.01,
+      "h": 0.0771
+     },
+     {
+      "text": "Brokerage,",
+      "x": 0.6336,
+      "y": 0.4609,
+      "w": 0.0123,
+      "h": 0.0812
+     },
+     {
+      "text": "Elena",
+      "x": 0.6355,
+      "y": 0.5492,
+      "w": 0.01,
+      "h": 0.0424
+     },
+     {
+      "text": "Duarte",
+      "x": 0.6351,
+      "y": 0.598,
+      "w": 0.01,
+      "h": 0.0506
+     },
+     {
+      "text": "Fictional",
+      "x": 0.0871,
+      "y": 0.0843,
+      "w": 0.0064,
+      "h": 0.0471
+     },
+     {
+      "text": "sample",
+      "x": 0.085,
+      "y": 0.1366,
+      "w": 0.0073,
+      "h": 0.0406
+     },
+     {
+      "text": "document",
+      "x": 0.086,
+      "y": 0.1855,
+      "w": 0.0059,
+      "h": 0.0524
+     },
+     {
+      "text": "created",
+      "x": 0.0861,
+      "y": 0.2437,
+      "w": 0.0055,
+      "h": 0.0412
+     },
+     {
+      "text": "for",
+      "x": 0.0859,
+      "y": 0.2902,
+      "w": 0.0059,
+      "h": 0.0129
+     },
+     {
+      "text": "a",
+      "x": 0.0853,
+      "y": 0.309,
+      "w": 0.005,
+      "h": 0.0053
+     },
+     {
+      "text": "demonstration",
+      "x": 0.085,
+      "y": 0.3202,
+      "w": 0.0059,
+      "h": 0.0806
+     }
+    ]
+   }
+  ],
+  "model": "tesseract",
+  "at": "2026-12-31T13:44:12.151Z"
+ },
+ "ocr-1:1d5f648c6f089720742e4c120a76c9229d96e5a262edcd7c6835342412b98cad": {
+  "value": [
+   {
+    "text": "Claims History\n\nInsured Mill Race Supply Corp\n\nInformation as of 2026-11-19\n\nDate of loss Total incurred\n2024-08-02 $26,830\nFictional sample document created for a demonstration\n",
+    "words": [
+     {
+      "text": "Claims",
+      "x": 0.8171,
+      "y": 0.9182,
+      "w": 0.0886,
+      "h": 0.0165
+     },
+     {
+      "text": "History",
+      "x": 0.7126,
+      "y": 0.9133,
+      "w": 0.0936,
+      "h": 0.0204
+     },
+     {
+      "text": "Insured",
+      "x": 0.8599,
+      "y": 0.8804,
+      "w": 0.0459,
+      "h": 0.0074
+     },
+     {
+      "text": "Mill",
+      "x": 0.5953,
+      "y": 0.8768,
+      "w": 0.0236,
+      "h": 0.0095
+     },
+     {
+      "text": "Race",
+      "x": 0.5499,
+      "y": 0.8762,
+      "w": 0.0386,
+      "h": 0.0098
+     },
+     {
+      "text": "Supply",
+      "x": 0.4926,
+      "y": 0.8738,
+      "w": 0.0509,
+      "h": 0.0119
+     },
+     {
+      "text": "Corp",
+      "x": 0.4499,
+      "y": 0.8738,
+      "w": 0.0368,
+      "h": 0.0116
+     },
+     {
+      "text": "Information",
+      "x": 0.8356,
+      "y": 0.8536,
+      "w": 0.0709,
+      "h": 0.0077
+     },
+     {
+      "text": "as",
+      "x": 0.8156,
+      "y": 0.8533,
+      "w": 0.0141,
+      "h": 0.0056
+     },
+     {
+      "text": "of",
+      "x": 0.7988,
+      "y": 0.8532,
+      "w": 0.0109,
+      "h": 0.0077
+     },
+     {
+      "text": "2026-11-19",
+      "x": 0.5329,
+      "y": 0.8496,
+      "w": 0.0868,
+      "h": 0.0102
+     },
+     {
+      "text": "Date",
+      "x": 0.8733,
+      "y": 0.8106,
+      "w": 0.0341,
+      "h": 0.0095
+     },
+     {
+      "text": "of",
+      "x": 0.8524,
+      "y": 0.81,
+      "w": 0.0155,
+      "h": 0.0098
+     },
+     {
+      "text": "loss",
+      "x": 0.8165,
+      "y": 0.8102,
+      "w": 0.0309,
+      "h": 0.0095
+     },
+     {
+      "text": "Total",
+      "x": 0.2502,
+      "y": 0.8065,
+      "w": 0.0368,
+      "h": 0.0091
+     },
+     {
+      "text": "incurred",
+      "x": 0.1802,
+      "y": 0.8061,
+      "w": 0.0636,
+      "h": 0.0091
+     },
+     {
+      "text": "2024-08-02",
+      "x": 0.8254,
+      "y": 0.7848,
+      "w": 0.0827,
+      "h": 0.0098
+     },
+     {
+      "text": "$26,830",
+      "x": 0.18,
+      "y": 0.7798,
+      "w": 0.0582,
+      "h": 0.0109
+     },
+     {
+      "text": "Fictional",
+      "x": 0.8686,
+      "y": 0.0868,
+      "w": 0.0468,
+      "h": 0.0067
+     },
+     {
+      "text": "sample",
+      "x": 0.8227,
+      "y": 0.0847,
+      "w": 0.04,
+      "h": 0.0077
+     },
+     {
+      "text": "document",
+      "x": 0.7618,
+      "y": 0.0861,
+      "w": 0.0559,
+      "h": 0.006
+     },
+     {
+      "text": "created",
+      "x": 0.7146,
+      "y": 0.0854,
+      "w": 0.0423,
+      "h": 0.0063
+     },
+     {
+      "text": "for",
+      "x": 0.6964,
+      "y": 0.0852,
+      "w": 0.0127,
+      "h": 0.007
+     },
+     {
+      "text": "a",
+      "x": 0.6855,
+      "y": 0.0855,
+      "w": 0.005,
+      "h": 0.0049
+     },
+     {
+      "text": "demonstration",
+      "x": 0.5991,
+      "y": 0.0851,
+      "w": 0.0805,
+      "h": 0.0063
+     }
+    ]
+   }
+  ],
+  "model": "tesseract",
+  "at": "2026-12-31T13:44:16.016Z"
+ },
+ "reader-5:11f338c025b469602973baa36e014bdf142286326466c93fcf52a20397bef08b": {
+  "value": {
+   "businessName": {
+    "value": "Mill Race Supply Corp",
+    "source": {
+     "file": "application-scan.pdf",
+     "ref": "p1",
+     "quote": "Mill Race Supply Corp"
+    }
+   },
+   "taxId": {
+    "value": "00-2684917",
+    "source": {
+     "file": "application-scan.pdf",
+     "ref": "p1",
+     "quote": "00-2684917"
+    }
+   },
+   "industry": {
+    "value": "wholesale distribution",
+    "source": {
+     "file": "application-scan.pdf",
+     "ref": "p1",
+     "quote": "wholesale distribution"
+    }
+   },
+   "industryClass": "wholesale distribution",
+   "startDate": {
+    "value": "2027-02-22",
+    "source": {
+     "file": "application-scan.pdf",
+     "ref": "p1",
+     "quote": "2027-02-22"
+    }
+   },
+   "statedTiv": {
+    "value": 7265000,
+    "source": {
+     "file": "application-scan.pdf",
+     "ref": "p1",
+     "quote": "$7,265,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "77 Mill Race Rd, Elkhart",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B5",
+       "quote": "77 Mill Race Rd, Elkhart"
+      }
+     },
+     "state": {
+      "value": "IN",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C5",
+       "quote": "IN"
+      }
+     },
+     "construction": {
+      "value": "masonry non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D5",
+       "quote": "masonry non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 1997,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E5",
+       "quote": "1997"
+      }
+     },
+     "areaSqFt": {
+      "value": 41200,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F5",
+       "quote": "41200"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G5",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 2780000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H5",
+       "quote": "2780000"
+      }
+     },
+     "contentsValue": {
+      "value": 1960000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I5",
+       "quote": "1960000"
+      }
+     },
+     "incomeValue": {
+      "value": 540000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J5",
+       "quote": "540000"
+      }
+     }
+    },
+    {
+     "id": "2",
+     "address": {
+      "value": "1406 Bristol St, Goshen",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!B6",
+       "quote": "1406 Bristol St, Goshen"
+      }
+     },
+     "state": {
+      "value": "IN",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!C6",
+       "quote": "IN"
+      }
+     },
+     "construction": {
+      "value": "non-combustible",
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!D6",
+       "quote": "non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 2009,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!E6",
+       "quote": "2009"
+      }
+     },
+     "areaSqFt": {
+      "value": 15800,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!F6",
+       "quote": "15800"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!G6",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1120000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!H6",
+       "quote": "1120000"
+      }
+     },
+     "contentsValue": {
+      "value": 685000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!I6",
+       "quote": "685000"
+      }
+     },
+     "incomeValue": {
+      "value": 180000,
+      "source": {
+       "file": "schedule.xlsx",
+       "ref": "Locations!J6",
+       "quote": "180000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-11-19",
+     "source": {
+      "file": "claims-scan.pdf",
+      "ref": "p1",
+      "quote": "2026-11-19"
+     }
+    },
+    "losses": [
+     {
+      "date": {
+       "value": "2024-08-02",
+       "source": {
+        "file": "claims-scan.pdf",
+        "ref": "p1",
+        "quote": "2024-08-02"
+       }
+      },
+      "amount": {
+       "value": 26830,
+       "source": {
+        "file": "claims-scan.pdf",
+        "ref": "p1",
+        "quote": "$26,830"
+       }
+      }
+     }
+    ]
+   },
+   "brokerComments": [
+    {
+     "value": "Sorry, some pages went through the scanner the wrong way round.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Sorry, some pages went through the scanner the wrong way round."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T13:43:54.372Z"
+ },
+ "writer-7:d3982b5cbc9692627fcdc1cd24b09c38363f0fefb3104674656caec2a487d1f8": {
+  "value": {
+   "summary": "Mill Race Supply Corp. is a wholesale distributor seeking property insurance starting February 22, 2027. The total insured value is $7,265,000 across two commercial locations.",
+   "points": [
+    {
+     "text": "The total insured value of $7,265,000 is consistent between the application and the property schedule.",
+     "evidence": [
+      "F-tiv"
+     ]
+    },
+    {
+     "text": "Both locations feature modern construction types, are fully sprinklered, and have a history of only one claim totaling $26,830.",
+     "evidence": [
+      "L-1",
+      "L-2",
+      "F-claims"
+     ]
+    },
+    {
+     "text": "The broker says that some pages went through the scanner the wrong way round.",
+     "evidence": [
+      "B1"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T13:44:30.719Z"
+ },
+ "writer-7:0fa5171fe22d60c947b29022e6c189afea246e39d28f3db28bc538a83c4ebfe5": {
+  "value": {
+   "summary": "Electric City Cycles LLC is a retail business seeking property coverage for a total insured value of $2,975,000. The requested insurance start date is March 1, 2027.",
+   "points": [
+    {
+     "text": "The total insured value is $2,975,000, which matches the sum of the schedule for building, contents, and business income.",
+     "evidence": [
+      "F-tiv",
+      "L-1"
+     ]
+    },
+    {
+     "text": "The property is of joisted masonry construction, built in 1984, equipped with sprinklers, and spans 9,400 square feet.",
+     "evidence": [
+      "L-1"
+     ]
+    },
+    {
+     "text": "There are two listed claims totaling $21,845.",
+     "evidence": [
+      "F-claims"
+     ]
+    },
+    {
+     "text": "The rules recommend a quote for this application.",
+     "evidence": [
+      "F-recommendation"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T13:44:30.973Z"
+ },
+ "reader-5:bcb0bb6b932269bc62a53303f6712e674131efd8d0b5dd13b673673e6751d2d9": {
+  "value": {
+   "businessName": {
+    "value": "Spindle City Lighting Inc",
+    "source": {
+     "file": "CPG-101.pdf",
+     "ref": "p1",
+     "quote": "Spindle City Lighting Inc"
+    }
+   },
+   "taxId": {
+    "value": "00-3490628",
+    "source": {
+     "file": "CPG-101.pdf",
+     "ref": "p1",
+     "quote": "00-3490628"
+    }
+   },
+   "industry": {
+    "value": "Assembly of lighting fixtures",
+    "source": {
+     "file": "CPG-101.pdf",
+     "ref": "p1",
+     "quote": "Assembly of lighting fixtures"
+    }
+   },
+   "industryClass": "light manufacturing",
+   "startDate": {
+    "value": "2027-03-22",
+    "source": {
+     "file": "CPG-101.pdf",
+     "ref": "p1",
+     "quote": "03/22/2027"
+    }
+   },
+   "statedTiv": {
+    "value": 17905000,
+    "source": {
+     "file": "CPG-101.pdf",
+     "ref": "p1",
+     "quote": "17,905,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "Bldg 1",
+     "address": {
+      "value": "200 Canal St, Lowell",
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "200 Canal St, Lowell"
+      }
+     },
+     "state": {
+      "value": "MA",
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "MA"
+      }
+     },
+     "construction": {
+      "value": "ISO 4",
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "ISO 4"
+      }
+     },
+     "yearBuilt": {
+      "value": 1988,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "1988"
+      }
+     },
+     "areaSqFt": {
+      "value": 72500,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "72,500"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "Full"
+      }
+     },
+     "buildingValue": {
+      "value": 5340000,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "5,340,000"
+      }
+     },
+     "contentsValue": {
+      "value": 3415000,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "3,415,000"
+      }
+     },
+     "incomeValue": {
+      "value": 1250000,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "1,250,000"
+      }
+     }
+    },
+    {
+     "id": "Bldg 2",
+     "address": {
+      "value": "31 Broadway, Lawrence",
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "31 Broadway, Lawrence"
+      }
+     },
+     "state": {
+      "value": "MA",
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "MA"
+      }
+     },
+     "construction": {
+      "value": "ISO 6",
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "ISO 6"
+      }
+     },
+     "yearBuilt": {
+      "value": 2004,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "2004"
+      }
+     },
+     "areaSqFt": {
+      "value": 38600,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "38,600"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "Full"
+      }
+     },
+     "buildingValue": {
+      "value": 2890000,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "2,890,000"
+      }
+     },
+     "contentsValue": {
+      "value": 1720000,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "1,720,000"
+      }
+     },
+     "incomeValue": {
+      "value": 610000,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "610,000"
+      }
+     }
+    },
+    {
+     "id": "Bldg 3",
+     "address": {
+      "value": "9 Depot Rd, Nashua",
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "9 Depot Rd, Nashua"
+      }
+     },
+     "state": {
+      "value": "NH",
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "NH"
+      }
+     },
+     "construction": {
+      "value": "ISO 3",
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "ISO 3"
+      }
+     },
+     "yearBuilt": {
+      "value": 1993,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "1993"
+      }
+     },
+     "areaSqFt": {
+      "value": 24100,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "24,100"
+      }
+     },
+     "sprinklered": {
+      "value": false,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "None"
+      }
+     },
+     "buildingValue": {
+      "value": 1455000,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "1,455,000"
+      }
+     },
+     "contentsValue": {
+      "value": 930000,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "930,000"
+      }
+     },
+     "incomeValue": {
+      "value": 295000,
+      "source": {
+       "file": "CPG-140 property.pdf",
+       "ref": "p1",
+       "quote": "295,000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-02",
+     "source": {
+      "file": "loss runs.pdf",
+      "ref": "p1",
+      "quote": "12/02/2026"
+     }
+    },
+    "losses": [
+     {
+      "date": {
+       "value": "2022-06-14",
+       "source": {
+        "file": "loss runs.pdf",
+        "ref": "p1",
+        "quote": "06/14/2022"
+       }
+      },
+      "amount": {
+       "value": 48900,
+       "source": {
+        "file": "loss runs.pdf",
+        "ref": "p1",
+        "quote": "$48,900"
+       }
+      }
+     },
+     {
+      "date": {
+       "value": "2024-11-03",
+       "source": {
+        "file": "loss runs.pdf",
+        "ref": "p1",
+        "quote": "11/03/2024"
+       }
+      },
+      "amount": {
+       "value": 72350,
+       "source": {
+        "file": "loss runs.pdf",
+        "ref": "p1",
+        "quote": "$72,350"
+       }
+      }
+     }
+    ]
+   },
+   "brokerComments": [
+    {
+     "value": "Spindle City Lighting for your review.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Spindle City Lighting for your review."
+     }
+    },
+    {
+     "value": "Our own forms are attached.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Our own forms are attached."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T13:43:54.372Z"
+ },
+ "writer-7:4554c7b8e142dd942540fdc255c52ae54c62506439e46b4e202693d9189d55ac": {
+  "value": {
+   "summary": "Lakeview Office Partners LP operates as a building owner and seeks insurance coverage starting March 15, 2027. The applicant requests coverage for four commercial locations with a total insured value discrepancy.",
+   "points": [
+    {
+     "text": "The total insured value stated in the application conflicts with the sum of the schedule.",
+     "evidence": [
+      "F-tiv",
+      "C1"
+     ]
+    },
+    {
+     "text": "A page of the building schedule is missing.",
+     "evidence": [
+      "M1"
+     ]
+    },
+    {
+     "text": "The broker says there are seven buildings attached.",
+     "evidence": [
+      "B1"
+     ]
+    },
+    {
+     "text": "No claims have been reported as of December 15, 2026.",
+     "evidence": [
+      "F-claims"
+     ]
+    },
+    {
+     "text": "The rules recommend a hold because the authority needed is unknown until the insured value is agreed.",
+     "evidence": [
+      "F-recommendation"
+     ]
+    }
+   ],
+   "brokerEmail": {
+    "subject": "Missing Schedule Page and Insured Value Discrepancy",
+    "body": "Hello,\n\nPage 2 of 3 of schedule.pdf is missing. Can you please provide the missing page?\n\nThe application says $9,610,000, but the schedule adds up to $5,890,000. Which amount is right?\n\nThank you,"
+   }
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T13:44:31.164Z"
+ },
+ "reader-5:a9084f62b0f7a63ce6b5aff7a8518838f9673a5cf55bed73fbdb569dc0ecfee5": {
+  "value": {
+   "businessName": {
+    "value": "Fairview Stationery & Gifts LLC",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Fairview Stationery & Gifts LLC"
+    }
+   },
+   "taxId": {
+    "value": "00-6127405",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-6127405"
+    }
+   },
+   "industry": {
+    "value": "retail",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "retail"
+    }
+   },
+   "industryClass": "retail",
+   "startDate": {
+    "value": "2027-02-20",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-02-20"
+    }
+   },
+   "statedTiv": {
+    "value": 6840000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$6,840,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "640 College Ave, Oshkosh",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "640 College Ave, Oshkosh"
+      }
+     },
+     "state": {
+      "value": "WI",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "WI"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1991,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "1991"
+      }
+     },
+     "areaSqFt": {
+      "value": 16300,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "16,300"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 2150000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$2,150,000"
+      }
+     },
+     "contentsValue": {
+      "value": 1240000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$1,240,000"
+      }
+     },
+     "incomeValue": {
+      "value": 420000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$420,000"
+      }
+     }
+    },
+    {
+     "id": "2",
+     "address": {
+      "value": "118 Main St, Neenah",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "118 Main St, Neenah"
+      }
+     },
+     "state": {
+      "value": "WI",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "WI"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1961,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "1961"
+      }
+     },
+     "areaSqFt": {
+      "value": 13900,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "13,900"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1730000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$1,730,000"
+      }
+     },
+     "contentsValue": {
+      "value": 970000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$970,000"
+      }
+     },
+     "incomeValue": {
+      "value": 330000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$330,000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-11",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-12-11"
+     }
+    },
+    "losses": [
+     {
+      "date": {
+       "value": "2024-02-27",
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "2024-02-27"
+       }
+      },
+      "amount": {
+       "value": 11240,
+       "source": {
+        "file": "claims-history.pdf",
+        "ref": "p1",
+        "quote": "$11,240"
+       }
+      }
+     }
+    ]
+   },
+   "brokerComments": [
+    {
+     "value": "Two shops, both owned by the client.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Two shops, both owned by the client."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T13:43:54.376Z"
+ },
+ "writer-7:7c0b8461526ce2cfa69f145103270cd13ed067e84c57146535c240cc08116423": {
+  "value": {
+   "summary": "Spindle City Lighting Inc. is seeking light manufacturing insurance for three locations starting March 22, 2027. The total insured value is $17,905,000 across all sites.",
+   "points": [
+    {
+     "text": "The rules require a referral to a senior underwriter because one location is in New Hampshire, which is not in the guide.",
+     "evidence": [
+      "F-recommendation",
+      "G1"
+     ]
+    },
+    {
+     "text": "There are two prior claims totaling $121,250.",
+     "evidence": [
+      "F-claims"
+     ]
+    },
+    {
+     "text": "The application total insured value matches the schedule total of $17,905,000.",
+     "evidence": [
+      "F-tiv"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T13:44:32.515Z"
+ },
+ "writer-7:579ab8376c226c3dfb97f22a20d428ae63ace41687e14b4cf39ef81c51cfbfff": {
+  "value": {
+   "summary": "Fairview Stationery & Gifts LLC is a retail business seeking property insurance for two owned locations starting February 20, 2027. The total insured value across both locations is $6,840,000.",
+   "points": [
+    {
+     "text": "Location 2 was built in 1961, which is before 1970.",
+     "evidence": [
+      "G1"
+     ]
+    },
+    {
+     "text": "The client owns both shops, and the application and schedule total insured values match at $6,840,000.",
+     "evidence": [
+      "F-tiv",
+      "B1"
+     ]
+    },
+    {
+     "text": "There is one claim on file from February 27, 2024, totaling $11,240.",
+     "evidence": [
+      "F-claims"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T13:44:32.779Z"
+ },
+ "writer-7:1a96d3239f5de7b06112363e0d19b14c14ed2f2c3c85ceab0fbf75e235597575": {
+  "value": {
+   "summary": "Fairview Stationery & Gifts LLC is a retail business operating two shops and requesting property insurance starting on February 20, 2027. The total insured value across both locations is $6,840,000.",
+   "points": [
+    {
+     "text": "The total insured value of $6,840,000 is consistent between the application and the schedule.",
+     "evidence": [
+      "F-tiv"
+     ]
+    },
+    {
+     "text": "Both locations feature joisted masonry construction, built-in 1991 and 1996, and are equipped with sprinklers.",
+     "evidence": [
+      "L-1",
+      "L-2"
+     ]
+    },
+    {
+     "text": "The applicant reports a single claim totaling $11,240 from February 27, 2024.",
+     "evidence": [
+      "F-claims"
+     ]
+    },
+    {
+     "text": "The broker says there are two shops, and both are owned by the client.",
+     "evidence": [
+      "B1"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T13:44:33.905Z"
+ },
+ "reader-5:6094de6b013f70bf34e20f20838d3c8f3f45818343602c0b7fca179179ad4b9c": {
+  "value": {
+   "businessName": {
+    "value": "Lakeview Office Partners LP",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "Lakeview Office Partners LP"
+    }
+   },
+   "taxId": {
+    "value": "00-8051372",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "00-8051372"
+    }
+   },
+   "industry": {
+    "value": "building owner",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "building owner"
+    }
+   },
+   "industryClass": "building owner",
+   "startDate": {
+    "value": "2027-03-15",
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "2027-03-15"
+    }
+   },
+   "statedTiv": {
+    "value": 9610000,
+    "source": {
+     "file": "application.pdf",
+     "ref": "p1",
+     "quote": "$9,610,000"
+    }
+   },
+   "scheduleUnit": null,
+   "locations": [
+    {
+     "id": "1",
+     "address": {
+      "value": "2200 Lakeview Dr, Racine",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "2200 Lakeview Dr, Racine"
+      }
+     },
+     "state": {
+      "value": "WI",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "WI"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1990,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "1990"
+      }
+     },
+     "areaSqFt": {
+      "value": 12400,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "12,400"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1310000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$1,310,000"
+      }
+     },
+     "contentsValue": {
+      "value": 120000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$120,000"
+      }
+     },
+     "incomeValue": {
+      "value": 190000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$190,000"
+      }
+     }
+    },
+    {
+     "id": "2",
+     "address": {
+      "value": "2212 Lakeview Dr, Racine",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "2212 Lakeview Dr, Racine"
+      }
+     },
+     "state": {
+      "value": "WI",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "WI"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1992,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "1992"
+      }
+     },
+     "areaSqFt": {
+      "value": 11800,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "11,800"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1240000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$1,240,000"
+      }
+     },
+     "contentsValue": {
+      "value": 110000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$110,000"
+      }
+     },
+     "incomeValue": {
+      "value": 175000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$175,000"
+      }
+     }
+    },
+    {
+     "id": "3",
+     "address": {
+      "value": "15 Harbor Ct, Kenosha",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "15 Harbor Ct, Kenosha"
+      }
+     },
+     "state": {
+      "value": "WI",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "WI"
+      }
+     },
+     "construction": {
+      "value": "non-combustible",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 2001,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "2001"
+      }
+     },
+     "areaSqFt": {
+      "value": 9600,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "9,600"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1080000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$1,080,000"
+      }
+     },
+     "contentsValue": {
+      "value": 95000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$95,000"
+      }
+     },
+     "incomeValue": {
+      "value": 150000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p1",
+       "quote": "$150,000"
+      }
+     }
+    },
+    {
+     "id": "4",
+     "address": {
+      "value": "408 Monument Sq, Racine",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "408 Monument Sq, Racine"
+      }
+     },
+     "state": {
+      "value": "WI",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "WI"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1979,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "1979"
+      }
+     },
+     "areaSqFt": {
+      "value": 10200,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "10,200"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1125000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "$1,125,000"
+      }
+     },
+     "contentsValue": {
+      "value": 90000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "$90,000"
+      }
+     },
+     "incomeValue": {
+      "value": 160000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "$160,000"
+      }
+     }
+    },
+    {
+     "id": "5",
+     "address": {
+      "value": "31 Sheridan Rd, Kenosha",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "31 Sheridan Rd, Kenosha"
+      }
+     },
+     "state": {
+      "value": "WI",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "WI"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1986,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "1986"
+      }
+     },
+     "areaSqFt": {
+      "value": 8900,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "8,900"
+      }
+     },
+     "sprinklered": {
+      "value": false,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "No"
+      }
+     },
+     "buildingValue": {
+      "value": 970000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "$970,000"
+      }
+     },
+     "contentsValue": {
+      "value": 85000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "$85,000"
+      }
+     },
+     "incomeValue": {
+      "value": 140000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "$140,000"
+      }
+     }
+    },
+    {
+     "id": "6",
+     "address": {
+      "value": "77 Durand Ave, Racine",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "77 Durand Ave, Racine"
+      }
+     },
+     "state": {
+      "value": "WI",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "WI"
+      }
+     },
+     "construction": {
+      "value": "non-combustible",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "non-combustible"
+      }
+     },
+     "yearBuilt": {
+      "value": 2008,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "2008"
+      }
+     },
+     "areaSqFt": {
+      "value": 8100,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "8,100"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 935000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "$935,000"
+      }
+     },
+     "contentsValue": {
+      "value": 80000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "$80,000"
+      }
+     },
+     "incomeValue": {
+      "value": 135000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p2",
+       "quote": "$135,000"
+      }
+     }
+    },
+    {
+     "id": "7",
+     "address": {
+      "value": "9 Taylor Ave, Racine",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p3",
+       "quote": "9 Taylor Ave, Racine"
+      }
+     },
+     "state": {
+      "value": "WI",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p3",
+       "quote": "WI"
+      }
+     },
+     "construction": {
+      "value": "joisted masonry",
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p3",
+       "quote": "joisted masonry"
+      }
+     },
+     "yearBuilt": {
+      "value": 1983,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p3",
+       "quote": "1983"
+      }
+     },
+     "areaSqFt": {
+      "value": 10700,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p3",
+       "quote": "10,700"
+      }
+     },
+     "sprinklered": {
+      "value": true,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p3",
+       "quote": "Yes"
+      }
+     },
+     "buildingValue": {
+      "value": 1190000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p3",
+       "quote": "$1,190,000"
+      }
+     },
+     "contentsValue": {
+      "value": 100000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p3",
+       "quote": "$100,000"
+      }
+     },
+     "incomeValue": {
+      "value": 130000,
+      "source": {
+       "file": "schedule.pdf",
+       "ref": "p3",
+       "quote": "$130,000"
+      }
+     }
+    }
+   ],
+   "claims": {
+    "asOf": {
+     "value": "2026-12-15",
+     "source": {
+      "file": "claims-history.pdf",
+      "ref": "p1",
+      "quote": "2026-12-15"
+     }
+    },
+    "losses": []
+   },
+   "brokerComments": [
+    {
+     "value": "Lakeview Office Partners attached, seven buildings.",
+     "source": {
+      "file": "email.txt",
+      "ref": "body",
+      "quote": "Lakeview Office Partners attached, seven buildings."
+     }
+    },
+    {
+     "value": "Here is the whole schedule, with all three pages.",
+     "source": {
+      "file": "broker-reply.txt",
+      "ref": "body",
+      "quote": "Here is the whole schedule, with all three pages."
+     }
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T13:44:39.134Z"
+ },
+ "writer-7:f519f8997587cb0cdb05d60d0a74e316a312b8c640c881ec46d27fcfee7b2f7d": {
+  "value": {
+   "summary": "Lakeview Office Partners LP is a building owner seeking property insurance starting March 15, 2027, for seven commercial locations with a total insured value of $9,610,000.",
+   "points": [
+    {
+     "text": "There are no reported claims for the business.",
+     "evidence": [
+      "F-claims"
+     ]
+    },
+    {
+     "text": "Location 5 does not have sprinklers.",
+     "evidence": [
+      "L-5"
+     ]
+    },
+    {
+     "text": "The total insured value on the application matches the schedule.",
+     "evidence": [
+      "F-tiv"
+     ]
+    }
+   ],
+   "brokerEmail": null
+  },
+  "model": "gemini-3.5-flash-lite",
+  "at": "2026-12-31T13:44:40.432Z"
  }
 }

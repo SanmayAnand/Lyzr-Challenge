@@ -3,7 +3,7 @@
 // Set GEMINI_READ_MODELS to a single model to test that model alone.
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
-import { readDocument } from "../lib/documents.ts";
+import { missingPages, readDocument } from "../lib/documents.ts";
 import { geminiClient } from "../lib/gemini.ts";
 import { readKey } from "../lib/pipeline.ts";
 import { checkSources, READER_VERSION, readSubmission, toFacts, type Extraction } from "../lib/reader.ts";
@@ -38,7 +38,7 @@ await pool(chosen, 5, async (s) => {
     const file = (await readdir("results")).find((n) => n.startsWith(`${s.id}.`));
     const old = file && !fresh ? JSON.parse(await readFile(`results/${file}`, "utf8")) : null;
     const { value, model, skipped } = old?.key === key ? { value: old.extraction as Extraction, model: old.model as string, skipped: old.skipped } : await readSubmission(client, documents, { gate });
-    const facts = toFacts(value, s.facts.receivedDate);
+    const facts = toFacts(value, s.facts.receivedDate, missingPages(documents));
     const expected = flatten(s.facts);
     const actual = flatten(facts);
     const wrong = [...new Set([...expected.keys(), ...actual.keys()])].filter((k) => !isDeepStrictEqual(expected.get(k), actual.get(k)));

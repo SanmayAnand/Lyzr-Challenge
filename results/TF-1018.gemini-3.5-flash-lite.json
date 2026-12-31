@@ -1,0 +1,262 @@
+{
+  "readerVersion": "reader-5",
+  "key": "reader-5:11f338c025b469602973baa36e014bdf142286326466c93fcf52a20397bef08b",
+  "model": "gemini-3.5-flash-lite",
+  "total": 29,
+  "skipped": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "503 gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "reason": "503 gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "resting after an error"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "reason": "resting after an error"
+    }
+  ],
+  "extraction": {
+    "businessName": {
+      "value": "Mill Race Supply Corp",
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "Mill Race Supply Corp"
+      }
+    },
+    "taxId": {
+      "value": "00-2684917",
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "00-2684917"
+      }
+    },
+    "industry": {
+      "value": "wholesale distribution",
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "wholesale distribution"
+      }
+    },
+    "industryClass": "wholesale distribution",
+    "startDate": {
+      "value": "2027-02-22",
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "2027-02-22"
+      }
+    },
+    "statedTiv": {
+      "value": 7265000,
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "$7,265,000"
+      }
+    },
+    "scheduleUnit": null,
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "77 Mill Race Rd, Elkhart",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B5",
+            "quote": "77 Mill Race Rd, Elkhart"
+          }
+        },
+        "state": {
+          "value": "IN",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C5",
+            "quote": "IN"
+          }
+        },
+        "construction": {
+          "value": "masonry non-combustible",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D5",
+            "quote": "masonry non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 1997,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E5",
+            "quote": "1997"
+          }
+        },
+        "areaSqFt": {
+          "value": 41200,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F5",
+            "quote": "41200"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G5",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 2780000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H5",
+            "quote": "2780000"
+          }
+        },
+        "contentsValue": {
+          "value": 1960000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I5",
+            "quote": "1960000"
+          }
+        },
+        "incomeValue": {
+          "value": 540000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J5",
+            "quote": "540000"
+          }
+        }
+      },
+      {
+        "id": "2",
+        "address": {
+          "value": "1406 Bristol St, Goshen",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B6",
+            "quote": "1406 Bristol St, Goshen"
+          }
+        },
+        "state": {
+          "value": "IN",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C6",
+            "quote": "IN"
+          }
+        },
+        "construction": {
+          "value": "non-combustible",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D6",
+            "quote": "non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 2009,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E6",
+            "quote": "2009"
+          }
+        },
+        "areaSqFt": {
+          "value": 15800,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F6",
+            "quote": "15800"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G6",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 1120000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H6",
+            "quote": "1120000"
+          }
+        },
+        "contentsValue": {
+          "value": 685000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I6",
+            "quote": "685000"
+          }
+        },
+        "incomeValue": {
+          "value": 180000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J6",
+            "quote": "180000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-11-19",
+        "source": {
+          "file": "claims-scan.pdf",
+          "ref": "p1",
+          "quote": "2026-11-19"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2024-08-02",
+            "source": {
+              "file": "claims-scan.pdf",
+              "ref": "p1",
+              "quote": "2024-08-02"
+            }
+          },
+          "amount": {
+            "value": 26830,
+            "source": {
+              "file": "claims-scan.pdf",
+              "ref": "p1",
+              "quote": "$26,830"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "Sorry, some pages went through the scanner the wrong way round.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Sorry, some pages went through the scanner the wrong way round."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}

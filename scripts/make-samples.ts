@@ -21,11 +21,27 @@ async function pdf(path: string, title: string, draw: (d: PDFKit.PDFDocument) =>
   await finished(out);
 }
 
+/** Letters in a handwriting font, each a little out of place. It imitates handwriting, but real handwriting is harder. */
+let byHand = false;
+function handwrite(d: PDFKit.PDFDocument, value: string, x: number, y: number) {
+  d.font("C:/Windows/Fonts/Inkfree.ttf").fillColor("#1b2a6b");
+  let seed = [...value].reduce((n, c) => n + c.charCodeAt(0), 11);
+  const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5;
+  for (const c of value) {
+    d.fontSize(14 + next() * 2);
+    d.save().rotate(next() * 9, { origin: [x, y + 8] }).text(c, x, y + next() * 2.4, { lineBreak: false }).restore();
+    x += d.widthOfString(c) + 0.4 + next() * 0.8;
+  }
+  d.x = 54;
+  d.y = y + 17;
+}
+
 function field(d: PDFKit.PDFDocument, label: string, value: string) {
   const y = d.y;
   d.font("Helvetica").fontSize(9).fillColor("#555").text(label, 54, y, { width: 170 });
   const labelEnd = d.y;
-  d.fontSize(10.5).fillColor("#000").text(value, 230, y, { width: 328 });
+  if (byHand) handwrite(d, value, 230, y - 4);
+  else d.fontSize(10.5).fillColor("#000").text(value, 230, y, { width: 328 });
   d.y = Math.max(d.y, labelEnd) + 9;
   d.moveTo(54, d.y - 5).lineTo(558, d.y - 5).lineWidth(0.4).strokeColor("#ccc").stroke();
 }
@@ -41,7 +57,7 @@ async function application(dir: string, s: Sample) {
     field(d, "Proposed start date", f.startDate!);
     field(d, "Number of locations", String(f.locations.length));
     field(d, "Total insured value, all locations", usd(f.statedTiv!));
-    field(d, "Coverage requested", "Property (building, contents, business income) and general liability");
+    field(d, "Coverage requested", byHand ? "Property and general liability" : "Property (building, contents, business income) and general liability");
     field(d, "Broker", `${s.broker.firm}, ${s.broker.contact}`);
   });
 }
@@ -56,7 +72,10 @@ async function claims(dir: string, s: Sample) {
     const row = (a: string, b: string, bold = false) => {
       const y = d.y;
       d.font(bold ? "Helvetica-Bold" : "Helvetica").fontSize(10).fillColor("#000");
-      d.text(a, 54, y, { width: 200 }).text(b, 300, y, { width: 200, align: "right" });
+      if (byHand && !bold) {
+        handwrite(d, a, 54, y - 4);
+        handwrite(d, b, 440, y - 4);
+      } else d.text(a, 54, y, { width: 200 }).text(b, 300, y, { width: 200, align: "right" });
       d.y = y + 20;
     };
     row("Date of loss", "Total incurred", true);
@@ -130,33 +149,34 @@ async function furniture(dir: string, s: Sample) {
 }
 
 /** Schedule as a PDF table, with the heading repeated on every page. */
-async function pdfSchedule(file: string, s: Sample, rowsPerPage: number) {
+async function pdfSchedule(file: string, s: Sample, rowsPerPage: number, { pageNames, roofs }: { pageNames?: string[]; roofs?: number[] } = {}) {
   const d = new PDFDocument({ size: "LETTER", layout: "landscape", margin: 40, info: { CreationDate: new Date("2026-12-31T00:00:00Z") } });
   const out = createWriteStream(file);
   d.pipe(out);
-  const columns: [string, number][] = [["No.", 26], ["Address", 158], ["State", 36], ["Construction", 128], ["Built", 38], ["Sq ft", 50], ["Sprinklers", 58], ["Building", 72], ["Contents", 72], ["Income", 66]];
+  const columns: [string, number][] = [["No.", 26], ["Address", roofs ? 140 : 158], ["State", 36], ["Construction", roofs ? 96 : 128], ["Built", 38], ...(roofs ? [["New roof", 48] as [string, number]] : []), ["Sq ft", 50], ["Sprinklers", 58], ["Building", 72], ["Contents", 72], ["Income", 66]];
   s.facts.locations.forEach((l, i) => {
     if (i % rowsPerPage === 0) {
       if (i) d.addPage();
       d.font("Helvetica-Bold").fontSize(14).fillColor("#000").text(`Schedule of locations and values: ${s.facts.businessName}`, 40, 40);
+      if (pageNames) d.font("Helvetica").fontSize(9).text(pageNames[i / rowsPerPage], 652, 45, { width: 100, align: "right", lineBreak: false });
       d.y = 78;
     }
     const line = (cells: string[], bold: boolean) => {
       const y = d.y;
       let x = 40;
       d.font(bold ? "Helvetica-Bold" : "Helvetica").fontSize(9.5);
-      cells.forEach((c, n) => { d.text(c, x, y, { width: columns[n][1], align: n > 6 ? "right" : "left", lineBreak: false }); x += columns[n][1] + 2; });
+      cells.forEach((c, n) => { d.text(c, x, y, { width: columns[n][1], align: n > (roofs ? 7 : 6) ? "right" : "left", lineBreak: false }); x += columns[n][1] + 2; });
       d.moveTo(40, y + 17).lineTo(752, y + 17).lineWidth(0.4).strokeColor("#aaa").stroke();
       d.y = y + 24;
     };
     if (i % rowsPerPage === 0) line(columns.map((c) => c[0]), true);
-    line([l.id, l.address, l.state!, l.construction!, String(l.yearBuilt), l.areaSqFt!.toLocaleString("en-US"), l.sprinklered ? "Yes" : "No", usd(l.buildingValue!), usd(l.contentsValue!), usd(l.incomeValue!)], false);
+    line([l.id, l.address, l.state!, l.construction!, String(l.yearBuilt), ...(roofs ? [String(roofs[i])] : []), l.areaSqFt!.toLocaleString("en-US"), l.sprinklered ? "Yes" : "No", usd(l.buildingValue!), usd(l.contentsValue!), usd(l.incomeValue!)], false);
   });
   d.end();
   await finished(out);
 }
 
-type Look = { degrees: number; grain: number; paper: string; desk?: string; dim?: number; blur?: number; fax?: boolean; width?: number };
+type Look = { turn?: 90 | 180; degrees: number; grain: number; paper: string; desk?: string; dim?: number; blur?: number; fax?: boolean; width?: number };
 const scanLook: Look = { degrees: 0.5, grain: 9, paper: "#ffffff" };
 const photoLook: Look = { degrees: -1.1, grain: 14, paper: "#e9e2d3", desk: "#5b5148", dim: 30 };
 const faxLook: Look = { degrees: 1.3, grain: 95, paper: "#ffffff", fax: true, width: 1500 };
@@ -207,7 +227,70 @@ async function picture(file: string, look: Look) {
     }
   }
   c.putImageData(pixels, 0, 0);
+  if (look.turn) {
+    const [w2, h2] = look.turn === 90 ? [canvas.height, canvas.width] : [canvas.width, canvas.height];
+    const turned = createCanvas(w2, h2);
+    const t = turned.getContext("2d");
+    t.translate(w2 / 2, h2 / 2);
+    t.rotate((look.turn * Math.PI) / 180);
+    t.drawImage(canvas, -canvas.width / 2, -canvas.height / 2);
+    return { jpeg: turned.toBuffer("image/jpeg", 72), width: w2, height: h2 };
+  }
   return { jpeg: canvas.toBuffer("image/jpeg", look.fax ? 60 : 72), width: canvas.width, height: canvas.height };
+}
+
+/** TF-1020: another firm's forms. Buildings are columns, dates are American, and claims have three amounts each. */
+async function castellan(dir: string, s: Sample) {
+  const f = s.facts;
+  const us = (d: string) => `${d.slice(5, 7)}/${d.slice(8)}/${d.slice(0, 4)}`;
+  const box = (d: PDFKit.PDFDocument, x: number, y: number, w: number, label: string, value: string) => {
+    d.rect(x, y, w, 40).lineWidth(0.7).strokeColor("#333").stroke();
+    d.font("Helvetica").fontSize(7).fillColor("#333").text(label.toUpperCase(), x + 6, y + 5, { lineBreak: false });
+    d.fontSize(11).fillColor("#000").text(value, x + 6, y + 19, { width: w - 10, lineBreak: false });
+  };
+  await pdf(`${dir}/CPG-101.pdf`, "Castellan Placement Group: Risk Summary", (d) => {
+    box(d, 54, 100, 300, "Named insured", f.businessName!);
+    box(d, 354, 100, 204, "FEIN", f.taxId!);
+    box(d, 54, 140, 300, "Mailing address", s.address);
+    box(d, 354, 140, 102, "Eff. date", us(f.startDate!));
+    box(d, 456, 140, 102, "Exp. date", us(f.startDate!).replace("2027", "2028"));
+    box(d, 54, 180, 300, "Nature of business", s.operations);
+    box(d, 354, 180, 102, "Expiring TIV", "16,240,000");
+    box(d, 456, 180, 102, "TIV this term", f.statedTiv!.toLocaleString("en-US"));
+  });
+  await pdf(`${dir}/CPG-140 property.pdf`, "Property Detail", (d) => {
+    const line = (label: string, cells: string[], bold = false) => {
+      const y = d.y;
+      d.font("Helvetica-Bold").fontSize(9).fillColor("#000").text(label, 54, y, { lineBreak: false });
+      cells.forEach((c, i) => d.font(bold ? "Helvetica-Bold" : "Helvetica").fontSize(9.5).text(c, 170 + i * 132, y, { lineBreak: false }));
+      d.y = y + 21;
+    };
+    const each = (pick: (l: (typeof f.locations)[number], i: number) => string) => f.locations.map(pick);
+    const n = (v: number | null) => v!.toLocaleString("en-US");
+    line("", each((l) => l.id), true);
+    line("Location", each((l) => l.address));
+    line("ST", each((l) => l.state!));
+    line("Const.", each((l) => l.construction!));
+    line("Yr renovated", each((_, i) => ["2015", "2019", "2012"][i]));
+    line("Yr built", each((l) => String(l.yearBuilt)));
+    line("GFA (sf)", each((l) => n(l.areaSqFt)));
+    line("Spk.", each((l) => (l.sprinklered ? "Full" : "None")));
+    line("Bldg RC", each((l) => n(l.buildingValue)));
+    line("BPP / stock", each((l) => n(l.contentsValue)));
+    line("BI / EE", each((l) => n(l.incomeValue)));
+  });
+  await pdf(`${dir}/loss runs.pdf`, "Loss Experience", (d) => {
+    d.font("Helvetica").fontSize(10).text(`Insured: ${f.businessName}     Valuation date: ${us(f.claims!.asOf!)}`).moveDown();
+    const line = (cells: string[], bold = false) => {
+      const y = d.y;
+      cells.forEach((c, i) => d.font(bold ? "Helvetica-Bold" : "Helvetica").fontSize(10).text(c, 54 + i * 122, y, { width: 110, align: i ? "right" : "left", lineBreak: false }));
+      d.y = y + 20;
+    };
+    line(["DOL", "Paid", "O/S reserve", "Total incurred"], true);
+    const paid = [48_900, 41_600];
+    f.claims!.losses.forEach((x, i) => line([us(x.date!), usd(paid[i]), usd(x.amount! - paid[i]), usd(x.amount!)]));
+    line(["All years", usd(90_500), usd(30_750), usd(121_250)], true);
+  });
 }
 
 /** Paper copies: ordinary documents turned into scans, faxes or photos. */
@@ -218,6 +301,14 @@ async function paper(dir: string, s: Sample) {
     await schedule(dir, s);
     await toPaper(dir, "application.pdf", "application-scan.pdf", scanLook);
     await toPaper(dir, "claims-history.pdf", "claims-photo.jpg", photoLook);
+  } else if (s.id === "TF-1017") {
+    await schedule(dir, s);
+    await toPaper(dir, "application.pdf", "application-scan.pdf", scanLook);
+    await toPaper(dir, "claims-history.pdf", "claims-scan.pdf", scanLook);
+  } else if (s.id === "TF-1018") {
+    await schedule(dir, s);
+    await toPaper(dir, "application.pdf", "application-scan.pdf", { ...scanLook, turn: 90 });
+    await toPaper(dir, "claims-history.pdf", "claims-scan.pdf", { ...scanLook, turn: 180 });
   } else if (s.id === "TF-1014") {
     await pdfSchedule(`${dir}/schedule.pdf`, s, 8);
     await toPaper(dir, "application.pdf", "fax-application.pdf", faxLook);
@@ -239,7 +330,22 @@ for (const s of chosen) {
   await writeFile(`${dir}/email.txt`, email(s, s.facts.receivedDate, `New submission: ${s.facts.businessName}`, s.note));
   if (s.id === "TF-1011") await bottling(dir, s);
   else if (s.id === "TF-1012") await furniture(dir, s);
-  else if (["TF-1013", "TF-1014", "TF-1015"].includes(s.id)) await paper(dir, s);
+  else if (["TF-1013", "TF-1014", "TF-1015", "TF-1017", "TF-1018"].includes(s.id)) {
+    byHand = s.id === "TF-1017";
+    await paper(dir, s);
+    byHand = false;
+  }
+  else if (s.id === "TF-1019") {
+    await application(dir, s);
+    await claims(dir, s);
+    await pdfSchedule(`${dir}/schedule.pdf`, s, 3, { pageNames: ["Page 1 of 3", "Page 3 of 3"] });
+  }
+  else if (s.id === "TF-1020") await castellan(dir, s);
+  else if (s.id === "TF-1021") {
+    await application(dir, s);
+    await claims(dir, s);
+    await pdfSchedule(`${dir}/schedule.pdf`, s, 8, { roofs: [2014, 1996] });
+  }
   else if (s.id === "TF-1016") {
     await application(dir, s);
     await claims(dir, s);
@@ -257,6 +363,7 @@ for (const s of chosen) {
     await writeFile(`${replyDir}/broker-reply.txt`, email(s, "2026-12-31", `Re: Information needed: ${s.facts.businessName}`, s.reply.note));
     if (s.reply.file === "application.pdf") await application(replyDir, updated);
     if (s.reply.file === "claims-history.pdf") await claims(replyDir, updated);
+    if (s.reply.file === "schedule.pdf") await pdfSchedule(`${replyDir}/schedule.pdf`, updated, 3, { pageNames: ["Page 1 of 3", "Page 2 of 3", "Page 3 of 3"] });
     if (s.reply.file === "schedule.xlsx") await schedule(replyDir, updated);
   }
 }

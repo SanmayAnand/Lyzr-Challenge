@@ -47,4 +47,15 @@ const passages: Passage[] = text.map((t, i) => ({ ref: `p${i + 1}`, text: t }));
   throw new Error(`Unsupported file type: ${name}`);
 }
 
+/** Finds gaps in page numbers such as "Page 1 of 3", but only where every page has one, so a poor scan raises no false alarm. */
+export function missingPages(documents: SourceDocument[]): string[] {
+  return documents.filter((d) => d.kind === "pdf").flatMap((d) => {
+    const numbers = d.passages.map((p) => p.text.match(/\bpage\s+(\d{1,2})\s+of\s+(\d{1,2})\b/i));
+    const total = Number(numbers[0]?.[2]);
+    if (!numbers.every((m) => m && Number(m[2]) === total) || d.passages.length >= total) return [];
+    const seen = new Set(numbers.map((m) => Number(m![1])));
+    return Array.from({ length: total }, (_, i) => i + 1).filter((n) => !seen.has(n)).map((n) => `Page ${n} of ${total} of ${d.name}`);
+  });
+}
+
 export const isScanned = (d: SourceDocument) => d.passages.some((p) => p.words);

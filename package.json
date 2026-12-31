@@ -10,6 +10,7 @@
     "samples": "node scripts/make-samples.ts",
     "test": "node --test tests/*.test.ts",
     "evaluate": "node --env-file=.env.local scripts/evaluate-reader.ts",
+    "evaluate:questions": "node --env-file=.env.local scripts/evaluate-questions.ts",
     "typecheck": "tsc --noEmit",
     "brief": "node --env-file=.env.local scripts/try-writer.ts",
     "prepare-samples": "node --env-file=.env.local scripts/prepare-samples.ts",

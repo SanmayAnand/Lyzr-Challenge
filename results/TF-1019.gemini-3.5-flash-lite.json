@@ -1,0 +1,376 @@
+{
+  "readerVersion": "reader-5",
+  "key": "reader-5:24446fa23e54869dfacd9f134a7ef6681b7fc284277429f9440040d07d847b65",
+  "model": "gemini-3.5-flash-lite",
+  "total": 49,
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Lakeview Office Partners LP",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "Lakeview Office Partners LP"
+      }
+    },
+    "taxId": {
+      "value": "00-8051372",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "00-8051372"
+      }
+    },
+    "industry": {
+      "value": "building owner",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "building owner"
+      }
+    },
+    "industryClass": "building owner",
+    "startDate": {
+      "value": "2027-03-15",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "2027-03-15"
+      }
+    },
+    "statedTiv": {
+      "value": 9610000,
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "$9,610,000"
+      }
+    },
+    "scheduleUnit": null,
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "2200 Lakeview Dr, Racine",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "2200 Lakeview Dr, Racine"
+          }
+        },
+        "state": {
+          "value": "WI",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "WI"
+          }
+        },
+        "construction": {
+          "value": "joisted masonry",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "joisted masonry"
+          }
+        },
+        "yearBuilt": {
+          "value": 1990,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "1990"
+          }
+        },
+        "areaSqFt": {
+          "value": 12400,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "12,400"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 1310000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$1,310,000"
+          }
+        },
+        "contentsValue": {
+          "value": 120000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$120,000"
+          }
+        },
+        "incomeValue": {
+          "value": 190000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$190,000"
+          }
+        }
+      },
+      {
+        "id": "2",
+        "address": {
+          "value": "2212 Lakeview Dr, Racine",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "2212 Lakeview Dr, Racine"
+          }
+        },
+        "state": {
+          "value": "WI",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "WI"
+          }
+        },
+        "construction": {
+          "value": "joisted masonry",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "joisted masonry"
+          }
+        },
+        "yearBuilt": {
+          "value": 1992,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "1992"
+          }
+        },
+        "areaSqFt": {
+          "value": 11800,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "11,800"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 1240000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$1,240,000"
+          }
+        },
+        "contentsValue": {
+          "value": 110000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$110,000"
+          }
+        },
+        "incomeValue": {
+          "value": 175000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$175,000"
+          }
+        }
+      },
+      {
+        "id": "3",
+        "address": {
+          "value": "15 Harbor Ct, Kenosha",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "15 Harbor Ct, Kenosha"
+          }
+        },
+        "state": {
+          "value": "WI",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "WI"
+          }
+        },
+        "construction": {
+          "value": "non-combustible",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 2001,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "2001"
+          }
+        },
+        "areaSqFt": {
+          "value": 9600,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "9,600"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 1080000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$1,080,000"
+          }
+        },
+        "contentsValue": {
+          "value": 95000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$95,000"
+          }
+        },
+        "incomeValue": {
+          "value": 150000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$150,000"
+          }
+        }
+      },
+      {
+        "id": "7",
+        "address": {
+          "value": "9 Taylor Ave, Racine",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "9 Taylor Ave, Racine"
+          }
+        },
+        "state": {
+          "value": "WI",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "WI"
+          }
+        },
+        "construction": {
+          "value": "joisted masonry",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "joisted masonry"
+          }
+        },
+        "yearBuilt": {
+          "value": 1983,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "1983"
+          }
+        },
+        "areaSqFt": {
+          "value": 10700,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "10,700"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 1190000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$1,190,000"
+          }
+        },
+        "contentsValue": {
+          "value": 100000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$100,000"
+          }
+        },
+        "incomeValue": {
+          "value": 130000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$130,000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-12-15",
+        "source": {
+          "file": "claims-history.pdf",
+          "ref": "p1",
+          "quote": "2026-12-15"
+        }
+      },
+      "losses": []
+    },
+    "brokerComments": [
+      {
+        "value": "Lakeview Office Partners attached, seven buildings.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Lakeview Office Partners attached, seven buildings."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}

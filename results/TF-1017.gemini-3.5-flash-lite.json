@@ -1,0 +1,202 @@
+{
+  "readerVersion": "reader-5",
+  "key": "reader-5:dc2e79280f81a80037228a352d59a0b9ac9ac34884d65a107b4b878580529380",
+  "model": "gemini-3.5-flash-lite",
+  "total": 21,
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Electric City Cycles LLC",
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "Electric City Cycles LLC"
+      }
+    },
+    "taxId": {
+      "value": "00-7315046",
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "00-7315046"
+      }
+    },
+    "industry": {
+      "value": "retail",
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "retail"
+      }
+    },
+    "industryClass": "retail",
+    "startDate": {
+      "value": "2027-03-01",
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "2027-03-01"
+      }
+    },
+    "statedTiv": {
+      "value": 2975000,
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "$2,975,000"
+      }
+    },
+    "scheduleUnit": null,
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "318 Penn Ave, Scranton",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B5",
+            "quote": "318 Penn Ave, Scranton"
+          }
+        },
+        "state": {
+          "value": "PA",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C5",
+            "quote": "PA"
+          }
+        },
+        "construction": {
+          "value": "joisted masonry",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D5",
+            "quote": "joisted masonry"
+          }
+        },
+        "yearBuilt": {
+          "value": 1984,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E5",
+            "quote": "1984"
+          }
+        },
+        "areaSqFt": {
+          "value": 9400,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F5",
+            "quote": "9400"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G5",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 1640000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H5",
+            "quote": "1640000"
+          }
+        },
+        "contentsValue": {
+          "value": 1015000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I5",
+            "quote": "1015000"
+          }
+        },
+        "incomeValue": {
+          "value": 320000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J5",
+            "quote": "320000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-12-07",
+        "source": {
+          "file": "claims-scan.pdf",
+          "ref": "p1",
+          "quote": "2026-12-07"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2023-05-29",
+            "source": {
+              "file": "claims-scan.pdf",
+              "ref": "p1",
+              "quote": "2023-05-29"
+            }
+          },
+          "amount": {
+            "value": 17460,
+            "source": {
+              "file": "claims-scan.pdf",
+              "ref": "p1",
+              "quote": "$17,460"
+            }
+          }
+        },
+        {
+          "date": {
+            "value": "2025-10-11",
+            "source": {
+              "file": "claims-scan.pdf",
+              "ref": "p1",
+              "quote": "2025-10-11"
+            }
+          },
+          "amount": {
+            "value": 4385,
+            "source": {
+              "file": "claims-scan.pdf",
+              "ref": "p1",
+              "quote": "$4,385"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "Electric City Cycles attached.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Electric City Cycles attached."
+        }
+      },
+      {
+        "value": "The owner filled in the form and the claims list by hand.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "The owner filled in the form and the claims list by hand."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": [
+    "taxId",
+    "statedTiv",
+    "claims.asOf",
+    "claims.losses.0.date",
+    "claims.losses.1.amount"
+  ]
+}

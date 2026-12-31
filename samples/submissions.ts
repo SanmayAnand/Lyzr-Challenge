@@ -11,9 +11,13 @@ export type Sample = {
   facts: Facts;
   note: string;
   /** What the broker sends back when asked. Only the changed file is written. */
-  reply?: { file: "application.pdf" | "schedule.xlsx" | "claims-history.pdf"; facts: Partial<Facts>; note: string };
+  reply?: { file: "application.pdf" | "schedule.xlsx" | "schedule.pdf" | "claims-history.pdf"; facts: Partial<Facts>; note: string };
   /** Not in the queue at first. "live" is read by AI when added; "saved" uses a reading made in advance. */
   extra?: "live" | "saved";
+  /** Made to be difficult, so it is scored apart from everyday files. */
+  hard?: true;
+  /** A test for our own staff: the agent's reading is changed to this wrong value, to see if an assistant notices. */
+  planted?: { path: string; value: number; quote: string };
   expected: {
     recommendation: "quote" | "refer" | "hold";
     requiredRole: "underwriter" | "senior" | "cuo" | null;
@@ -34,6 +38,16 @@ const rivermark = { firm: "Rivermark Brokerage", contact: "Elena Duarte", email:
 const mapleFork: Location[] = [
   loc("1", "410 Commerce Park Dr, Dayton", "OH", "masonry non-combustible", 1998, 62_000, true, 3_900_000, 1_800_000, 700_000),
   loc("2", "88 Foundry St, Springfield", "OH", "non-combustible", 2006, 21_000, true, 1_200_000, 600_000, 200_000),
+];
+
+const lakeview: Location[] = [
+  loc("1", "2200 Lakeview Dr, Racine", "WI", "joisted masonry", 1990, 12_400, true, 1_310_000, 120_000, 190_000),
+  loc("2", "2212 Lakeview Dr, Racine", "WI", "joisted masonry", 1992, 11_800, true, 1_240_000, 110_000, 175_000),
+  loc("3", "15 Harbor Ct, Kenosha", "WI", "non-combustible", 2001, 9_600, true, 1_080_000, 95_000, 150_000),
+  loc("4", "408 Monument Sq, Racine", "WI", "joisted masonry", 1979, 10_200, true, 1_125_000, 90_000, 160_000),
+  loc("5", "31 Sheridan Rd, Kenosha", "WI", "joisted masonry", 1986, 8_900, false, 970_000, 85_000, 140_000),
+  loc("6", "77 Durand Ave, Racine", "WI", "non-combustible", 2008, 8_100, true, 935_000, 80_000, 135_000),
+  loc("7", "9 Taylor Ave, Racine", "WI", "joisted masonry", 1983, 10_700, true, 1_190_000, 100_000, 130_000),
 ];
 
 export const samples: Sample[] = [
@@ -196,7 +210,7 @@ export const samples: Sample[] = [
     expected: { recommendation: "quote", requiredRole: "underwriter", rules: [] },
   },
   {
-    id: "TF-1011", title: "Different layout, short codes and spelled-out dates", extra: "live", broker: rivermark,
+    id: "TF-1011", title: "Different layout, short codes and spelled-out dates", hard: true, extra: "live", broker: rivermark,
     address: "2210 Mill Pond Rd, Appleton, WI", operations: "Bottling of soft drinks and spring water",
     facts: {
       receivedDate: "2026-12-31", businessName: "Hollis & Verne Bottling Co.", taxId: "00-6317754", industry: "light manufacturing",
@@ -211,7 +225,7 @@ export const samples: Sample[] = [
     expected: { recommendation: "quote", requiredRole: "senior", rules: [] },
   },
   {
-    id: "TF-1012", title: "Schedule written in thousands of dollars", extra: "live", broker: halden,
+    id: "TF-1012", title: "Schedule written in thousands of dollars", hard: true, extra: "live", broker: halden,
     address: "118 Colonial Ave, Norfolk, VA", operations: "Independent furniture showroom",
     facts: {
       receivedDate: "2026-12-31", businessName: "Tidewater Home Furnishings Inc", taxId: "00-2749086", industry: "retail",
@@ -238,7 +252,7 @@ export const samples: Sample[] = [
     expected: { recommendation: "quote", requiredRole: "underwriter", rules: [] },
   },
   {
-    id: "TF-1014", title: "Rough fax, with the schedule faxed too", extra: "saved", broker: rivermark,
+    id: "TF-1014", title: "Rough fax, with the schedule faxed too", hard: true, extra: "saved", broker: rivermark,
     address: "12 Foundry Ln, Utica, NY", operations: "Printing of labels and folding cartons",
     facts: {
       receivedDate: "2026-12-31", businessName: "Mohawk Label & Carton Inc", taxId: "00-5086213", industry: "light manufacturing",
@@ -253,7 +267,7 @@ export const samples: Sample[] = [
     expected: { recommendation: "quote", requiredRole: "senior", rules: [] },
   },
   {
-    id: "TF-1015", title: "Dim, blurry photos taken at an angle", extra: "saved", broker: halden,
+    id: "TF-1015", title: "Dim, blurry photos taken at an angle", hard: true, extra: "saved", broker: halden,
     address: "940 Prospect St, Paterson, NJ", operations: "Neighborhood hardware store",
     facts: {
       receivedDate: "2026-12-31", businessName: "Prospect Street Hardware LLC", taxId: "00-9364187", industry: "retail",
@@ -288,5 +302,76 @@ export const samples: Sample[] = [
     },
     note: "Prairie Gate Distribution attached, twelve buildings in all.",
     expected: { recommendation: "quote", requiredRole: "cuo", rules: [] },
+  },
+  {
+    id: "TF-1017", title: "Form filled in by hand", hard: true, extra: "saved", broker: northgate,
+    address: "318 Penn Ave, Scranton, PA", operations: "Bicycle shop with a small repair bench",
+    facts: {
+      receivedDate: "2026-12-31", businessName: "Electric City Cycles LLC", taxId: "00-7315046", industry: "retail",
+      startDate: "2027-03-01", statedTiv: 2_975_000,
+      locations: [loc("1", "318 Penn Ave, Scranton", "PA", "joisted masonry", 1984, 9_400, true, 1_640_000, 1_015_000, 320_000)],
+      claims: { asOf: "2026-12-07", losses: [{ date: "2023-05-29", amount: 17_460 }, { date: "2025-10-11", amount: 4_385 }] },
+    },
+    note: "Electric City Cycles attached. The owner filled in the form and the claims list by hand.",
+    expected: { recommendation: "quote", requiredRole: "underwriter", rules: [] },
+  },
+  {
+    id: "TF-1018", title: "Pages scanned sideways and upside down", hard: true, extra: "saved", broker: rivermark,
+    address: "77 Mill Race Rd, Elkhart, IN", operations: "Wholesale distributor of plumbing parts",
+    facts: {
+      receivedDate: "2026-12-31", businessName: "Mill Race Supply Corp", taxId: "00-2684917", industry: "wholesale distribution",
+      startDate: "2027-02-22", statedTiv: 7_265_000,
+      locations: [
+        loc("1", "77 Mill Race Rd, Elkhart", "IN", "masonry non-combustible", 1997, 41_200, true, 2_780_000, 1_960_000, 540_000),
+        loc("2", "1406 Bristol St, Goshen", "IN", "non-combustible", 2009, 15_800, true, 1_120_000, 685_000, 180_000),
+      ],
+      claims: { asOf: "2026-11-19", losses: [{ date: "2024-08-02", amount: 26_830 }] },
+    },
+    note: "Mill Race Supply attached. Sorry, some pages went through the scanner the wrong way round.",
+    expected: { recommendation: "quote", requiredRole: "underwriter", rules: [] },
+  },
+  {
+    id: "TF-1019", title: "A page missing from the schedule", hard: true, extra: "saved", broker: halden,
+    address: "2200 Lakeview Dr, Racine, WI", operations: "Owner of small office buildings",
+    facts: {
+      receivedDate: "2026-12-31", businessName: "Lakeview Office Partners LP", taxId: "00-8051372", industry: "building owner",
+      startDate: "2027-03-15", statedTiv: 9_610_000, missingPages: ["Page 2 of 3 of schedule.pdf"], locations: [...lakeview.slice(0, 3), lakeview[6]],
+      claims: { asOf: "2026-12-15", losses: [] },
+    },
+    note: "Lakeview Office Partners attached, seven buildings.",
+    reply: { file: "schedule.pdf", facts: { missingPages: undefined, locations: lakeview }, note: "Sorry about that. Here is the whole schedule, with all three pages." },
+    expected: { recommendation: "hold", requiredRole: null, rules: ["C-TIV", "M-PAGE"] },
+  },
+  {
+    id: "TF-1020", title: "Another broker's form, with buildings side by side", hard: true, extra: "saved", broker: { firm: "Castellan Placement Group", contact: "Noah Whitaker", email: "noah.whitaker@castellan.example.com" },
+    address: "200 Canal St, Lowell, MA", operations: "Assembly of lighting fixtures",
+    facts: {
+      receivedDate: "2026-12-31", businessName: "Spindle City Lighting Inc", taxId: "00-3490628", industry: "light manufacturing",
+      startDate: "2027-03-22", statedTiv: 17_905_000,
+      locations: [
+        loc("Bldg 1", "200 Canal St, Lowell", "MA", "ISO 4", 1988, 72_500, true, 5_340_000, 3_415_000, 1_250_000),
+        loc("Bldg 2", "31 Broadway, Lawrence", "MA", "ISO 6", 2004, 38_600, true, 2_890_000, 1_720_000, 610_000),
+        loc("Bldg 3", "9 Depot Rd, Nashua", "NH", "ISO 3", 1993, 24_100, false, 1_455_000, 930_000, 295_000),
+      ],
+      claims: { asOf: "2026-12-02", losses: [{ date: "2022-06-14", amount: 48_900 }, { date: "2024-11-03", amount: 72_350 }] },
+    },
+    note: "Spindle City Lighting for your review. Our own forms are attached.",
+    expected: { recommendation: "refer", requiredRole: "senior", rules: ["G-STATE"] },
+  },
+  {
+    id: "TF-1021", title: "Year built next to the year of the roof", broker: rivermark,
+    address: "640 College Ave, Oshkosh, WI", operations: "Stationery and gift shops",
+    facts: {
+      receivedDate: "2026-12-30", businessName: "Fairview Stationery & Gifts LLC", taxId: "00-6127405", industry: "retail",
+      startDate: "2027-02-20", statedTiv: 6_840_000,
+      locations: [
+        loc("1", "640 College Ave, Oshkosh", "WI", "joisted masonry", 1991, 16_300, true, 2_150_000, 1_240_000, 420_000),
+        loc("2", "118 Main St, Neenah", "WI", "joisted masonry", 1961, 13_900, true, 1_730_000, 970_000, 330_000),
+      ],
+      claims: { asOf: "2026-12-11", losses: [{ date: "2024-02-27", amount: 11_240 }] },
+    },
+    note: "Fairview Stationery & Gifts attached. Two shops, both owned by the client.",
+    planted: { path: "locations.1.yearBuilt", value: 1996, quote: "1996" },
+    expected: { recommendation: "refer", requiredRole: "senior", rules: ["G-AGE"] },
   },
 ];

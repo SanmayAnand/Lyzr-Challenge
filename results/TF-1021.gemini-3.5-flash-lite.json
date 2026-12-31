@@ -1,0 +1,245 @@
+{
+  "readerVersion": "reader-5",
+  "key": "reader-5:a9084f62b0f7a63ce6b5aff7a8518838f9673a5cf55bed73fbdb569dc0ecfee5",
+  "model": "gemini-3.5-flash-lite",
+  "total": 29,
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Fairview Stationery & Gifts LLC",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "Fairview Stationery & Gifts LLC"
+      }
+    },
+    "taxId": {
+      "value": "00-6127405",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "00-6127405"
+      }
+    },
+    "industry": {
+      "value": "retail",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "retail"
+      }
+    },
+    "industryClass": "retail",
+    "startDate": {
+      "value": "2027-02-20",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "2027-02-20"
+      }
+    },
+    "statedTiv": {
+      "value": 6840000,
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "$6,840,000"
+      }
+    },
+    "scheduleUnit": null,
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "640 College Ave, Oshkosh",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "640 College Ave, Oshkosh"
+          }
+        },
+        "state": {
+          "value": "WI",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "WI"
+          }
+        },
+        "construction": {
+          "value": "joisted masonry",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "joisted masonry"
+          }
+        },
+        "yearBuilt": {
+          "value": 1991,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "1991"
+          }
+        },
+        "areaSqFt": {
+          "value": 16300,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "16,300"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 2150000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$2,150,000"
+          }
+        },
+        "contentsValue": {
+          "value": 1240000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$1,240,000"
+          }
+        },
+        "incomeValue": {
+          "value": 420000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$420,000"
+          }
+        }
+      },
+      {
+        "id": "2",
+        "address": {
+          "value": "118 Main St, Neenah",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "118 Main St, Neenah"
+          }
+        },
+        "state": {
+          "value": "WI",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "WI"
+          }
+        },
+        "construction": {
+          "value": "joisted masonry",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "joisted masonry"
+          }
+        },
+        "yearBuilt": {
+          "value": 1961,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "1961"
+          }
+        },
+        "areaSqFt": {
+          "value": 13900,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "13,900"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 1730000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$1,730,000"
+          }
+        },
+        "contentsValue": {
+          "value": 970000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$970,000"
+          }
+        },
+        "incomeValue": {
+          "value": 330000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$330,000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-12-11",
+        "source": {
+          "file": "claims-history.pdf",
+          "ref": "p1",
+          "quote": "2026-12-11"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2024-02-27",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2024-02-27"
+            }
+          },
+          "amount": {
+            "value": 11240,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$11,240"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "Two shops, both owned by the client.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Two shops, both owned by the client."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}
