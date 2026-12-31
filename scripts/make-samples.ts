@@ -1,9 +1,10 @@
 // Writes each sample submission as the files a broker would send.
 import { createWriteStream } from "node:fs";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { finished } from "node:stream/promises";
 import ExcelJS from "exceljs";
 import PDFDocument from "pdfkit";
+import { drawPages } from "../lib/ocr.ts";
 import { samples, type Sample } from "../samples/submissions.ts";
 
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
@@ -128,12 +129,122 @@ async function furniture(dir: string, s: Sample) {
   await wb.xlsx.writeFile(`${dir}/schedule.xlsx`);
 }
 
-for (const s of samples) {
+/** Schedule as a PDF table, with the heading repeated on every page. */
+async function pdfSchedule(file: string, s: Sample, rowsPerPage: number) {
+  const d = new PDFDocument({ size: "LETTER", layout: "landscape", margin: 40, info: { CreationDate: new Date("2026-12-31T00:00:00Z") } });
+  const out = createWriteStream(file);
+  d.pipe(out);
+  const columns: [string, number][] = [["No.", 26], ["Address", 158], ["State", 36], ["Construction", 128], ["Built", 38], ["Sq ft", 50], ["Sprinklers", 58], ["Building", 72], ["Contents", 72], ["Income", 66]];
+  s.facts.locations.forEach((l, i) => {
+    if (i % rowsPerPage === 0) {
+      if (i) d.addPage();
+      d.font("Helvetica-Bold").fontSize(14).fillColor("#000").text(`Schedule of locations and values: ${s.facts.businessName}`, 40, 40);
+      d.y = 78;
+    }
+    const line = (cells: string[], bold: boolean) => {
+      const y = d.y;
+      let x = 40;
+      d.font(bold ? "Helvetica-Bold" : "Helvetica").fontSize(9.5);
+      cells.forEach((c, n) => { d.text(c, x, y, { width: columns[n][1], align: n > 6 ? "right" : "left", lineBreak: false }); x += columns[n][1] + 2; });
+      d.moveTo(40, y + 17).lineTo(752, y + 17).lineWidth(0.4).strokeColor("#aaa").stroke();
+      d.y = y + 24;
+    };
+    if (i % rowsPerPage === 0) line(columns.map((c) => c[0]), true);
+    line([l.id, l.address, l.state!, l.construction!, String(l.yearBuilt), l.areaSqFt!.toLocaleString("en-US"), l.sprinklered ? "Yes" : "No", usd(l.buildingValue!), usd(l.contentsValue!), usd(l.incomeValue!)], false);
+  });
+  d.end();
+  await finished(out);
+}
+
+type Look = { degrees: number; grain: number; paper: string; desk?: string; dim?: number; blur?: number; fax?: boolean; width?: number };
+const scanLook: Look = { degrees: 0.5, grain: 9, paper: "#ffffff" };
+const photoLook: Look = { degrees: -1.1, grain: 14, paper: "#e9e2d3", desk: "#5b5148", dim: 30 };
+const faxLook: Look = { degrees: 1.3, grain: 95, paper: "#ffffff", fax: true, width: 1500 };
+const poorLook: Look = { degrees: 3.2, grain: 26, paper: "#b9b09c", desk: "#2f2a25", dim: 70, blur: 1.6, width: 1400 };
+
+/** Replaces a PDF with a picture of it, so there is no text left in the file. */
+async function toPaper(dir: string, from: string, to: string, look: Look) {
+  const image = await picture(`${dir}/${from}`, look);
+  await rm(`${dir}/${from}`);
+  if (to.endsWith(".jpg")) return writeFile(`${dir}/${to}`, image.jpeg);
+  const size: [number, number] = [612, (612 * image.height) / image.width];
+  const doc = new PDFDocument({ size, margin: 0, info: { CreationDate: new Date("2026-12-31T00:00:00Z") } });
+  const out = createWriteStream(`${dir}/${to}`);
+  doc.pipe(out);
+  doc.image(image.jpeg, 0, 0, { width: size[0] });
+  doc.end();
+  await finished(out);
+}
+
+async function picture(file: string, look: Look) {
+  const { createCanvas, loadImage } = await import("@napi-rs/canvas");
+  const [page] = await drawPages(new Uint8Array(await readFile(file)), [1]);
+  const source = await loadImage(page.png);
+  const width = look.width ?? 1500;
+  const canvas = createCanvas(width, Math.round((width * page.height) / page.width));
+  const c = canvas.getContext("2d");
+  c.fillStyle = look.desk ?? look.paper;
+  c.fillRect(0, 0, canvas.width, canvas.height);
+  if (look.blur) c.filter = `blur(${look.blur}px)`;
+  c.translate(canvas.width / 2, canvas.height / 2);
+  c.rotate((look.degrees * Math.PI) / 180);
+  const size = look.desk ? 0.94 : 1;
+  const [w, h] = [canvas.width * size, canvas.height * size];
+  c.fillStyle = look.paper;
+  c.fillRect(-w / 2, -h / 2, w, h);
+  c.globalCompositeOperation = "multiply";
+  c.drawImage(source, -w / 2, -h / 2, w, h);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const pixels = c.getImageData(0, 0, canvas.width, canvas.height);
+  let seed = 7; // The same grain every time, so the file never changes.
+  for (let i = 0; i < pixels.data.length; i += 4) {
+    seed = (seed * 16807) % 2147483647;
+    const shade = (-(look.dim ?? 0) * ((i / 4) % canvas.width)) / canvas.width;
+    const n = (seed / 2147483647 - 0.5) * 2 * look.grain + shade;
+    for (let k = 0; k < 3; k++) {
+      const v = Math.max(0, Math.min(255, pixels.data[i + k] + n));
+      pixels.data[i + k] = look.fax ? (v > 165 ? 255 : 0) : v; // A fax has only black and white.
+    }
+  }
+  c.putImageData(pixels, 0, 0);
+  return { jpeg: canvas.toBuffer("image/jpeg", look.fax ? 60 : 72), width: canvas.width, height: canvas.height };
+}
+
+/** Paper copies: ordinary documents turned into scans, faxes or photos. */
+async function paper(dir: string, s: Sample) {
+  await application(dir, s);
+  await claims(dir, s);
+  if (s.id === "TF-1013") {
+    await schedule(dir, s);
+    await toPaper(dir, "application.pdf", "application-scan.pdf", scanLook);
+    await toPaper(dir, "claims-history.pdf", "claims-photo.jpg", photoLook);
+  } else if (s.id === "TF-1014") {
+    await pdfSchedule(`${dir}/schedule.pdf`, s, 8);
+    await toPaper(dir, "application.pdf", "fax-application.pdf", faxLook);
+    await toPaper(dir, "claims-history.pdf", "fax-claims.pdf", faxLook);
+    await toPaper(dir, "schedule.pdf", "fax-schedule.pdf", faxLook);
+  } else {
+    await schedule(dir, s);
+    await toPaper(dir, "application.pdf", "IMG_2291.jpg", poorLook);
+    await toPaper(dir, "claims-history.pdf", "IMG_2292.jpg", poorLook);
+  }
+}
+
+// Usage: npm run samples, or npm run samples -- TF-1013 for one.
+const wanted = process.argv.slice(2);
+const chosen = wanted.length ? samples.filter((s) => wanted.includes(s.id)) : samples;
+for (const s of chosen) {
   const dir = `samples/files/${s.id}`;
   await mkdir(dir, { recursive: true });
   await writeFile(`${dir}/email.txt`, email(s, s.facts.receivedDate, `New submission: ${s.facts.businessName}`, s.note));
   if (s.id === "TF-1011") await bottling(dir, s);
   else if (s.id === "TF-1012") await furniture(dir, s);
+  else if (["TF-1013", "TF-1014", "TF-1015"].includes(s.id)) await paper(dir, s);
+  else if (s.id === "TF-1016") {
+    await application(dir, s);
+    await claims(dir, s);
+    await pdfSchedule(`${dir}/schedule.pdf`, s, 5);
+  }
   else {
     await application(dir, s);
     await claims(dir, s);
@@ -149,4 +260,4 @@ for (const s of samples) {
     if (s.reply.file === "schedule.xlsx") await schedule(replyDir, updated);
   }
 }
-console.log(`Wrote ${samples.length} submissions to samples/files`);
+console.log(`Wrote ${chosen.length} submissions to samples/files`);

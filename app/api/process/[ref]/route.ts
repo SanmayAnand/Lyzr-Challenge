@@ -2,7 +2,7 @@ import { getSession, liveAllowed } from "@/lib/session";
 import { processSubmission } from "@/lib/pipeline";
 import { getSubmission } from "@/lib/store";
 
-export const maxDuration = 120;
+export const maxDuration = 180;
 
 /** Called by the page while a submission is in line. It either does the work or says when to ask again. */
 export async function POST(_: Request, { params }: { params: Promise<{ ref: string }> }) {

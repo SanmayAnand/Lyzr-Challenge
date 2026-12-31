@@ -20,10 +20,12 @@ export function Value({ field, big = false }: { field: Field; big?: boolean }) {
   );
 }
 
-function Selected({ field, canEdit, refName }: { field: Field; canEdit: boolean; refName: string }) {
+function Selected({ field, canEdit, refName, scanned }: { field: Field; canEdit: boolean; refName: string; scanned: boolean }) {
   const says = {
-    matched: "Found in the file at this spot.",
-    check: "This does not match its source word for word. A person needs to check it.",
+    matched: scanned ? "Two separate readings of this scan agree." : "Found in the file at this spot.",
+    check: field.path === "scheduleUnit" ? "Every amount in the schedule is multiplied by 1,000, so a person must confirm it."
+      : scanned ? "Two separate readings of this scan do not agree. A person needs to look at it."
+      : "This does not match its source word for word. A person needs to check it.",
     missing: "Not found in any file. If you can see it, type it here. Otherwise ask the broker.",
     corrected: `Corrected by ${field.by}. The agent read: ${field.original}.`,
     confirmed: `Confirmed by ${field.by}: ${field.note}`,
@@ -45,7 +47,7 @@ function Selected({ field, canEdit, refName }: { field: Field; canEdit: boolean;
           <summary>{field.state === "missing" ? "Fill it in" : "Fix a misread value"}</summary>
           <ActionForm action={correct} hidden={{ ref: refName, path: field.path }} button="Save" kind="plain">
             <label>What the file says{/(Date|date|asOf)$/.test(field.path) ? " (YYYY-MM-DD)" : ""}<input name="value" defaultValue={field.raw} required /></label>
-            <label>Note (optional)<input name="note" /></label>
+            <label>{scanned ? "Where on the scan did you see it?" : "Note (optional)"}<input name="note" /></label>
           </ActionForm>
         </details>
       )}
@@ -57,6 +59,7 @@ export function Review({ children, docs, fields, canEdit, refName, first }: { ch
   const [path, setPath] = useState<string | null>(first);
   const [opened, setOpened] = useState<Source | null>(null);
   const field = fields.find((f) => f.path === path) ?? null;
+  const scanned = Boolean(docs.find((d) => d.name === field?.source?.file)?.passages.some((p) => p.words));
   const pick = (f: Field) => {
     setPath(f.path);
     setOpened(null);
@@ -67,7 +70,7 @@ export function Review({ children, docs, fields, canEdit, refName, first }: { ch
       <div className="split">
         <div className="main">{children}</div>
         <aside id="source" className="source" aria-label="Source document">
-          {field && <Selected field={field} canEdit={canEdit} refName={refName} />}
+          {field && <Selected field={field} canEdit={canEdit} refName={refName} scanned={scanned} />}
           <SourceViewer docs={docs} source={opened ?? field?.source ?? null} onOpen={(s) => { setOpened(s); setPath(null); }} />
         </aside>
       </div>

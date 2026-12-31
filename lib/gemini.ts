@@ -2,7 +2,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { memoryGate, type Gate } from "./quota.ts";
 
-export type Part = { type: "text"; text: string } | { type: "document"; data: string; mime_type: "application/pdf" };
+export type Part = { type: "text"; text: string } | { type: "document"; data: string; mime_type: "application/pdf" } | { type: "image"; data: string; mime_type: "image/jpeg" | "image/png" };
 export type ModelRequest = { model: string; system: string; input: Part[]; schema: unknown };
 export type ModelClient = (request: ModelRequest) => Promise<string>;
 export type ModelResult<T> = { value: T; model: string; skipped: { model: string; reason: string }[] };

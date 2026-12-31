@@ -1,0 +1,253 @@
+{
+  "readerVersion": "reader-5",
+  "key": "reader-5:b507df8d0cd26e3959479e4f310e0859eb027d0b9327d0cb28ff7f1bd5914dab",
+  "model": "gemini-3.5-flash-lite",
+  "total": 29,
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Lackawanna Pipe & Supply Co.",
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "Lackawanna Pipe & Supply Co."
+      }
+    },
+    "taxId": {
+      "value": "00-7315928",
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "00-7315928"
+      }
+    },
+    "industry": {
+      "value": "wholesale distribution",
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "wholesale distribution"
+      }
+    },
+    "industryClass": "wholesale distribution",
+    "startDate": {
+      "value": "2027-03-01",
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "2027-03-01"
+      }
+    },
+    "statedTiv": {
+      "value": 9350000,
+      "source": {
+        "file": "application-scan.pdf",
+        "ref": "p1",
+        "quote": "$9,350,000"
+      }
+    },
+    "scheduleUnit": null,
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "74 Quarry Rd, Scranton",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B5",
+            "quote": "74 Quarry Rd, Scranton"
+          }
+        },
+        "state": {
+          "value": "PA",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C5",
+            "quote": "PA"
+          }
+        },
+        "construction": {
+          "value": "masonry non-combustible",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D5",
+            "quote": "masonry non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 1988,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E5",
+            "quote": "1988"
+          }
+        },
+        "areaSqFt": {
+          "value": 46000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F5",
+            "quote": "46000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G5",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 4100000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H5",
+            "quote": "4100000"
+          }
+        },
+        "contentsValue": {
+          "value": 2900000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I5",
+            "quote": "2900000"
+          }
+        },
+        "incomeValue": {
+          "value": 650000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J5",
+            "quote": "650000"
+          }
+        }
+      },
+      {
+        "id": "2",
+        "address": {
+          "value": "19 Depot St, Carbondale",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B6",
+            "quote": "19 Depot St, Carbondale"
+          }
+        },
+        "state": {
+          "value": "PA",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C6",
+            "quote": "PA"
+          }
+        },
+        "construction": {
+          "value": "non-combustible",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D6",
+            "quote": "non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 2003,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E6",
+            "quote": "2003"
+          }
+        },
+        "areaSqFt": {
+          "value": 15500,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F6",
+            "quote": "15500"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G6",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 950000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H6",
+            "quote": "950000"
+          }
+        },
+        "contentsValue": {
+          "value": 600000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I6",
+            "quote": "600000"
+          }
+        },
+        "incomeValue": {
+          "value": 150000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J6",
+            "quote": "150000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-12-03",
+        "source": {
+          "file": "claims-photo.jpg",
+          "ref": "p1",
+          "quote": "2026-12-03"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2023-11-27",
+            "source": {
+              "file": "claims-photo.jpg",
+              "ref": "p1",
+              "quote": "2023-11-27"
+            }
+          },
+          "amount": {
+            "value": 36750,
+            "source": {
+              "file": "claims-photo.jpg",
+              "ref": "p1",
+              "quote": "$36,750"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "Lackawanna Pipe & Supply attached.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Lackawanna Pipe & Supply attached."
+        }
+      },
+      {
+        "value": "The client only had paper copies, so the application is a scan and the claims history is a photo.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "The client only had paper copies, so the application is a scan and the claims history is a photo."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}

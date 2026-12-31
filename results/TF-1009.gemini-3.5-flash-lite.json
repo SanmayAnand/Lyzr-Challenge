@@ -1,5 +1,6 @@
 {
-  "readerVersion": "reader-4",
+  "readerVersion": "reader-5",
+  "key": "reader-5:11f57a1e841b0e10298fe4454bca965919ecf91a720afee58e51a1984e0b09c2",
   "model": "gemini-3.5-flash-lite",
   "total": 29,
   "skipped": [
@@ -9,7 +10,15 @@
     },
     {
       "model": "gemini-3.8-flash",
-      "reason": "Request timed out: TimeoutError: The operation was aborted due to timeout"
+      "reason": "429 Rate limit exceeded for model gemini-3.8-flash (limit: 20 requests per day on Free Tier). Please retry in 5h32m19s or upgrade your tier at https://aistudio.google.com/rate-limit."
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "resting after an error"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "reason": "resting after an error"
     }
   ],
   "extraction": {

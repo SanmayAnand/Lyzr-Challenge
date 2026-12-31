@@ -1,0 +1,273 @@
+{
+  "readerVersion": "reader-5",
+  "key": "reader-5:b689c1d297fa7062b75619b0da719691b689ce028c385b0aaf94d39f1622b89d",
+  "model": "gemini-3.5-flash-lite",
+  "total": 31,
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Mohawk Label & Carton Inc",
+      "source": {
+        "file": "fax-application.pdf",
+        "ref": "p1",
+        "quote": "Mohawk Label & Carton Inc"
+      }
+    },
+    "taxId": {
+      "value": "00-5086213",
+      "source": {
+        "file": "fax-application.pdf",
+        "ref": "p1",
+        "quote": "00-5086213"
+      }
+    },
+    "industry": {
+      "value": "light manufacturing",
+      "source": {
+        "file": "fax-application.pdf",
+        "ref": "p1",
+        "quote": "light manufacturing"
+      }
+    },
+    "industryClass": "light manufacturing",
+    "startDate": {
+      "value": "2027-02-15",
+      "source": {
+        "file": "fax-application.pdf",
+        "ref": "p1",
+        "quote": "2027-02-15"
+      }
+    },
+    "statedTiv": {
+      "value": 12480000,
+      "source": {
+        "file": "fax-application.pdf",
+        "ref": "p1",
+        "quote": "$12,480,000"
+      }
+    },
+    "scheduleUnit": null,
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "12 Foundry Ln, Utica",
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "12 Foundry Ln, Utica"
+          }
+        },
+        "state": {
+          "value": "NY",
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "NY"
+          }
+        },
+        "construction": {
+          "value": "masonry non-combustible",
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "masonry non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 1983,
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "1983"
+          }
+        },
+        "areaSqFt": {
+          "value": 54300,
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "54,300"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 4870000,
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "$4,870,000"
+          }
+        },
+        "contentsValue": {
+          "value": 3260000,
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "$3,260,000"
+          }
+        },
+        "incomeValue": {
+          "value": 980000,
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "$980,000"
+          }
+        }
+      },
+      {
+        "id": "2",
+        "address": {
+          "value": "8 Genesee Ct, Rome",
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "8 Genesee Ct, Rome"
+          }
+        },
+        "state": {
+          "value": "NY",
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "NY"
+          }
+        },
+        "construction": {
+          "value": "joisted masonry",
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "joisted masonry"
+          }
+        },
+        "yearBuilt": {
+          "value": 1976,
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "1976"
+          }
+        },
+        "areaSqFt": {
+          "value": 18900,
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "18,900"
+          }
+        },
+        "sprinklered": {
+          "value": false,
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "No"
+          }
+        },
+        "buildingValue": {
+          "value": 1930000,
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "$1,930,000"
+          }
+        },
+        "contentsValue": {
+          "value": 1090000,
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "$1,090,000"
+          }
+        },
+        "incomeValue": {
+          "value": 350000,
+          "source": {
+            "file": "fax-schedule.pdf",
+            "ref": "p1",
+            "quote": "$350,000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-11-28",
+        "source": {
+          "file": "fax-claims.pdf",
+          "ref": "p1",
+          "quote": "2026-11-28"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2022-02-16",
+            "source": {
+              "file": "fax-claims.pdf",
+              "ref": "p1",
+              "quote": "2022-02-16"
+            }
+          },
+          "amount": {
+            "value": 58340,
+            "source": {
+              "file": "fax-claims.pdf",
+              "ref": "p1",
+              "quote": "$58,340"
+            }
+          }
+        },
+        {
+          "date": {
+            "value": "2025-08-07",
+            "source": {
+              "file": "fax-claims.pdf",
+              "ref": "p1",
+              "quote": "2025-08-07"
+            }
+          },
+          "amount": {
+            "value": 6985,
+            "source": {
+              "file": "fax-claims.pdf",
+              "ref": "p1",
+              "quote": "$6,985"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "Everything came to us by fax, so please excuse the quality.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Everything came to us by fax, so please excuse the quality."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": [
+    "startDate",
+    "locations.0.address",
+    "locations.0.construction",
+    "locations.1.address",
+    "locations.1.construction",
+    "locations.1.areaSqFt",
+    "locations.1.buildingValue",
+    "locations.1.contentsValue",
+    "claims.losses.1.date"
+  ]
+}

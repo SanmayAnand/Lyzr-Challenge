@@ -1,5 +1,6 @@
 {
-  "readerVersion": "reader-4",
+  "readerVersion": "reader-5",
+  "key": "reader-5:db5f60be1ea03adedaf3676fc694643da3eea044d16c47a14385cf2d6c98be86",
   "model": "gemini-3.5-flash-lite",
   "total": 31,
   "skipped": [
@@ -9,7 +10,7 @@
     },
     {
       "model": "gemini-3.8-flash",
-      "reason": "Request timed out: TimeoutError: The operation was aborted due to timeout"
+      "reason": "resting after an error"
     }
   ],
   "extraction": {

@@ -1,15 +1,12 @@
 {
-  "readerVersion": "reader-4",
+  "readerVersion": "reader-5",
+  "key": "reader-5:9b990af7fe0a3a21cd6b78906bcf60df01b842f6221a5348c8c425b9c0f20da3",
   "model": "gemini-3.5-flash-lite",
   "total": 18,
   "skipped": [
     {
       "model": "gemini-3.5-flash-lite",
       "reason": "resting after an error"
-    },
-    {
-      "model": "gemini-3.8-flash",
-      "reason": "429 Rate limit exceeded for model gemini-3.8-flash (limit: 20 requests per day on Free Tier). Please retry in 6h48m22s or upgrade your tier at https://aistudio.google.com/rate-limit."
     },
     {
       "model": "gemini-3.8-flash",

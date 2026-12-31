@@ -12,8 +12,8 @@ export type Sample = {
   note: string;
   /** What the broker sends back when asked. Only the changed file is written. */
   reply?: { file: "application.pdf" | "schedule.xlsx" | "claims-history.pdf"; facts: Partial<Facts>; note: string };
-  /** Has its own document layouts, drawn in make-samples.ts, and is not loaded in advance. */
-  messy?: true;
+  /** Not in the queue at first. "live" is read by AI when added; "saved" uses a reading made in advance. */
+  extra?: "live" | "saved";
   expected: {
     recommendation: "quote" | "refer" | "hold";
     requiredRole: "underwriter" | "senior" | "cuo" | null;
@@ -196,7 +196,7 @@ export const samples: Sample[] = [
     expected: { recommendation: "quote", requiredRole: "underwriter", rules: [] },
   },
   {
-    id: "TF-1011", title: "Different layout, short codes and spelled-out dates", messy: true, broker: rivermark,
+    id: "TF-1011", title: "Different layout, short codes and spelled-out dates", extra: "live", broker: rivermark,
     address: "2210 Mill Pond Rd, Appleton, WI", operations: "Bottling of soft drinks and spring water",
     facts: {
       receivedDate: "2026-12-31", businessName: "Hollis & Verne Bottling Co.", taxId: "00-6317754", industry: "light manufacturing",
@@ -211,7 +211,7 @@ export const samples: Sample[] = [
     expected: { recommendation: "quote", requiredRole: "senior", rules: [] },
   },
   {
-    id: "TF-1012", title: "Schedule written in thousands of dollars", messy: true, broker: halden,
+    id: "TF-1012", title: "Schedule written in thousands of dollars", extra: "live", broker: halden,
     address: "118 Colonial Ave, Norfolk, VA", operations: "Independent furniture showroom",
     facts: {
       receivedDate: "2026-12-31", businessName: "Tidewater Home Furnishings Inc", taxId: "00-2749086", industry: "retail",
@@ -221,5 +221,72 @@ export const samples: Sample[] = [
     },
     note: "Tidewater Home Furnishings attached. Please note the schedule is in thousands.",
     expected: { recommendation: "quote", requiredRole: "underwriter", rules: [] },
+  },
+  {
+    id: "TF-1013", title: "Scanned application and a photo of the claims history", broker: northgate,
+    address: "74 Quarry Rd, Scranton, PA", operations: "Wholesale supply of plumbing and heating parts",
+    facts: {
+      receivedDate: "2026-12-31", businessName: "Lackawanna Pipe & Supply Co.", taxId: "00-7315928", industry: "wholesale distribution",
+      startDate: "2027-03-01", statedTiv: 9_350_000,
+      locations: [
+        loc("1", "74 Quarry Rd, Scranton", "PA", "masonry non-combustible", 1988, 46_000, true, 4_100_000, 2_900_000, 650_000),
+        loc("2", "19 Depot St, Carbondale", "PA", "non-combustible", 2003, 15_500, true, 950_000, 600_000, 150_000),
+      ],
+      claims: { asOf: "2026-12-03", losses: [{ date: "2023-11-27", amount: 36_750 }] },
+    },
+    note: "Lackawanna Pipe & Supply attached. The client only had paper copies, so the application is a scan and the claims history is a photo.",
+    expected: { recommendation: "quote", requiredRole: "underwriter", rules: [] },
+  },
+  {
+    id: "TF-1014", title: "Rough fax, with the schedule faxed too", extra: "saved", broker: rivermark,
+    address: "12 Foundry Ln, Utica, NY", operations: "Printing of labels and folding cartons",
+    facts: {
+      receivedDate: "2026-12-31", businessName: "Mohawk Label & Carton Inc", taxId: "00-5086213", industry: "light manufacturing",
+      startDate: "2027-02-15", statedTiv: 12_480_000,
+      locations: [
+        loc("1", "12 Foundry Ln, Utica", "NY", "masonry non-combustible", 1983, 54_300, true, 4_870_000, 3_260_000, 980_000),
+        loc("2", "8 Genesee Ct, Rome", "NY", "joisted masonry", 1976, 18_900, false, 1_930_000, 1_090_000, 350_000),
+      ],
+      claims: { asOf: "2026-11-28", losses: [{ date: "2022-02-16", amount: 58_340 }, { date: "2025-08-07", amount: 6_985 }] },
+    },
+    note: "Mohawk Label & Carton attached. Everything came to us by fax, so please excuse the quality.",
+    expected: { recommendation: "quote", requiredRole: "senior", rules: [] },
+  },
+  {
+    id: "TF-1015", title: "Dim, blurry photos taken at an angle", extra: "saved", broker: halden,
+    address: "940 Prospect St, Paterson, NJ", operations: "Neighborhood hardware store",
+    facts: {
+      receivedDate: "2026-12-31", businessName: "Prospect Street Hardware LLC", taxId: "00-9364187", industry: "retail",
+      startDate: "2027-03-08", statedTiv: 3_785_000,
+      locations: [loc("1", "940 Prospect St, Paterson", "NJ", "joisted masonry", 1979, 12_600, true, 1_860_000, 1_545_000, 380_000)],
+      claims: { asOf: "2026-12-14", losses: [{ date: "2024-01-23", amount: 13_890 }] },
+    },
+    note: "Prospect Street Hardware attached. The owner sent photos of the paper forms from the store.",
+    expected: { recommendation: "quote", requiredRole: "underwriter", rules: [] },
+  },
+  {
+    id: "TF-1016", title: "Twelve buildings in a long PDF schedule", broker: northgate,
+    address: "1200 Frontage Rd, Moline, IL", operations: "Regional distributor of farm and garden supplies",
+    facts: {
+      receivedDate: "2026-12-31", businessName: "Prairie Gate Distribution Group", taxId: "00-1472850", industry: "wholesale distribution",
+      startDate: "2027-04-01", statedTiv: 50480000,
+      locations: [
+        loc("1", "1200 Frontage Rd, Moline", "IL", "fire resistive", 2002, 23800, false, 2400000, 1170000, 160000),
+        loc("2", "56 Harbor Way, Kenosha", "WI", "masonry non-combustible", 2020, 14000, false, 1300000, 1420000, 450000),
+        loc("3", "818 Grant Ave, Muncie", "IN", "non-combustible", 1978, 34800, false, 3940000, 1320000, 270000),
+        loc("4", "402 Riverfront Dr, Toledo", "OH", "non-combustible", 1982, 39700, false, 1330000, 1060000, 270000),
+        loc("5", "77 Alder Ln, Lansing", "MI", "masonry non-combustible", 2014, 47700, true, 3100000, 620000, 480000),
+        loc("6", "2915 Airport Blvd, St. Cloud", "MN", "masonry non-combustible", 1977, 38700, false, 2110000, 1030000, 400000),
+        loc("7", "630 Cherry St, Joplin", "MO", "masonry non-combustible", 2020, 60000, false, 2690000, 1860000, 550000),
+        loc("8", "14 Tannery Rd, Owensboro", "KY", "fire resistive", 1982, 31800, true, 3360000, 1130000, 370000),
+        loc("9", "3301 Peach Tree Pkwy, Macon", "GA", "fire resistive", 2012, 36700, true, 1420000, 600000, 120000),
+        loc("10", "250 Loop 337, New Braunfels", "TX", "masonry non-combustible", 1981, 28000, false, 4510000, 1600000, 540000),
+        loc("11", "91 Cotton Mill Rd, Gastonia", "NC", "non-combustible", 1994, 52600, true, 2230000, 1520000, 270000),
+        loc("12", "505 Tidewater Dr, Suffolk", "VA", "masonry non-combustible", 1978, 14300, true, 2840000, 1820000, 220000),
+      ],
+      claims: { asOf: "2026-12-09", losses: [{ date: "2023-07-12", amount: 41_600 }, { date: "2025-03-30", amount: 88_250 }] },
+    },
+    note: "Prairie Gate Distribution attached, twelve buildings in all.",
+    expected: { recommendation: "quote", requiredRole: "cuo", rules: [] },
   },
 ];

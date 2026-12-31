@@ -9,4 +9,4 @@ export function proxy(request: NextRequest) {
   response.cookies.set("workspace", id, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 60 * 60 * 24 * 60, path: "/" });
   return response;
 }
-export const config = { matcher: ["/((?!_next|.*\\.(?:mjs|ico|svg|png)$).*)"] };
+export const config = { matcher: ["/((?!_next|.*\\.(?:mjs|wasm|ico|svg|png)$).*)"] };

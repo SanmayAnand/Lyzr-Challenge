@@ -1,18 +1,29 @@
 // Turns a submission's files into text with references, so each figure can be traced to a page or cell.
 import ExcelJS from "exceljs";
 import { extractText, getDocumentProxy } from "unpdf";
+import { MAX_SCANNED_PAGES, recognise, type ScannedPage, type Word } from "./ocr.ts";
 
 export type InputFile = { name: string; bytes: Uint8Array };
 /** `ref` is "p1" for a PDF page, "Locations!H5" for a cell, or "body" for an email. */
-export type Passage = { ref: string; text: string };
-export type SourceDocument = { name: string; kind: "pdf" | "sheet" | "email"; passages: Passage[]; bytes: Uint8Array };
+/** `words` are set on scanned pages, which have no text of their own. */
+export type Passage = { ref: string; text: string; words?: Word[] };
+export type SourceDocument = { name: string; kind: "pdf" | "sheet" | "email" | "image"; passages: Passage[]; bytes: Uint8Array };
 
-export async function readDocument({ name, bytes }: InputFile): Promise<SourceDocument> {
+/** Lets the caller keep recognised text, so each scan is only read once. */
+export type ScanStore = (bytes: Uint8Array, read: () => Promise<ScannedPage[]>) => Promise<ScannedPage[]>;
+
+export async function readDocument({ name, bytes }: InputFile, keep: ScanStore = (_, read) => read()): Promise<SourceDocument> {
   const ext = name.split(".").pop()?.toLowerCase();
   if (ext === "pdf") {
     // unpdf takes over the buffer it is given, so pass a copy.
     const { text } = await extractText(await getDocumentProxy(bytes.slice()), { mergePages: false });
-    return { name, kind: "pdf", bytes, passages: text.map((t, i) => ({ ref: `p${i + 1}`, text: t })) };
+const passages: Passage[] = text.map((t, i) => ({ ref: `p${i + 1}`, text: t }));
+    const scanned = passages.flatMap((p, i) => (p.text.replace(/\s/g, "").length < 20 ? [i] : [])).slice(0, MAX_SCANNED_PAGES);
+    if (scanned.length) {
+      const pages = await keep(bytes, () => recognise("pdf", bytes, scanned.map((i) => i + 1)));
+      scanned.forEach((i, n) => (passages[i] = { ref: passages[i].ref, ...pages[n] }));
+    }
+    return { name, kind: "pdf", bytes, passages };
   }
   if (ext === "xlsx") {
     const wb = new ExcelJS.Workbook();
@@ -29,5 +40,11 @@ export async function readDocument({ name, bytes }: InputFile): Promise<SourceDo
     return { name, kind: "sheet", bytes, passages };
   }
   if (ext === "txt") return { name, kind: "email", bytes, passages: [{ ref: "body", text: new TextDecoder().decode(bytes) }] };
+  if (ext === "jpg" || ext === "jpeg" || ext === "png") {
+    const [page] = await keep(bytes, () => recognise("image", bytes, [1]));
+    return { name, kind: "image", bytes, passages: [{ ref: "p1", ...page }] };
+  }
   throw new Error(`Unsupported file type: ${name}`);
 }
+
+export const isScanned = (d: SourceDocument) => d.passages.some((p) => p.words);

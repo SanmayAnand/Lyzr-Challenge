@@ -1,14 +1,37 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import type { Word } from "@/lib/ocr";
 import type { DocView, Source } from "@/lib/view";
 
 const squash = (s: string) => s.toLowerCase().replace(/\s+/g, "");
 
+type Mark = { left: number; top: number; width: number; height: number };
+
+/** Finds the quoted text among the words recognised on a scan. */
+function markWords(words: Word[], quote: string): Mark[] {
+  const owner: number[] = [];
+  let all = "";
+  words.forEach((w, n) => [...squash(w.text)].forEach((ch) => { all += ch; owner.push(n); }));
+  const start = quote ? all.indexOf(squash(quote)) : -1;
+  if (start < 0) return [];
+  return [...new Set(owner.slice(start, start + squash(quote).length))].map((n) => words[n]).map((w) => ({ left: w.x * 100 - 0.4, top: w.y * 100 - 0.4, width: w.w * 100 + 0.8, height: w.h * 100 + 0.8 }));
+}
+
+function Photo({ fileId, name, words, quote }: { fileId: string; name: string; words: Word[]; quote: string }) {
+  return (
+    <div className="pdf">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/api/files/${fileId}`} alt={`Photo: ${name}`} />
+      {markWords(words, quote).map((m, i) => <span key={i} className="mark" style={{ left: `${m.left}%`, top: `${m.top}%`, width: `${m.width}%`, height: `${m.height}%` }} />)}
+    </div>
+  );
+}
+
 /** Draws a PDF page and marks the quoted text on it. */
-function PdfPage({ fileId, page, quote }: { fileId: string; page: number; quote: string }) {
+function PdfPage({ fileId, page, quote, words }: { fileId: string; page: number; quote: string; words?: Word[] }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const holder = useRef<HTMLDivElement>(null);
-  const [marks, setMarks] = useState<{ left: number; top: number; width: number; height: number }[]>([]);
+  const [marks, setMarks] = useState<Mark[]>([]);
   const [error, setError] = useState(false);
   const firstMark = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -23,7 +46,7 @@ function PdfPage({ fileId, page, quote }: { fileId: string; page: number; quote:
     (async () => {
       const pdfjs = await import("pdfjs-dist");
       pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
-      const task = pdfjs.getDocument({ url: `/api/files/${fileId}` });
+      const task = pdfjs.getDocument({ url: `/api/files/${fileId}`, wasmUrl: "/pdf-wasm/" });
       close = () => void task.destroy();
       const doc = await task.promise;
       const p = await doc.getPage(Math.min(page, doc.numPages));
@@ -34,6 +57,10 @@ function PdfPage({ fileId, page, quote }: { fileId: string; page: number; quote:
       canvas.current.width = viewport.width * sharp;
       canvas.current.height = viewport.height * sharp;
       await p.render({ canvas: canvas.current, viewport: p.getViewport({ scale: scale * sharp }) }).promise;
+      if (words) {
+        if (!stopped) setMarks(markWords(words, quote));
+        return;
+      }
       const items = (await p.getTextContent()).items.flatMap((i) => ("str" in i ? [i] : []));
       // Join the page's text without spaces, remembering which piece each character came from.
       const owner: [number, number][] = [];
@@ -52,7 +79,7 @@ function PdfPage({ fileId, page, quote }: { fileId: string; page: number; quote:
       }));
     })().catch((e) => { if (!stopped) { console.error(e); setError(true); } });
     return () => { stopped = true; close(); };
-  }, [fileId, page, quote]);
+  }, [fileId, page, quote, words]);
   return (
     <div className="pdf" ref={holder}>
       <canvas ref={canvas} />
@@ -107,13 +134,15 @@ export function SourceViewer({ docs, source, onOpen }: { docs: DocView[]; source
   const current = docs.find((d) => d.name === source?.file) ?? docs[0];
   if (!current) return <p className="hint">There are no files.</p>;
   const mine = source?.file === current.name ? source : null;
+  const words = current.passages.find((p) => p.ref === (mine?.ref || "p1"))?.words;
   return (
     <div className="viewer">
       <div className="tabs" role="group" aria-label="Files">
         {docs.map((d) => <button key={d.fileId} type="button" aria-pressed={d === current} onClick={() => onOpen({ file: d.name, ref: "", quote: "" })}>{d.name}</button>)}
       </div>
       <div className="doc" tabIndex={0} role="region" aria-label="Original file">
-        {current.kind === "pdf" && <PdfPage fileId={current.fileId} page={Number(mine?.ref.slice(1)) || 1} quote={mine?.quote ?? ""} />}
+        {current.kind === "pdf" && <PdfPage fileId={current.fileId} page={Number(mine?.ref.slice(1)) || 1} quote={mine?.quote ?? ""} words={words} />}
+        {current.kind === "image" && <Photo fileId={current.fileId} name={current.name} words={words ?? []} quote={mine?.quote ?? ""} />}
         {current.kind === "sheet" && <Sheet passages={current.passages} target={mine?.ref ?? ""} />}
         {current.kind === "email" && <Email text={current.passages[0]?.text ?? ""} quote={mine?.quote ?? ""} />}
       </div>

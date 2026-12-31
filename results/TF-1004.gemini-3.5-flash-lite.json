@@ -1,5 +1,6 @@
 {
-  "readerVersion": "reader-4",
+  "readerVersion": "reader-5",
+  "key": "reader-5:72413e4928fa30c59ba03623e85c2bdfdf42f587f14714928b9e8d64fe2d1925",
   "model": "gemini-3.5-flash-lite",
   "total": 38,
   "skipped": [],

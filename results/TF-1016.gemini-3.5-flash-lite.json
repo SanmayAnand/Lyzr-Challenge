@@ -1,0 +1,1013 @@
+{
+  "readerVersion": "reader-5",
+  "key": "reader-5:f272552b517e2d1998e37b941fcd459fac13fd63e6910e87fc917575a85dd751",
+  "model": "gemini-3.5-flash-lite",
+  "total": 131,
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Prairie Gate Distribution Group",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "Prairie Gate Distribution Group"
+      }
+    },
+    "taxId": {
+      "value": "00-1472850",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "00-1472850"
+      }
+    },
+    "industry": {
+      "value": "wholesale distribution",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "wholesale distribution"
+      }
+    },
+    "industryClass": "wholesale distribution",
+    "startDate": {
+      "value": "2027-04-01",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "2027-04-01"
+      }
+    },
+    "statedTiv": {
+      "value": 50480000,
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "$50,480,000"
+      }
+    },
+    "scheduleUnit": null,
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "1200 Frontage Rd, Moline",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "1200 Frontage Rd, Moline"
+          }
+        },
+        "state": {
+          "value": "IL",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "IL"
+          }
+        },
+        "construction": {
+          "value": "fire resistive",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "fire resistive"
+          }
+        },
+        "yearBuilt": {
+          "value": 2002,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "2002"
+          }
+        },
+        "areaSqFt": {
+          "value": 23800,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "23,800"
+          }
+        },
+        "sprinklered": {
+          "value": false,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "No"
+          }
+        },
+        "buildingValue": {
+          "value": 2400000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$2,400,000"
+          }
+        },
+        "contentsValue": {
+          "value": 1170000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$1,170,000"
+          }
+        },
+        "incomeValue": {
+          "value": 160000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$160,000"
+          }
+        }
+      },
+      {
+        "id": "2",
+        "address": {
+          "value": "56 Harbor Way, Kenosha",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "56 Harbor Way, Kenosha"
+          }
+        },
+        "state": {
+          "value": "WI",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "WI"
+          }
+        },
+        "construction": {
+          "value": "masonry non-combustible",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "masonry non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 2020,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "2020"
+          }
+        },
+        "areaSqFt": {
+          "value": 14000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "14,000"
+          }
+        },
+        "sprinklered": {
+          "value": false,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "No"
+          }
+        },
+        "buildingValue": {
+          "value": 1300000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$1,300,000"
+          }
+        },
+        "contentsValue": {
+          "value": 1420000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$1,420,000"
+          }
+        },
+        "incomeValue": {
+          "value": 450000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$450,000"
+          }
+        }
+      },
+      {
+        "id": "3",
+        "address": {
+          "value": "818 Grant Ave, Muncie",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "818 Grant Ave, Muncie"
+          }
+        },
+        "state": {
+          "value": "IN",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "IN"
+          }
+        },
+        "construction": {
+          "value": "non-combustible",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 1978,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "1978"
+          }
+        },
+        "areaSqFt": {
+          "value": 34800,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "34,800"
+          }
+        },
+        "sprinklered": {
+          "value": false,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "No"
+          }
+        },
+        "buildingValue": {
+          "value": 3940000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$3,940,000"
+          }
+        },
+        "contentsValue": {
+          "value": 1320000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$1,320,000"
+          }
+        },
+        "incomeValue": {
+          "value": 270000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$270,000"
+          }
+        }
+      },
+      {
+        "id": "4",
+        "address": {
+          "value": "402 Riverfront Dr, Toledo",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "402 Riverfront Dr, Toledo"
+          }
+        },
+        "state": {
+          "value": "OH",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "OH"
+          }
+        },
+        "construction": {
+          "value": "non-combustible",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 1982,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "1982"
+          }
+        },
+        "areaSqFt": {
+          "value": 39700,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "39,700"
+          }
+        },
+        "sprinklered": {
+          "value": false,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "No"
+          }
+        },
+        "buildingValue": {
+          "value": 1330000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$1,330,000"
+          }
+        },
+        "contentsValue": {
+          "value": 1060000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$1,060,000"
+          }
+        },
+        "incomeValue": {
+          "value": 270000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$270,000"
+          }
+        }
+      },
+      {
+        "id": "5",
+        "address": {
+          "value": "77 Alder Ln, Lansing",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "77 Alder Ln, Lansing"
+          }
+        },
+        "state": {
+          "value": "MI",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "MI"
+          }
+        },
+        "construction": {
+          "value": "masonry non-combustible",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "masonry non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 2014,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "2014"
+          }
+        },
+        "areaSqFt": {
+          "value": 47700,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "47,700"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 3100000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$3,100,000"
+          }
+        },
+        "contentsValue": {
+          "value": 620000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$620,000"
+          }
+        },
+        "incomeValue": {
+          "value": 480000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p1",
+            "quote": "$480,000"
+          }
+        }
+      },
+      {
+        "id": "6",
+        "address": {
+          "value": "2915 Airport Blvd, St. Cloud",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "2915 Airport Blvd, St. Cloud"
+          }
+        },
+        "state": {
+          "value": "MN",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "MN"
+          }
+        },
+        "construction": {
+          "value": "masonry non-combustible",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "masonry non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 1977,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "1977"
+          }
+        },
+        "areaSqFt": {
+          "value": 38700,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "38,700"
+          }
+        },
+        "sprinklered": {
+          "value": false,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "No"
+          }
+        },
+        "buildingValue": {
+          "value": 2110000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$2,110,000"
+          }
+        },
+        "contentsValue": {
+          "value": 1030000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$1,030,000"
+          }
+        },
+        "incomeValue": {
+          "value": 400000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$400,000"
+          }
+        }
+      },
+      {
+        "id": "7",
+        "address": {
+          "value": "630 Cherry St, Joplin",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "630 Cherry St, Joplin"
+          }
+        },
+        "state": {
+          "value": "MO",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "MO"
+          }
+        },
+        "construction": {
+          "value": "masonry non-combustible",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "masonry non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 2020,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "2020"
+          }
+        },
+        "areaSqFt": {
+          "value": 60000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "60,000"
+          }
+        },
+        "sprinklered": {
+          "value": false,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "No"
+          }
+        },
+        "buildingValue": {
+          "value": 2690000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$2,690,000"
+          }
+        },
+        "contentsValue": {
+          "value": 1860000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$1,860,000"
+          }
+        },
+        "incomeValue": {
+          "value": 550000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$550,000"
+          }
+        }
+      },
+      {
+        "id": "8",
+        "address": {
+          "value": "14 Tannery Rd, Owensboro",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "14 Tannery Rd, Owensboro"
+          }
+        },
+        "state": {
+          "value": "KY",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "KY"
+          }
+        },
+        "construction": {
+          "value": "fire resistive",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "fire resistive"
+          }
+        },
+        "yearBuilt": {
+          "value": 1982,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "1982"
+          }
+        },
+        "areaSqFt": {
+          "value": 31800,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "31,800"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 3360000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$3,360,000"
+          }
+        },
+        "contentsValue": {
+          "value": 1130000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$1,130,000"
+          }
+        },
+        "incomeValue": {
+          "value": 370000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$370,000"
+          }
+        }
+      },
+      {
+        "id": "9",
+        "address": {
+          "value": "3301 Peach Tree Pkwy, Macon",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "3301 Peach Tree Pkwy, Macon"
+          }
+        },
+        "state": {
+          "value": "GA",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "GA"
+          }
+        },
+        "construction": {
+          "value": "fire resistive",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "fire resistive"
+          }
+        },
+        "yearBuilt": {
+          "value": 2012,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "2012"
+          }
+        },
+        "areaSqFt": {
+          "value": 36700,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "36,700"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 1420000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$1,420,000"
+          }
+        },
+        "contentsValue": {
+          "value": 600000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$600,000"
+          }
+        },
+        "incomeValue": {
+          "value": 120000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$120,000"
+          }
+        }
+      },
+      {
+        "id": "10",
+        "address": {
+          "value": "250 Loop 337, New Braunfels",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "250 Loop 337, New Braunfels"
+          }
+        },
+        "state": {
+          "value": "TX",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "TX"
+          }
+        },
+        "construction": {
+          "value": "masonry non-combustible",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "masonry non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 1981,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "1981"
+          }
+        },
+        "areaSqFt": {
+          "value": 28000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "28,000"
+          }
+        },
+        "sprinklered": {
+          "value": false,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "No"
+          }
+        },
+        "buildingValue": {
+          "value": 4510000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$4,510,000"
+          }
+        },
+        "contentsValue": {
+          "value": 1600000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$1,600,000"
+          }
+        },
+        "incomeValue": {
+          "value": 540000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p2",
+            "quote": "$540,000"
+          }
+        }
+      },
+      {
+        "id": "11",
+        "address": {
+          "value": "91 Cotton Mill Rd, Gastonia",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "91 Cotton Mill Rd, Gastonia"
+          }
+        },
+        "state": {
+          "value": "NC",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "NC"
+          }
+        },
+        "construction": {
+          "value": "non-combustible",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 1994,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "1994"
+          }
+        },
+        "areaSqFt": {
+          "value": 52600,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "52,600"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 2230000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "$2,230,000"
+          }
+        },
+        "contentsValue": {
+          "value": 1520000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "$1,520,000"
+          }
+        },
+        "incomeValue": {
+          "value": 270000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "$270,000"
+          }
+        }
+      },
+      {
+        "id": "12",
+        "address": {
+          "value": "505 Tidewater Dr, Suffolk",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "505 Tidewater Dr, Suffolk"
+          }
+        },
+        "state": {
+          "value": "VA",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "VA"
+          }
+        },
+        "construction": {
+          "value": "masonry non-combustible",
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "masonry non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 1978,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "1978"
+          }
+        },
+        "areaSqFt": {
+          "value": 14300,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "14,300"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 2840000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "$2,840,000"
+          }
+        },
+        "contentsValue": {
+          "value": 1820000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "$1,820,000"
+          }
+        },
+        "incomeValue": {
+          "value": 220000,
+          "source": {
+            "file": "schedule.pdf",
+            "ref": "p3",
+            "quote": "$220,000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-12-09",
+        "source": {
+          "file": "claims-history.pdf",
+          "ref": "p1",
+          "quote": "2026-12-09"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2023-07-12",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2023-07-12"
+            }
+          },
+          "amount": {
+            "value": 41600,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$41,600"
+            }
+          }
+        },
+        {
+          "date": {
+            "value": "2025-03-30",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2025-03-30"
+            }
+          },
+          "amount": {
+            "value": 88250,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$88,250"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "Prairie Gate Distribution attached, twelve buildings in all.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Prairie Gate Distribution attached, twelve buildings in all."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}

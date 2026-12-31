@@ -7,9 +7,13 @@ import type { ModelClient } from "../lib/gemini.ts";
 import { personById } from "../lib/people.ts";
 import { processSubmission } from "../lib/pipeline.ts";
 import type { Extraction } from "../lib/reader.ts";
-import { getSubmission, UserError, type Submission } from "../lib/store.ts";
+import { getSubmission, listSubmissions, UserError, type Submission } from "../lib/store.ts";
 import * as work from "../lib/workflow.ts";
+import { readFile } from "node:fs/promises";
 import { readDocument } from "../lib/documents.ts";
+import { fieldChecks, performance } from "../lib/insights.ts";
+import { checkSources } from "../lib/reader.ts";
+import { draftReminder, reminderDue } from "../lib/reminders.ts";
 
 process.env.TEST_DB = "memory";
 const db = await getDb();
@@ -46,6 +50,7 @@ const get = async (ref: string) => (await getSubmission(db, WS, ref))!;
 const options = (id: string, change?: (x: Extraction) => void) => ({ client: fakeReader(id, change), allowLive: true, fresh: true });
 async function read(ref: string, id = ref, change?: (x: Extraction) => void): Promise<Submission> {
   await db.query("delete from model_cooldowns");
+  await db.query("delete from model_calls"); // These tests are not about the limits, which quota.test.ts covers.
   assert.equal(await processSubmission(db, await get(ref), options(id, change)), "done");
   return get(ref);
 }
@@ -140,9 +145,56 @@ test("the database refuses to change or delete audit entries", async () => {
   await assert.rejects(db.query("delete from events"), /cannot be changed/);
 });
 
-test("reads a value in thousands only with a person's confirmation", async () => {
-  const doc = await readDocument({ name: "schedule.xlsx", bytes: new Uint8Array(await (await import("node:fs/promises")).readFile("samples/files/TF-1012/schedule.xlsx")) });
-  const { isVerified } = await import("../lib/reader.ts");
-  assert.equal(isVerified({ value: "thousands", source: { file: "schedule.xlsx", ref: "SOV!A1", quote: "all dollar amounts in $000s" } }, [doc]), false);
-  assert.equal(isVerified({ value: 3100, source: { file: "schedule.xlsx", ref: "SOV!H4", quote: "3100" } }, [doc]), true);
+test("a schedule in thousands always needs a person, even when the quote matches exactly", async () => {
+  const doc = await readDocument({ name: "schedule.xlsx", bytes: new Uint8Array(await readFile("samples/files/TF-1012/schedule.xlsx")) });
+  const cell = (value: unknown, ref: string, quote: string) => ({ value, source: { file: "schedule.xlsx", ref, quote } });
+  const found = checkSources({ scheduleUnit: cell("$000s", "SOV!A1", "$000s"), statedTiv: cell(3100, "SOV!H4", "3100") } as unknown as Extraction, [doc]);
+  assert.deepEqual(found.map((x) => [x.path, x.verified]), [["scheduleUnit", false], ["statedTiv", true]]);
+});
+
+test("a broker's reply shows what changed, and points out changes nobody asked for", async () => {
+  const ref = await load("TF-1003");
+  const s = await read(ref, "TF-1003");
+  await work.sendRequest(db, maya, s, "Building details", "Please send the missing building details.");
+  await work.receiveReply(db, await get(ref), null);
+  const after = await read(ref, "TF-1003", (x) => (x.locations[0].areaSqFt!.value += 1000));
+  const { items, results } = after.data.changes!;
+  assert.ok(items.some((x) => x.asked && x.before === "Missing"));
+  assert.deepEqual(items.filter((x) => !x.asked).map((x) => x.label), ["Location 1 square feet"]);
+  assert.equal(results.find((x) => x.label === "Recommendation")!.before, "Wait for the broker");
+  assert.equal(after.data.beforeReply, undefined);
+  assert.match((await readEvents(db, WS, after.id)).events.map((e) => e.summary).join(), /including some we did not ask about/);
+});
+
+test("a reminder needs an assistant, is recorded, and only goes to a broker we are waiting for", async () => {
+  const ref = await load("TF-1002");
+  const s = await read(ref, "TF-1002");
+  await refused(work.sendReminder(db, maya, s, "Reminder", "Please reply"), /not waiting/);
+  await work.sendRequest(db, maya, await get(ref), "Claims history", "Please send the claims history.");
+  await refused(work.sendReminder(db, hannah, await get(ref), "Reminder", "Please reply"), /assistant/);
+  const draft = draftReminder((await get(ref)).data);
+  assert.match(draft.body, /Claims history is missing/);
+  await work.sendReminder(db, maya, await get(ref), draft.subject, draft.body);
+  const { events } = await readEvents(db, WS, s.id);
+  assert.equal(events.at(-1)!.type, "reminder-sent");
+  assert.equal((events.at(-1)!.detail as { early: boolean }).early, true);
+});
+
+test("reminders fall due after two working days, not counting weekends", () => {
+  const sent = (at: string) => ({ requestSent: { by: "", at, subject: "", body: "" } });
+  const friday = sent("2027-01-08T15:00:00Z");
+  assert.deepEqual(reminderDue(friday, new Date("2027-01-11T15:00:00Z")), { on: "2027-01-12", due: false });
+  assert.equal(reminderDue(friday, new Date("2027-01-12T15:00:00Z")).due, true);
+  // 1 am in London is still the evening before in New York.
+  assert.equal(reminderDue(sent("2027-01-06T01:00:00Z"), new Date("2027-01-07T15:00:00Z")).due, true);
+});
+
+test("performance counts and corrections come from the visitor's own records", async () => {
+  const p = performance(await listSubmissions(db, WS));
+  assert.equal(p.held.reduce((n, h) => n + h.refs.length, 0) + (await listSubmissions(db, WS)).filter((s) => ["quoted", "declined"].includes(s.status)).length, p.total);
+  assert.ok(p.answered > 0 && p.medianMs !== null && p.sameDay <= p.answered);
+  const year = (await fieldChecks(db, WS)).find((f) => f.field === "Year built")!;
+  assert.equal(year.corrected, 1);
+  assert.equal(year.latest.text, "1912 changed to 2012");
+  assert.deepEqual(await fieldChecks(db, "someone-else"), []);
 });

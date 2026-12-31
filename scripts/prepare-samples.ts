@@ -2,9 +2,11 @@
 // so visitors see them instantly and they never use the daily limit. Finished ones are skipped.
 import { existsSync } from "node:fs";
 import { readdir, readFile, writeFile } from "node:fs/promises";
+import { sha256 } from "../lib/audit.ts";
 import { readDocument } from "../lib/documents.ts";
 import { geminiClient } from "../lib/gemini.ts";
 import { readKey, writeKey } from "../lib/pipeline.ts";
+import { OCR_VERSION, type ScannedPage } from "../lib/ocr.ts";
 import { memoryGate } from "../lib/quota.ts";
 import { checkSources, READER_VERSION, readSubmission, toFacts, type Extraction } from "../lib/reader.ts";
 import { assess } from "../lib/rules.ts";
@@ -17,14 +19,24 @@ const old: Record<string, { value: unknown; model: string; at: string }> = exist
 const kept: typeof old = {};
 // Saved after every sample, so stopping early loses nothing. Results from older agent versions are dropped.
 const saveAll = () => {
-  const current = Object.entries({ ...old, ...kept }).filter(([key]) => key.startsWith(`${READER_VERSION}:`) || key.startsWith(`${WRITER_VERSION}:`));
+  const current = Object.entries({ ...old, ...kept }).filter(([key]) => key.startsWith(`${READER_VERSION}:`) || key.startsWith(`${WRITER_VERSION}:`) || key.startsWith(`${OCR_VERSION}:`));
   return writeFile(FILE, JSON.stringify(Object.fromEntries(current), null, 1));
+};
+// Readings already made by the evaluation are used here too, so each file is only sent to the AI once.
+const tested = new Map(await Promise.all((await readdir("results")).filter((n) => n.endsWith(".json")).map(async (n) => {
+  const r = JSON.parse(await readFile(`results/${n}`, "utf8"));
+  return [r.key as string, { value: r.extraction, model: r.model, at: new Date().toISOString() }] as const;
+})));
+const keepScan = async (bytes: Uint8Array, read: () => Promise<ScannedPage[]>) => {
+  const key = `${OCR_VERSION}:${sha256(bytes)}`;
+  kept[key] ??= old[key] ?? { value: await read(), model: "tesseract", at: new Date().toISOString() };
+  return kept[key].value as ScannedPage[];
 };
 const client = geminiClient();
 const gate = memoryGate();
 const load = async (dir: string) => new Map(await Promise.all((await readdir(dir)).map(async (name) => [name, new Uint8Array(await readFile(`${dir}/${name}`))] as const)));
 
-const jobs = (await Promise.all(samples.filter((s) => !s.messy).map(async (s) => {
+const jobs = (await Promise.all(samples.filter((s) => s.extra !== "live").map(async (s) => {
   const files = await load(`samples/files/${s.id}`);
   const first = { s, label: s.id, files };
   return s.reply ? [first, { s, label: `${s.id} after reply`, files: new Map([...files, ...(await load(`samples/replies/${s.id}`))]) }] : [first];
@@ -32,10 +44,10 @@ const jobs = (await Promise.all(samples.filter((s) => !s.messy).map(async (s) =>
 
 await pool(jobs, 3, async ({ s, label, files }) => {
   try {
-    const documents = await Promise.all([...files].map(([name, bytes]) => readDocument({ name, bytes })));
+    const documents = await Promise.all([...files].map(([name, bytes]) => readDocument({ name, bytes }, keepScan)));
     documents.sort((a, b) => (a.name < b.name ? -1 : 1));
     const rk = readKey(documents);
-    kept[rk] = old[rk] ?? (await readSubmission(client, documents, { gate, budgetMs: 55_000 }).then((r) => ({ value: r.value, model: r.model, at: new Date().toISOString() })));
+    kept[rk] = old[rk] ?? tested.get(rk) ?? (await readSubmission(client, documents, { gate, budgetMs: 55_000 }).then((r) => ({ value: r.value, model: r.model, at: new Date().toISOString() })));
     const x = kept[rk].value as Extraction;
     const checks = checkSources(x, documents);
     const facts = toFacts(x, s.facts.receivedDate);

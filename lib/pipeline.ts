@@ -1,30 +1,25 @@
 // Moves a submission from "files received" to "ready for a person to check".
-import { existsSync, readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { addEvent, sha256 } from "./audit.ts";
+import { whatChanged } from "./changed.ts";
 import type { Db } from "./db.ts";
 import { databaseGate } from "./dbgate.ts";
 import type { SourceDocument } from "./documents.ts";
 import { BusyError, geminiClient, type ModelClient } from "./gemini.ts";
 import { checkSources, isVerified, READER_VERSION, readSubmission, toFacts, type Extraction } from "./reader.ts";
+import { prepared, type Saved } from "./prepared.ts";
 import { assess, type Facts } from "./rules.ts";
 import { listSubmissions, loadDocuments, save, type AiRun, type Submission } from "./store.ts";
 import { buildEvidence, checkBrief, templateBrief, writeBrief, WRITER_VERSION, type Brief } from "./writer.ts";
 
 export type PipelineOptions = { client?: ModelClient; allowLive: boolean; fresh?: boolean };
-type Saved<T> = { value: T; model: string; at: string };
-
-/** Results prepared in advance for the sample files, so they never use the daily limit. */
-let prepared: Record<string, Saved<unknown>> | undefined;
-const preparedResults = () => (prepared ??= existsSync("samples/prepared.json") ? JSON.parse(readFileSync("samples/prepared.json", "utf8")) : {});
-
 export const readKey = (documents: SourceDocument[]) =>
   `${READER_VERSION}:${sha256(documents.map((d) => `${d.name}=${sha256(d.bytes)}`).sort().join("\n"))}`;
 export const writeKey = (evidence: unknown) => `${WRITER_VERSION}:${sha256(JSON.stringify(evidence))}`;
 
 async function recall<T>(db: Db, key: string): Promise<Saved<T> | null> {
-  const ready = preparedResults()[key];
-  if (ready) return ready as Saved<T>;
+  const ready = prepared<T>(key);
+  if (ready) return ready;
   const [row] = await db.query<{ value: string }>("select value from ai_cache where key = $1", [key]);
   return row ? JSON.parse(row.value) : null;
 }
@@ -94,7 +89,7 @@ export async function refreshBrief(db: Db, s: Submission, { client, allowLive, f
 export async function processSubmission(db: Db, s: Submission, given: PipelineOptions): Promise<"done" | "waiting" | "failed" | "not-allowed"> {
   if (s.status !== "queued") return "done";
   const options = { ...given, fresh: given.fresh || s.data.readFresh };
-  const [lease] = await db.query("update submissions set lease_until = now() + interval '100 seconds' where id = $1 and status = 'queued' and (lease_until is null or lease_until < now()) and (retry_at is null or retry_at <= now()) returning id", [s.id]);
+  const [lease] = await db.query("update submissions set lease_until = now() + interval '170 seconds' where id = $1 and status = 'queued' and (lease_until is null or lease_until < now()) and (retry_at is null or retry_at <= now()) returning id", [s.id]);
   if (!lease) return "waiting";
   const release = () => db.query("update submissions set lease_until = null where id = $1", [s.id]);
   try {
@@ -109,6 +104,7 @@ export async function processSubmission(db: Db, s: Submission, given: PipelineOp
       saved = { value: result.value, model: result.model, at: new Date().toISOString() };
       await remember(db, key, saved);
     }
+    const replied = Boolean(s.data.beforeReply);
     s.data.extraction = saved.value;
     s.data.checks = checkSources(saved.value, documents).map(({ path, verified }) => ({ path, verified }));
     // Keep a person's earlier check only where the agent read the same value again.
@@ -118,6 +114,10 @@ export async function processSubmission(db: Db, s: Submission, given: PipelineOp
     delete s.data.readFresh;
     s.data.readRun = run(READER_VERSION, saved, Boolean(old));
     await reassess(db, s);
+    if (s.data.beforeReply) {
+      s.data.changes = whatChanged(s.data.beforeReply, { facts: s.data.facts!, assessment: s.data.assessment! });
+      delete s.data.beforeReply;
+    }
     await refreshBrief(db, s, options, 30_000);
     s.status = "review";
     s.retryAt = null;
@@ -129,6 +129,7 @@ export async function processSubmission(db: Db, s: Submission, given: PipelineOp
         summary: `Read ${documents.length} files and found ${s.data.checks!.length} values${unverified ? `, ${unverified} without a matching source` : ", all matched to their source"}`,
         detail: { run: s.data.readRun, files: documents.map((d) => ({ name: d.name, sha256: sha256(d.bytes) })) },
       });
+      if (replied) await addEvent(t, s.workspace, s.id, { actor: "Rules", role: "system", type: "reply-compared", summary: `The reply changed ${s.data.changes!.items.length} value${s.data.changes!.items.length === 1 ? "" : "s"}${s.data.changes!.items.some((x) => !x.asked) ? ", including some we did not ask about" : ""}`, detail: s.data.changes });
       const a = s.data.assessment!;
       await addEvent(t, s.workspace, s.id, { actor: "Rules", role: "system", type: "checked", summary: `Checked against guide ${a.guideVersion}: ${a.missing.length} missing, ${a.conflicts.length} conflicting, ${a.exceptions.length} guide exceptions`, detail: a });
     });

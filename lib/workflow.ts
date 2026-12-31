@@ -3,12 +3,13 @@ import { readdir, readFile } from "node:fs/promises";
 import { samples } from "../samples/submissions.ts";
 import { addEvent, sha256 } from "./audit.ts";
 import type { Db } from "./db.ts";
-import type { InputFile } from "./documents.ts";
+import { isScanned, type InputFile } from "./documents.ts";
 import { guide } from "./guide.ts";
 import { deciderRank, people, type Person } from "./people.ts";
 import { at, applyHuman, findInDocuments, processSubmission, reassess, refreshBrief, type PipelineOptions } from "./pipeline.ts";
 import { createRecord } from "./policy-system.ts";
 import type { Cited } from "./reader.ts";
+import { reminderDue } from "./reminders.ts";
 import { canQuote } from "./rules.ts";
 import { addFile, getSubmission, insertSubmission, listFiles, listSubmissions, loadDocuments, save, UserError, type Decision, type Submission, type SubmissionData } from "./store.ts";
 
@@ -31,11 +32,11 @@ async function receive(db: Db, workspace: string, ref: string, date: string, dat
   await addEvent(db, workspace, id, { actor: data.broker.contact || "Broker", role: data.broker.firm || "Broker", type: "received", summary: `Submission received with ${files.length} files`, detail: files.map((f) => ({ name: f.name, sha256: sha256(f.bytes) })) });
 }
 
-/** Gives a new visitor their own copy of the ten samples. */
+/** Gives a new visitor their own copy of the samples. */
 export async function seedWorkspace(db: Db, workspace: string) {
   const existing = await listSubmissions(db, workspace);
   if (existing.length) return;
-  for (const s of samples.filter((x) => !x.messy)) {
+  for (const s of samples.filter((x) => !x.extra)) {
     try {
       await receive(db, workspace, s.id, s.facts.receivedDate, sampleData(s), await readFolder(`samples/files/${s.id}`));
     } catch (error) {
@@ -52,8 +53,8 @@ async function nextRef(db: Db, workspace: string) {
 }
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 
-export async function addMessySample(db: Db, workspace: string, sampleId: string) {
-  const s = samples.find((x) => x.id === sampleId && x.messy);
+export async function addExtraSample(db: Db, workspace: string, sampleId: string) {
+  const s = samples.find((x) => x.id === sampleId && x.extra);
   need(s, "That sample does not exist.");
   const ref = await nextRef(db, workspace);
   await receive(db, workspace, ref, s.facts.receivedDate, sampleData(s), await readFolder(`samples/files/${s.id}`));
@@ -65,7 +66,7 @@ function checkFiles(files: InputFile[]) {
   need(files.length > 0, "Choose at least one file.");
   need(files.length <= 8, "Send up to eight files at a time.");
   need(files.reduce((sum, f) => sum + f.bytes.length, 0) <= MAX_BYTES, "The files are too large. Keep the total under 4 MB.");
-  need(files.every((f) => /\.(pdf|xlsx|txt)$/i.test(f.name)), "Only PDF, XLSX and TXT files can be read.");
+  need(files.every((f) => /\.(pdf|xlsx|txt|jpe?g|png)$/i.test(f.name)), "Only PDF, XLSX, TXT, JPG and PNG files can be read.");
   need(new Set(files.map((f) => f.name)).size === files.length, "Two files have the same name.");
 }
 
@@ -101,7 +102,14 @@ export async function correctValue(db: Db, p: Person, s: Submission, path: strin
   need(typeof value !== "number" || (Number.isFinite(value) && value >= 0), "Type a number.");
   need(!/(startDate|asOf|\.date)$/.test(path) || (/^\d{4}-\d{2}-\d{2}$/.test(String(value)) && !Number.isNaN(Date.parse(String(value)))), "Type the date as YYYY-MM-DD.");
   const from = at(s.data.extraction, path) as Cited | null;
-  const source = findInDocuments(value, await loadDocuments(db, s.id), from?.source?.file);
+  const documents = await loadDocuments(db, s.id);
+  let source = findInDocuments(value, documents, from?.source?.file);
+  if (!source) {
+    // Our text recognition can misread a scan too, so there a person's own reading counts, if they say where it is.
+    const scan = documents.find((d) => d.name === from?.source?.file && isScanned(d)) ?? documents.find(isScanned);
+    need(!scan || note.trim().length >= 10, "That value was not recognised in any file. If you can see it on a scanned page, say where in the note.");
+    if (scan) source = { file: scan.name, ref: scan.name === from?.source?.file ? from.source.ref : "p1", quote: "" };
+  }
   need(source, "That value is not in any of the documents. Only the broker can supply it, so ask for it in the request.");
   s.data.human[path] = { kind: "corrected", by: p.name, at: now(), note: note.trim(), from, to: { value, source } };
   await reassess(db, s);
@@ -155,6 +163,18 @@ export async function sendRequest(db: Db, p: Person, s: Submission, subject: str
   await addEvent(db, s.workspace, s.id, event(p, "request-sent", `Approved and sent a request to ${s.data.broker.contact || "the broker"}`, { ...s.data.requestSent, changedFromDraft: body.trim() !== s.data.brief?.brokerEmail?.body.trim() }));
 }
 
+/** Reminders use our own wording, so they cost no AI and cannot add anything new. */
+export async function sendReminder(db: Db, p: Person, s: Submission, subject: string, body: string) {
+  isAssistant(p);
+  need(s.status === "waiting", "This submission is not waiting for the broker.");
+  need(subject.trim() && body.trim(), "Write a subject and a message.");
+  const early = !reminderDue(s.data).due;
+  const sent = { by: p.name, at: now(), subject: subject.trim(), body: body.trim() };
+  s.data.reminders = [...(s.data.reminders ?? []), sent];
+  await save(db, s);
+  await addEvent(db, s.workspace, s.id, event(p, "reminder-sent", `Approved and sent reminder ${s.data.reminders.length} to ${s.data.broker.contact || "the broker"}`, { ...sent, early }));
+}
+
 export const hasSampleReply = (s: Submission) => Boolean(samples.find((x) => x.id === s.data.sampleId)?.reply);
 
 export async function receiveReply(db: Db, s: Submission, files: InputFile[] | null, replacesId?: string) {
@@ -167,6 +187,8 @@ export async function receiveReply(db: Db, s: Submission, files: InputFile[] | n
   for (const f of files) await addFile(db, s.id, f, files.length === 1 ? replacesId : undefined);
   s.status = "queued";
   s.retryAt = null;
+  s.data.beforeReply = { facts: s.data.facts!, assessment: s.data.assessment! };
+  delete s.data.reminders;
   await save(db, s);
   await addEvent(db, s.workspace, s.id, { actor: s.data.broker.contact || "Broker", role: s.data.broker.firm || "Broker", type: "reply", summary: `Broker replied with ${files.map((f) => f.name).join(", ")}`, detail: files.map((f) => ({ name: f.name, sha256: sha256(f.bytes) })) });
 }
@@ -257,7 +279,7 @@ export async function decide(db: Db, p: Person, s: Submission, input: { action: 
       seen: {
         files: files.filter((f) => f.active).map((f) => ({ name: f.name, sha256: f.sha })),
         values: applyHuman(s.data.extraction!, s.data.human), humanChecks: s.data.human, facts: s.data.facts, assessment: a, brief: s.data.brief, briefWarnings: s.data.briefProblems,
-        guide, readRun: s.data.readRun, writeRun: s.data.writeRun, policyRecord: s.data.policyRecord,
+        guide, readRun: s.data.readRun, writeRun: s.data.writeRun, policyRecord: s.data.policyRecord, changes: s.data.changes,
       },
     }));
   });

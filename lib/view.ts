@@ -1,11 +1,12 @@
 // Shapes a submission for the screen. Safe to import from client components.
+import type { Word } from "./ocr";
 import type { Extraction } from "./reader";
 import type { Facts } from "./rules";
 import type { Submission } from "./store";
 
 export type Source = { file: string; ref: string; quote: string };
 export type Field = { path: string; label: string; display: string; raw: string; source: Source | null; state: "matched" | "check" | "missing" | "corrected" | "confirmed"; by?: string; note?: string; original?: string };
-export type DocView = { fileId: string; name: string; kind: "pdf" | "sheet" | "email"; passages: { ref: string; text: string }[] };
+export type DocView = { fileId: string; name: string; kind: "pdf" | "sheet" | "email" | "image"; passages: { ref: string; text: string; words?: Word[] }[] };
 
 export const usd = (n: number | null | undefined) => (n === null || n === undefined ? "Missing" : `$${n.toLocaleString("en-US")}`);
 export const day = (d: string) => new Date(`${d.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });

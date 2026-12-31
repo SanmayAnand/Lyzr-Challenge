@@ -4,13 +4,14 @@ import { notFound } from "next/navigation";
 import { ActionForm, DecisionForm } from "@/components/forms";
 import { Processing } from "@/components/processing";
 import { Review, Value } from "@/components/review";
-import { confirmTiv, decide, duplicateChecked as saveDuplicateCheck, readAgain, sampleReply, sendRequest, sendToUnderwriter, uploadReply } from "@/lib/actions";
+import { confirmTiv, decide, duplicateChecked as saveDuplicateCheck, readAgain, sampleReply, sendReminder, sendRequest, sendToUnderwriter, uploadReply } from "@/lib/actions";
 import { roleNames } from "@/lib/guide";
+import { draftReminder, reminderDue } from "@/lib/reminders";
 import { deciderRank, people, personById, type Person } from "@/lib/people";
 import { canQuote } from "@/lib/rules";
 import { getSession, getSubmissions } from "@/lib/session";
 import { listFiles, loadDocuments, statusNames, type Submission } from "@/lib/store";
-import { buildFields, moment, usd, type DocView } from "@/lib/view";
+import { buildFields, day, moment, usd, type DocView, type Field } from "@/lib/view";
 import { blockers, goesAgainst, hasSampleReply, reasons } from "@/lib/workflow";
 
 type Props = { params: Promise<{ ref: string }> };
@@ -27,7 +28,7 @@ export default async function SubmissionPage({ params }: Props) {
   if (!s) notFound();
   const d = s.data;
   const head = (
-    <div className="page-head">
+    <div className="page-head" data-status={s.status} data-changed={d.changes ? "yes" : undefined}>
       <div>
         <h1>{d.facts?.businessName ?? d.title}</h1>
         <p className="lead">{s.ref}{d.broker.firm && `, from ${d.broker.contact} at ${d.broker.firm}`}. <Link href={`/s/${s.ref}/record`}>See the audit record</Link></p>
@@ -42,7 +43,7 @@ export default async function SubmissionPage({ params }: Props) {
 
   const a = d.assessment;
   const f = buildFields(s);
-  const docs: DocView[] = (await loadDocuments(db, s.id)).map(({ fileId, name, kind, passages }) => ({ fileId, name, kind, passages: kind === "pdf" ? [] : passages }));
+  const docs: DocView[] = (await loadDocuments(db, s.id)).map(({ fileId, name, kind, passages }) => ({ fileId, name, kind, passages: kind === "pdf" ? passages.filter((p) => p.words) : passages }));
   const all = [f.tiv, ...(f.unit ? [f.unit] : []), ...f.business, ...f.locations.flatMap((l) => [l.address, l.state, ...l.details.map((x) => x.field), ...l.values]), ...(f.claims ? [f.claims.asOf, ...f.claims.losses.flatMap((x) => [x.date, x.amount])] : []), ...f.comments.map((c) => c.field)];
   const checking = person.job === "assistant" && s.status === "review";
   const byEvidence = new Map(d.evidence!.map((e) => [e.id, e.text]));
@@ -62,6 +63,8 @@ export default async function SubmissionPage({ params }: Props) {
           {d.tivConfirmed ? <p className="ok">Checked by {d.tivConfirmed.by}, {moment(d.tivConfirmed.at)}</p>
             : checking && a.tiv !== null && <ActionForm action={confirmTiv} hidden={{ ref }} button="I have checked this value" />}
         </section>
+
+        {d.changes && s.status !== "waiting" && <WhatChanged s={s} fields={all} />}
 
         <Findings s={s} checking={checking} />
 
@@ -122,6 +125,51 @@ function Steps({ s }: { s: Submission }) {
   return <ol className="steps" aria-label="Progress">{names.map((n, i) => <li key={n} className={i < now ? "past" : i === now ? "now" : ""} aria-current={i === now ? "step" : undefined}>{n}</li>)}</ol>;
 }
 
+/** Old and new values after a broker's reply, so nobody has to compare two files by eye. */
+function WhatChanged({ s, fields }: { s: Submission; fields: Field[] }) {
+  const { items, results } = s.data.changes!;
+  const extra = items.filter((x) => !x.asked).length;
+  return (
+    <section className="panel changed" id="changes">
+      <h2>What the broker&apos;s reply changed</h2>
+      {items.length === 0 ? <p className="bad">Nothing. The values are the same as before.</p> : (
+        <ul className="diff">
+          {[...items].sort((a, b) => Number(a.asked) - Number(b.asked)).map((x, i) => {
+            const field = fields.find((f) => f.path === x.path);
+            return (
+              <li key={i} className={x.asked ? "" : "unasked"}>
+                <span className="diff-label">{x.label}{!x.asked && <small>We did not ask about this</small>}</span>
+                <span className="diff-values"><del>{x.before}</del><span aria-hidden>→</span><span className="sr">changed to</span>{field?.source ? <Value field={x.label === "Claims history" ? { ...field, display: x.after } : field} /> : <ins>{x.after}</ins>}</span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {extra > 0 && <p className="warn-box">The broker changed {extra} value{extra > 1 ? "s" : ""} we did not ask about. Check {extra > 1 ? "them" : "it"} before going on.</p>}
+      {results.length > 0 && <dl className="pair">{results.map((x) => <div key={x.label}><dt>{x.label}</dt><dd>{x.before} → <strong>{x.after}</strong></dd></div>)}</dl>}
+    </section>
+  );
+}
+
+function Reminder({ s }: { s: Submission }) {
+  const d = s.data;
+  const { on, due } = reminderDue(d);
+  const draft = draftReminder(d);
+  const form = (
+    <ActionForm key={d.reminders?.length ?? 0} action={sendReminder} hidden={{ ref: s.ref }} button="Approve and send reminder" busy="Sending…" kind={due ? "primary" : "plain"}>
+      <label>Subject<input name="subject" defaultValue={draft.subject} required /></label>
+      <label>Message<textarea name="body" rows={11} defaultValue={draft.body} required /></label>
+    </ActionForm>
+  );
+  return (
+    <div className="reminder">
+      {d.reminders?.map((r, i) => <p key={r.at} className="ok">Reminder {i + 1} sent by {r.by}, {moment(r.at)}</p>)}
+      {due ? <><h3>Reminder due</h3><p>{d.broker.contact || "The broker"} has not replied for two working days.</p>{form}</>
+        : <details><summary>Send a reminder early</summary><p className="hint">The next one is due {day(on)}, after two working days without a reply.</p>{form}</details>}
+    </div>
+  );
+}
+
 function Findings({ s, checking }: { s: Submission; checking: boolean }) {
   const { assessment: a, duplicates, duplicateChecked } = s.data;
   const where = (id?: string) => (id ? ` (location ${id})` : "");
@@ -176,10 +224,11 @@ function NextStep({ s, person, files }: { s: Submission; person: Person; files: 
         <h2>Waiting for the broker</h2>
         <p>{d.requestSent!.by} sent this request, {moment(d.requestSent!.at)}.</p>
         <blockquote><strong>{d.requestSent!.subject}</strong>{"\n\n"}{d.requestSent!.body}</blockquote>
+        <Reminder s={s} />
         {hasSampleReply(s) && <ActionForm action={sampleReply} hidden={{ ref: s.ref }} button="Receive the broker's sample reply" busy="Receiving…" />}
         <details><summary>Add a reply yourself</summary>
           <ActionForm action={uploadReply} hidden={{ ref: s.ref }} button="Add files" busy="Adding…" kind="plain">
-            <label>Files (PDF, XLSX or TXT)<input type="file" name="files" multiple accept=".pdf,.xlsx,.txt" required /></label>
+            <label>Files (PDF, XLSX, TXT, JPG or PNG)<input type="file" name="files" multiple accept=".pdf,.xlsx,.txt,.jpg,.jpeg,.png" required /></label>
             <label>If it is one file, it replaces<select name="replaces"><option value="">Nothing, it is new</option>{files.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></label>
             <p className="hint">Use made-up information only.</p>
           </ActionForm>

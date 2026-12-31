@@ -51,6 +51,7 @@ export const confirm = async (_: Result, f: FormData) => act(f, ({ db, person, s
 export const confirmTiv = async (_: Result, f: FormData) => act(f, ({ db, person, s }) => work.confirmTiv(db, person, s), "Confirmed");
 export const duplicateChecked = async (_: Result, f: FormData) => act(f, ({ db, person, s }) => work.checkDuplicates(db, person, s, text(f, "note")), "Saved");
 export const sendRequest = async (_: Result, f: FormData) => act(f, ({ db, person, s }) => work.sendRequest(db, person, s, text(f, "subject"), text(f, "body")), "Sent");
+export const sendReminder = async (_: Result, f: FormData) => act(f, ({ db, person, s }) => work.sendReminder(db, person, s, text(f, "subject"), text(f, "body")), "Reminder sent");
 export const sampleReply = async (_: Result, f: FormData) => act(f, ({ db, s }) => work.receiveReply(db, s, null), "Reply received");
 export const uploadReply = async (_: Result, f: FormData) => act(f, async ({ db, s }) => work.receiveReply(db, s, await files(f), text(f, "replaces")), "Reply received");
 export const readAgain = async (_: Result, f: FormData) => act(f, ({ db, person, s }) => work.readAgain(db, person, s), "In line to be read");
@@ -72,7 +73,7 @@ async function create(run: (x: Session) => Promise<string>): Promise<Result> {
 }
 export const upload = async (_: Result, f: FormData) =>
   create(async ({ db, workspace }) => work.uploadSubmission(db, workspace, await files(f), { firm: text(f, "firm").slice(0, 100), contact: text(f, "contact").slice(0, 100), email: "" }));
-export const tryMessy = async (_: Result, f: FormData) => create(({ db, workspace }) => work.addMessySample(db, workspace, text(f, "sample")));
+export const addExtra = async (_: Result, f: FormData) => create(({ db, workspace }) => work.addExtraSample(db, workspace, text(f, "sample")));
 
 export async function approveChange(_: Result, f: FormData): Promise<Result> {
   const { db, workspace, person } = await getSession();

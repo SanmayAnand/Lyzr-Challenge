@@ -1,0 +1,182 @@
+{
+  "readerVersion": "reader-5",
+  "key": "reader-5:18e63e1920b5ba8b91c6a22d3f45eb65ee96f041d78e0c9765805a0dc5df32f3",
+  "model": "gemini-3.5-flash-lite",
+  "total": 19,
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Prospect Street Hardware LLC",
+      "source": {
+        "file": "IMG_2291.jpg",
+        "ref": "p1",
+        "quote": "Prospect Street Hardware LLC"
+      }
+    },
+    "taxId": {
+      "value": "00-9364187",
+      "source": {
+        "file": "IMG_2291.jpg",
+        "ref": "p1",
+        "quote": "00-9364187"
+      }
+    },
+    "industry": {
+      "value": "retail",
+      "source": {
+        "file": "IMG_2291.jpg",
+        "ref": "p1",
+        "quote": "retail"
+      }
+    },
+    "industryClass": "retail",
+    "startDate": {
+      "value": "2027-03-08",
+      "source": {
+        "file": "IMG_2291.jpg",
+        "ref": "p1",
+        "quote": "2027-03-08"
+      }
+    },
+    "statedTiv": {
+      "value": 3785000,
+      "source": {
+        "file": "IMG_2291.jpg",
+        "ref": "p1",
+        "quote": "$3,785,000"
+      }
+    },
+    "scheduleUnit": null,
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "940 Prospect St, Paterson",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B5",
+            "quote": "940 Prospect St, Paterson"
+          }
+        },
+        "state": {
+          "value": "NJ",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C5",
+            "quote": "NJ"
+          }
+        },
+        "construction": {
+          "value": "joisted masonry",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D5",
+            "quote": "joisted masonry"
+          }
+        },
+        "yearBuilt": {
+          "value": 1979,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E5",
+            "quote": "1979"
+          }
+        },
+        "areaSqFt": {
+          "value": 12600,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F5",
+            "quote": "12600"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G5",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 1860000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H5",
+            "quote": "1860000"
+          }
+        },
+        "contentsValue": {
+          "value": 1545000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I5",
+            "quote": "1545000"
+          }
+        },
+        "incomeValue": {
+          "value": 380000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J5",
+            "quote": "380000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-12-14",
+        "source": {
+          "file": "IMG_2292.jpg",
+          "ref": "p1",
+          "quote": "2026-12-14"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2024-01-23",
+            "source": {
+              "file": "IMG_2292.jpg",
+              "ref": "p1",
+              "quote": "2024-01-23"
+            }
+          },
+          "amount": {
+            "value": 13890,
+            "source": {
+              "file": "IMG_2292.jpg",
+              "ref": "p1",
+              "quote": "$13,890"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "Prospect Street Hardware attached.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Prospect Street Hardware attached."
+        }
+      },
+      {
+        "value": "The owner sent photos of the paper forms from the store.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "The owner sent photos of the paper forms from the store."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": [
+    "industry",
+    "startDate",
+    "statedTiv"
+  ]
+}

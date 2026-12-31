@@ -3,6 +3,9 @@ import { randomUUID } from "node:crypto";
 import { sha256 } from "./audit.ts";
 import type { Db } from "./db.ts";
 import { readDocument, type InputFile, type SourceDocument } from "./documents.ts";
+import type { Changes } from "./changed.ts";
+import { OCR_VERSION, type ScannedPage } from "./ocr.ts";
+import { prepared } from "./prepared.ts";
 import type { Extraction } from "./reader.ts";
 import type { Assessment, Facts } from "./rules.ts";
 import type { Brief, Evidence } from "./writer.ts";
@@ -21,6 +24,7 @@ export type Decision = {
   action: "quote" | "decline" | "refer"; reason: string; note: string; override: string | null;
   by: string; role: string; at: string; referredTo: string | null;
 };
+export type Message = { by: string; at: string; subject: string; body: string };
 export type SubmissionData = {
   title: string;
   broker: { firm: string; contact: string; email: string };
@@ -41,7 +45,11 @@ export type SubmissionData = {
   duplicates: { ref: string; name: string; why: string }[];
   duplicateChecked?: { by: string; at: string; note: string };
   tivConfirmed?: { by: string; at: string; value: number };
-  requestSent?: { by: string; at: string; subject: string; body: string };
+  requestSent?: Message;
+  reminders?: Message[];
+  /** What we knew when the broker replied, kept until the reply has been read. */
+  beforeReply?: { facts: Facts; assessment: Assessment };
+  changes?: Changes;
   policyRecord?: string;
   assigneeId?: string;
   decisions: Decision[];
@@ -99,9 +107,23 @@ export async function fileBytes(db: Db, workspace: string, fileId: string) {
     "select f.name, b.bytes from submission_files f join blobs b on b.sha = f.sha join submissions s on s.id = f.submission_id where f.id = $1 and s.workspace = $2", [fileId, workspace]);
   return row ? { name: row.name, bytes: new Uint8Array(row.bytes) } : null;
 }
+/** Text recognition takes seconds, so its result is kept with the other saved results. */
+const keepScan = (db: Db) => async (bytes: Uint8Array, read: () => Promise<ScannedPage[]>) => {
+  const key = `${OCR_VERSION}:${sha256(bytes)}`;
+  const ready = prepared<ScannedPage[]>(key);
+  if (ready) return ready.value;
+  const [row] = await db.query<{ value: string }>("select value from ai_cache where key = $1", [key]);
+  if (row) return JSON.parse(row.value) as ScannedPage[];
+  const pages = await read();
+  await db.query("insert into ai_cache (key, value) values ($1, $2) on conflict do nothing", [key, JSON.stringify(pages)]);
+  return pages;
+};
 export async function loadDocuments(db: Db, submissionId: string): Promise<(SourceDocument & { fileId: string })[]> {
   const rows = await db.query<{ id: string; name: string; bytes: Uint8Array }>("select f.id, f.name, b.bytes from submission_files f join blobs b on b.sha = f.sha where f.submission_id = $1 and f.active order by f.name", [submissionId]);
-  return Promise.all(rows.map(async (r) => ({ ...(await readDocument({ name: r.name, bytes: new Uint8Array(r.bytes) })), fileId: r.id })));
+  const out = [];
+  // One at a time, because drawing several scans at once uses a lot of memory.
+  for (const r of rows) out.push({ ...(await readDocument({ name: r.name, bytes: new Uint8Array(r.bytes) }, keepScan(db))), fileId: r.id });
+  return out;
 }
 
 /** A message that is safe and useful to show on screen. */

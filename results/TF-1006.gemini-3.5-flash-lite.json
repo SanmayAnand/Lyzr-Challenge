@@ -1,8 +1,26 @@
 {
-  "readerVersion": "reader-4",
+  "readerVersion": "reader-5",
+  "key": "reader-5:59aa64e4006b95338ed7a23170927bf03f3584bfef8c6441d21ffb48c185e61b",
   "model": "gemini-3.5-flash-lite",
   "total": 41,
-  "skipped": [],
+  "skipped": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "503 gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "reason": "429 Rate limit exceeded for model gemini-3.8-flash (limit: 20 requests per day on Free Tier). Please retry in 5h32m19s or upgrade your tier at https://aistudio.google.com/rate-limit."
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "resting after an error"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "reason": "resting after an error"
+    }
+  ],
   "extraction": {
     "businessName": {
       "value": "Summit Ridge Properties LP",

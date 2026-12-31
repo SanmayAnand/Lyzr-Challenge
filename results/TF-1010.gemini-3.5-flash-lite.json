@@ -1,8 +1,22 @@
 {
-  "readerVersion": "reader-4",
+  "readerVersion": "reader-5",
+  "key": "reader-5:8b2ec76bc373d603ef2ebf856c4575741ed32af1e656cd549822e2cb9e615a2d",
   "model": "gemini-3.5-flash-lite",
   "total": 21,
-  "skipped": [],
+  "skipped": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "resting after an error"
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "reason": "429 Rate limit exceeded for model gemini-3.8-flash (limit: 20 requests per day on Free Tier). Please retry in 5h32m19s or upgrade your tier at https://aistudio.google.com/rate-limit."
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "reason": "resting after an error"
+    }
+  ],
   "extraction": {
     "businessName": {
       "value": "Redwood Circuit Assembly Inc",
