@@ -1,0 +1,41 @@
+{
+  "writerVersion": "writer-4",
+  "model": "gemini-3.5-flash-lite",
+  "skipped": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "503 gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+    }
+  ],
+  "brief": {
+    "summary": "Maple Fork Packaging Supply LLC is a wholesale distributor seeking property insurance starting February 1, 2027. The total insured value is $8,400,000 across two locations.",
+    "points": [
+      {
+        "text": "The total insured value of $8,400,000 matches the sum of the schedule.",
+        "evidence": [
+          "F-tiv"
+        ]
+      },
+      {
+        "text": "Location 1 is a 62,000 square foot masonry non-combustible building built in 1998 with sprinklers.",
+        "evidence": [
+          "L-1"
+        ]
+      },
+      {
+        "text": "Location 2 is a 21,000 square foot non-combustible building built in 2006 with sprinklers.",
+        "evidence": [
+          "L-2"
+        ]
+      },
+      {
+        "text": "There is one claim on record from March 18, 2024, totaling $18,500.",
+        "evidence": [
+          "F-claims"
+        ]
+      }
+    ],
+    "brokerEmail": null
+  },
+  "problems": []
+}

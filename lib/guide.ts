@@ -8,6 +8,8 @@ export const guide = {
     { role: "senior", maxTiv: 50_000_000 },
     { role: "cuo", maxTiv: Infinity },
   ],
+  // A guide exception is a referral, so it needs someone above an ordinary underwriter.
+  exceptionMinimumRole: "senior",
   industries: {
     accepted: ["wholesale distribution", "light manufacturing", "retail", "professional offices", "hospitality", "building owner"],
   },
@@ -20,5 +22,7 @@ export const guide = {
   buildings: { oldestYearBuilt: 1970, sprinklersRequiredAbove: 5_000_000 },
   claims: { years: 5, maxCount: 2, maxTotal: 250_000, maxSingle: 100_000, maxAgeDays: 90 },
 } as const;
+
+export const roleNames = { underwriter: "underwriter", senior: "senior underwriter", cuo: "Chief Underwriting Officer" } as const;
 
 export type Role = (typeof guide.authority)[number]["role"];

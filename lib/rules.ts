@@ -46,11 +46,11 @@ export function requiredRole(tiv: number): Role {
   return guide.authority.find((a) => tiv <= a.maxTiv)!.role;
 }
 
-/** Whether someone in this role may quote. Unknown insured value always means no. */
-export function canQuote(role: Role, tiv: number | null): boolean {
-  if (tiv === null) return false;
-  const rank = (r: Role) => guide.authority.findIndex((a) => a.role === r);
-  return rank(role) >= rank(requiredRole(tiv));
+const rank = (r: Role) => guide.authority.findIndex((a) => a.role === r);
+
+/** Whether someone in this role may quote. If the insured value is not agreed, nobody can. */
+export function canQuote(role: Role, a: Pick<Assessment, "requiredRole">): boolean {
+  return a.requiredRole !== null && rank(role) >= rank(a.requiredRole);
 }
 
 export function assess(f: Facts): Assessment {
@@ -118,6 +118,8 @@ export function assess(f: Facts): Assessment {
 
   const agreed = conflicts.length === 0 && f.statedTiv !== null && scheduleTiv !== null;
   const tiv = agreed ? scheduleTiv : null;
+  let role = tiv === null ? null : requiredRole(tiv);
+  if (role && exceptions.length && rank(role) < rank(guide.exceptionMinimumRole)) role = guide.exceptionMinimumRole;
   return {
     guideVersion: guide.version,
     missing,
@@ -125,7 +127,7 @@ export function assess(f: Facts): Assessment {
     exceptions,
     scheduleTiv,
     tiv,
-    requiredRole: tiv === null ? null : requiredRole(tiv),
+    requiredRole: role,
     recommendation: missing.length || conflicts.length ? "hold" : exceptions.length ? "refer" : "quote",
   };
 }

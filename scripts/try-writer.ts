@@ -3,17 +3,26 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { geminiClient } from "../lib/gemini.ts";
 import { assess } from "../lib/rules.ts";
 import { writeBrief, WRITER_VERSION } from "../lib/writer.ts";
+import { pool } from "./pool.ts";
 import { samples } from "../samples/submissions.ts";
 
 const wanted = process.argv.slice(2);
 const client = geminiClient();
 await mkdir("results", { recursive: true });
-for (const s of samples.filter((x) => !wanted.length || wanted.includes(x.id))) {
+const chosen = samples.filter((x) => !wanted.length || wanted.includes(x.id));
+await pool(chosen, 3, async (s) => {
+  const lines: string[] = [];
+  try {
   const { value, model, skipped, problems } = await writeBrief(client, s.facts, assess(s.facts), [s.note]);
-  console.log(`\n=== ${s.id} ${s.title} | ${model}${skipped.length ? ` (after ${skipped.map((x) => x.model).join(", ")})` : ""}`);
-  console.log(value.summary);
-  for (const p of value.points) console.log(`- ${p.text} [${p.evidence.join(", ")}]`);
-  if (value.brokerEmail) console.log(`EMAIL: ${value.brokerEmail.subject}\n${value.brokerEmail.body}`);
-  console.log(problems.length ? `PROBLEMS: ${problems.join(" | ")}` : "Checks passed");
+  lines.push(`\n=== ${s.id} ${s.title} | ${model}${skipped.length ? ` (after ${skipped.map((x) => x.model).join(", ")})` : ""}`);
+  lines.push(value.summary);
+  for (const p of value.points) lines.push(`- ${p.text} [${p.evidence.join(", ")}]`);
+  if (value.brokerEmail) lines.push(`EMAIL: ${value.brokerEmail.subject}\n${value.brokerEmail.body}`);
+  lines.push(problems.length ? `PROBLEMS: ${problems.join(" | ")}` : "Checks passed");
   await writeFile(`results/${s.id}.brief.json`, JSON.stringify({ writerVersion: WRITER_VERSION, model, skipped, brief: value, problems }, null, 2));
-}
+  } catch (error) {
+    process.exitCode = 1;
+    lines.push(`\n=== ${s.id} failed: ${error instanceof Error ? error.message : error}`);
+  }
+  console.log(lines.join("\n"));
+});

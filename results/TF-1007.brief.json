@@ -1,0 +1,37 @@
+{
+  "writerVersion": "writer-4",
+  "model": "gemini-3.5-flash-lite",
+  "skipped": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "503 gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later."
+    }
+  ],
+  "brief": {
+    "summary": "Pine Hollow Millwork Inc. is a woodworking business requesting property insurance starting on February 10, 2027. The total insured value is $7,300,000 for one location.",
+    "points": [
+      {
+        "text": "The industry, location state, and construction type are not in the guide.",
+        "evidence": [
+          "G1",
+          "G2",
+          "G3"
+        ]
+      },
+      {
+        "text": "The building was built in 1964, which is before 1970.",
+        "evidence": [
+          "G4"
+        ]
+      },
+      {
+        "text": "The broker says dust collection was replaced in 2023 and the owners are happy to arrange a site visit.",
+        "evidence": [
+          "B1"
+        ]
+      }
+    ],
+    "brokerEmail": null
+  },
+  "problems": []
+}

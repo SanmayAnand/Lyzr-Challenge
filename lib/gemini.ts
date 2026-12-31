@@ -6,6 +6,8 @@ export type ModelRequest = { model: string; system: string; input: Part[]; schem
 export type ModelClient = (request: ModelRequest) => Promise<string>;
 export type ModelResult<T> = { value: T; model: string; skipped: { model: string; reason: string }[] };
 
+const MODEL_TIMEOUT_MS = 25_000;
+
 const list = (value: string | undefined, fallback: string) =>
   (value ?? fallback).split(",").map((m) => m.trim()).filter(Boolean);
 
@@ -18,13 +20,17 @@ export function geminiClient(apiKey = process.env.GEMINI_API_KEY): ModelClient {
   if (!apiKey) throw new Error("GEMINI_API_KEY is not set. Add it to .env.local.");
   const ai = new GoogleGenAI({ apiKey });
   return async ({ model, system, input, schema }) => {
-    const result = await ai.interactions.create({
-      model,
-      system_instruction: system,
-      input,
-      response_format: { type: "text", mime_type: "application/json", schema },
-      store: false,
-    });
+    // No SDK retries: a slow or busy model is dropped quickly so the next one can answer.
+    const result = await ai.interactions.create(
+      {
+        model,
+        system_instruction: system,
+        input,
+        response_format: { type: "text", mime_type: "application/json", schema },
+        store: false,
+      },
+      { timeout: MODEL_TIMEOUT_MS, maxRetries: 0 },
+    );
     if (!result.output_text) throw new Error("The model returned no text");
     return result.output_text;
   };
@@ -41,9 +47,12 @@ export async function callModels<T>(
   modelNames: string[],
   request: Omit<ModelRequest, "model">,
   parse: (json: unknown) => T,
+  pauseMs = 5_000,
 ): Promise<ModelResult<T>> {
   const skipped: { model: string; reason: string }[] = [];
-  for (const model of modelNames) {
+  // Go through the list twice, because free models are often busy only for a moment.
+  for (const [i, model] of [...modelNames, ...modelNames].entries()) {
+    if (i === modelNames.length) await new Promise((resolve) => setTimeout(resolve, pauseMs));
     try {
       return { value: parse(JSON.parse(await client({ ...request, model }))), model, skipped };
     } catch (error) {

@@ -6,6 +6,7 @@ import { readDocument } from "../lib/documents.ts";
 import { geminiClient } from "../lib/gemini.ts";
 import { checkSources, READER_VERSION, readSubmission, toFacts } from "../lib/reader.ts";
 import { assess } from "../lib/rules.ts";
+import { pool } from "./pool.ts";
 import { samples } from "../samples/submissions.ts";
 
 const wanted = process.argv.slice(2);
@@ -22,7 +23,8 @@ function flatten(node: unknown, path = "", out = new Map<string, unknown>()) {
 }
 
 let failed = 0;
-for (const s of chosen) {
+await pool(chosen, 5, async (s) => {
+  const lines: string[] = [];
   try {
     const dir = `samples/files/${s.id}`;
     const documents = await Promise.all((await readdir(dir)).map(async (name) => readDocument({ name, bytes: new Uint8Array(await readFile(`${dir}/${name}`)) })));
@@ -35,15 +37,16 @@ for (const s of chosen) {
     const unverified = checkSources(value, documents).filter((r) => !r.verified);
     const recommendation = assess(facts).recommendation;
     if (wrong.length || recommendation !== s.expected.recommendation) failed++;
-    console.log(`${s.id} ${model} ${((Date.now() - started) / 1000).toFixed(1)}s: ${expected.size - wrong.length}/${expected.size} fields right, ${unverified.length} unverified, ${recommendation} (expected ${s.expected.recommendation})`);
-    for (const c of value.brokerComments) console.log(`  broker: ${c.value}`);
-    for (const k of wrong) console.log(`  wrong ${k}: got ${JSON.stringify(actual.get(k))}, expected ${JSON.stringify(expected.get(k))}`);
-    for (const r of unverified) console.log(`  unverified ${r.path}: ${JSON.stringify(r.item)}`);
+    lines.push(`${s.id} ${model} ${((Date.now() - started) / 1000).toFixed(1)}s: ${expected.size - wrong.length}/${expected.size} fields right, ${unverified.length} unverified, ${recommendation} (expected ${s.expected.recommendation})`);
+    for (const c of value.brokerComments) lines.push(`  broker: ${c.value}`);
+    for (const k of wrong) lines.push(`  wrong ${k}: got ${JSON.stringify(actual.get(k))}, expected ${JSON.stringify(expected.get(k))}`);
+    for (const r of unverified) lines.push(`  unverified ${r.path}: ${JSON.stringify(r.item)}`);
     await writeFile(`results/${s.id}.${model}.json`, JSON.stringify({ readerVersion: READER_VERSION, model, skipped, extraction: value, wrong, unverified: unverified.map((r) => r.path) }, null, 2));
   } catch (error) {
     failed++;
-    console.log(`${s.id} failed: ${error instanceof Error ? error.message : error}`);
+    lines.push(`${s.id} failed: ${error instanceof Error ? error.message : error}`);
   }
-}
+  console.log(lines.join("\n"));
+});
 console.log(`${chosen.length - failed} of ${chosen.length} submissions read correctly`);
 process.exitCode = failed ? 1 : 0;

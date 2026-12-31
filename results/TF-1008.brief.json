@@ -1,0 +1,31 @@
+{
+  "writerVersion": "writer-4",
+  "model": "gemini-3.5-flash-lite",
+  "skipped": [],
+  "brief": {
+    "summary": "Granite Peak Hospitality LLC seeks hospitality insurance starting March 1, 2027, for a total insured value of $18,900,000. The rules require a referral to a senior underwriter.",
+    "points": [
+      {
+        "text": "There are four claims in five years, totaling $412,000 in losses over that period.",
+        "evidence": [
+          "G1",
+          "G2"
+        ]
+      },
+      {
+        "text": "The largest loss is $285,000.",
+        "evidence": [
+          "G3"
+        ]
+      },
+      {
+        "text": "The broker says the large 2023 loss was a burst pipe, and the plumbing on that floor has since been replaced.",
+        "evidence": [
+          "B1"
+        ]
+      }
+    ],
+    "brokerEmail": null
+  },
+  "problems": []
+}

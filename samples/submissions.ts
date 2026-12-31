@@ -131,7 +131,7 @@ export const samples: Sample[] = [
       claims: { asOf: "2026-12-05", losses: [{ date: "2024-06-11", amount: 36_000 }] },
     },
     note: "Submission for Pine Hollow Millwork attached. Dust collection was replaced in 2023 and the owners are happy to arrange a site visit.",
-    expected: { recommendation: "refer", requiredRole: "underwriter", rules: ["G-INDUSTRY", "G-STATE", "G-CONSTRUCTION", "G-AGE"] },
+    expected: { recommendation: "refer", requiredRole: "senior", rules: ["G-INDUSTRY", "G-STATE", "G-CONSTRUCTION", "G-AGE"] },
   },
   {
     id: "TF-1008", title: "Heavy claims history", broker: northgate,

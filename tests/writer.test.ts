@@ -17,7 +17,9 @@ test("accepts a brief that matches the evidence", () => assert.deepEqual(checkBr
 
 test("flags invented numbers, unknown evidence and a missing broker request", () => {
   assert.match(checkBrief({ ...good, summary: "Sales are $42 million." }, evidence, a)[0], /42,000,000/);
-  assert.match(checkBrief({ ...good, points: [{ text: "Fine.", evidence: ["Z9"] }] }, evidence, a)[0], /Unknown evidence/);
+  const uncited = checkBrief({ ...good, points: [{ text: "Fine.", evidence: ["Z9"] }] }, evidence, a);
+  assert.match(uncited[0], /Unknown evidence/);
+  assert.match(uncited[1], /Finding left out/);
   assert.match(checkBrief({ ...good, brokerEmail: null }, evidence, a)[0], /not drafted/);
 });
 

@@ -55,7 +55,7 @@ The client did not have these answers. They are our choices, not Tarnfield polic
 | A7 | Work order | Complete submissions go first, then oldest first. Requests for missing information are drafted on arrival, so incomplete ones do not wait either. |
 | A8 | Assignment | Total insured value sets the authority level, then the file goes to the person with the fewest open files. Staff can reassign it. |
 | A9 | Duplicates | Match on business name, tax ID, address and start date. Possible matches are flagged for a person and never merged automatically. One broker is never told about another. |
-| A10 | Guide exceptions | The recommendation is "refer", never an automatic decline. An underwriter can still decline. |
+| A10 | Guide exceptions | The recommendation is "refer", never an automatic decline, and the file needs at least a senior underwriter whatever its value. An underwriter can still decline. |
 | A11 | Three-day split | Unknown, so we make no claim about it. The product will record the time spent at each stage. |
 | A12 | What to show first | Total insured value with its source, then gaps, conflicts and guide exceptions, then the recommendation and reasons. All on one page. |
 | A13 | Insured value conflicts | A quote is blocked until the broker confirms the value. Staff can fix a misread figure, but cannot choose between two documents that disagree. |

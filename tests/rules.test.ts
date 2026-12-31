@@ -21,10 +21,11 @@ test("authority limits include the stated amount", () => {
 });
 
 test("nobody can quote above their authority or without an agreed value", () => {
-  assert.equal(canQuote("underwriter", 12_000_000), false);
-  assert.equal(canQuote("senior", 12_000_000), true);
-  assert.equal(canQuote("cuo", 80_000_000), true);
-  assert.equal(canQuote("cuo", null), false);
+  assert.equal(canQuote("underwriter", { requiredRole: "senior" }), false);
+  assert.equal(canQuote("senior", { requiredRole: "senior" }), true);
+  assert.equal(canQuote("senior", { requiredRole: "cuo" }), false);
+  assert.equal(canQuote("cuo", { requiredRole: "cuo" }), true);
+  assert.equal(canQuote("cuo", { requiredRole: null }), false);
 });
 
 const base = samples[0].facts;

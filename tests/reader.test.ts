@@ -52,3 +52,14 @@ test("does not retry a rejected key", async () => {
   await assert.rejects(callModels(client, ["first", "second"], request, (x) => x));
   assert.equal(calls, 1);
 });
+
+test("tries the list again after a pause when every model is busy", async () => {
+  let calls = 0;
+  const client: ModelClient = async () => {
+    if (++calls <= 2) throw failing(503);
+    return "{}";
+  };
+  const result = await callModels(client, ["first", "second"], request, (x) => x, 0);
+  assert.equal(result.model, "first");
+  assert.equal(result.skipped.length, 2);
+});
