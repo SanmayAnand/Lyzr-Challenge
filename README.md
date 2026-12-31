@@ -2,7 +2,7 @@
 
 Agents that prepare commercial insurance submissions so an underwriter can decide sooner. A person makes every decision to quote, decline or refer.
 
-**Status: in progress, not deployed.** The rules, sample submissions and document-reading agent are written. The agent has not been tested on a live model yet, and there are no screens yet.
+**Status: in progress, not deployed.** The rules, sample submissions, reading agent and writing agent are written. The reading agent got all 291 fields right on our ten samples using Gemini 3.5 Flash-Lite. Those samples are clean and share one layout, so messier documents still need testing. There are no screens yet.
 
 Tarnfield Commercial Insurance is a fictional client. All submissions, companies and client systems in this project are made up.
 

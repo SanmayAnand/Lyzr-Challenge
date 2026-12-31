@@ -1,0 +1,253 @@
+{
+  "readerVersion": "reader-2",
+  "model": "gemini-3.5-flash-lite",
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Ironbridge Tool & Die Inc",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "Ironbridge Tool & Die Inc"
+      }
+    },
+    "taxId": {
+      "value": "00-3829017",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "00-3829017"
+      }
+    },
+    "industry": {
+      "value": "light manufacturing",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "light manufacturing"
+      }
+    },
+    "startDate": {
+      "value": "2027-03-01",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "2027-03-01"
+      }
+    },
+    "statedTiv": {
+      "value": 9100000,
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "$9,100,000"
+      }
+    },
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "700 Industrial Pkwy, Lansing",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B5",
+            "quote": "700 Industrial Pkwy, Lansing"
+          }
+        },
+        "state": {
+          "value": "MI",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C5",
+            "quote": "MI"
+          }
+        },
+        "construction": {
+          "value": "masonry non-combustible",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D5",
+            "quote": "masonry non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 1996,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E5",
+            "quote": "1996"
+          }
+        },
+        "areaSqFt": {
+          "value": 54000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F5",
+            "quote": "54000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G5",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 3600000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H5",
+            "quote": "3600000"
+          }
+        },
+        "contentsValue": {
+          "value": 2400000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I5",
+            "quote": "2400000"
+          }
+        },
+        "incomeValue": {
+          "value": 900000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J5",
+            "quote": "900000"
+          }
+        }
+      },
+      {
+        "id": "2",
+        "address": {
+          "value": "19 Depot Ave, Jackson",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B6",
+            "quote": "19 Depot Ave, Jackson"
+          }
+        },
+        "state": {
+          "value": "MI",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C6",
+            "quote": "MI"
+          }
+        },
+        "construction": null,
+        "yearBuilt": null,
+        "areaSqFt": {
+          "value": 16000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F6",
+            "quote": "16000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G6",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 1300000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H6",
+            "quote": "1300000"
+          }
+        },
+        "contentsValue": {
+          "value": 700000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I6",
+            "quote": "700000"
+          }
+        },
+        "incomeValue": {
+          "value": 200000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J6",
+            "quote": "200000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-11-30",
+        "source": {
+          "file": "claims-history.pdf",
+          "ref": "p1",
+          "quote": "2026-11-30"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2023-07-09",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2023-07-09"
+            }
+          },
+          "amount": {
+            "value": 42000,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$42,000"
+            }
+          }
+        },
+        {
+          "date": {
+            "value": "2025-01-22",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2025-01-22"
+            }
+          },
+          "amount": {
+            "value": 11800,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$11,800"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "Submission for Ironbridge attached.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Submission for Ironbridge attached."
+        }
+      },
+      {
+        "value": "They took over the Jackson building last month, so some details for that site are still to follow.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "They took over the Jackson building last month, so some details for that site are still to follow."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}

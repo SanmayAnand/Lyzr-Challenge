@@ -1,0 +1,246 @@
+{
+  "readerVersion": "reader-2",
+  "model": "gemini-3.5-flash-lite",
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Granite Peak Hospitality LLC",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "Granite Peak Hospitality LLC"
+      }
+    },
+    "taxId": {
+      "value": "00-1546609",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "00-1546609"
+      }
+    },
+    "industry": {
+      "value": "hospitality",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "hospitality"
+      }
+    },
+    "startDate": {
+      "value": "2027-03-01",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "2027-03-01"
+      }
+    },
+    "statedTiv": {
+      "value": 18900000,
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "$18,900,000"
+      }
+    },
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "900 Blue Ridge Pkwy, Asheville",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B5",
+            "quote": "900 Blue Ridge Pkwy, Asheville"
+          }
+        },
+        "state": {
+          "value": "NC",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C5",
+            "quote": "NC"
+          }
+        },
+        "construction": {
+          "value": "masonry non-combustible",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D5",
+            "quote": "masonry non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 2003,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E5",
+            "quote": "2003"
+          }
+        },
+        "areaSqFt": {
+          "value": 92000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F5",
+            "quote": "92000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G5",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 14200000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H5",
+            "quote": "14200000"
+          }
+        },
+        "contentsValue": {
+          "value": 2100000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I5",
+            "quote": "2100000"
+          }
+        },
+        "incomeValue": {
+          "value": 2600000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J5",
+            "quote": "2600000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-12-18",
+        "source": {
+          "file": "claims-history.pdf",
+          "ref": "p1",
+          "quote": "2026-12-18"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2019-05-02",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2019-05-02"
+            }
+          },
+          "amount": {
+            "value": 95000,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$95,000"
+            }
+          }
+        },
+        {
+          "date": {
+            "value": "2022-02-17",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2022-02-17"
+            }
+          },
+          "amount": {
+            "value": 31000,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$31,000"
+            }
+          }
+        },
+        {
+          "date": {
+            "value": "2023-09-28",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2023-09-28"
+            }
+          },
+          "amount": {
+            "value": 285000,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$285,000"
+            }
+          }
+        },
+        {
+          "date": {
+            "value": "2024-12-06",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2024-12-06"
+            }
+          },
+          "amount": {
+            "value": 54500,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$54,500"
+            }
+          }
+        },
+        {
+          "date": {
+            "value": "2026-04-21",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2026-04-21"
+            }
+          },
+          "amount": {
+            "value": 41500,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$41,500"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "Granite Peak submission attached.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Granite Peak submission attached."
+        }
+      },
+      {
+        "value": "The large 2023 loss was a burst pipe, and the plumbing on that floor has since been replaced.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "The large 2023 loss was a burst pipe, and the plumbing on that floor has since been replaced."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}

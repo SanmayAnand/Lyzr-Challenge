@@ -1,0 +1,184 @@
+{
+  "readerVersion": "reader-2",
+  "model": "gemini-3.5-flash-lite",
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Redwood Circuit Assembly Inc",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "Redwood Circuit Assembly Inc"
+      }
+    },
+    "taxId": {
+      "value": "00-8253314",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "00-8253314"
+      }
+    },
+    "industry": {
+      "value": "light manufacturing",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "light manufacturing"
+      }
+    },
+    "startDate": {
+      "value": "2027-03-10",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "2027-03-10"
+      }
+    },
+    "statedTiv": {
+      "value": 10000000,
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "$10,000,000"
+      }
+    },
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "6100 Circuit Loop, Round Rock",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B5",
+            "quote": "6100 Circuit Loop, Round Rock"
+          }
+        },
+        "state": {
+          "value": "TX",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C5",
+            "quote": "TX"
+          }
+        },
+        "construction": {
+          "value": "non-combustible",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D5",
+            "quote": "non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 2014,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E5",
+            "quote": "2014"
+          }
+        },
+        "areaSqFt": {
+          "value": 58000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F5",
+            "quote": "58000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G5",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 5400000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H5",
+            "quote": "5400000"
+          }
+        },
+        "contentsValue": {
+          "value": 3300000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I5",
+            "quote": "3300000"
+          }
+        },
+        "incomeValue": {
+          "value": 1300000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J5",
+            "quote": "1300000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-12-20",
+        "source": {
+          "file": "claims-history.pdf",
+          "ref": "p1",
+          "quote": "2026-12-20"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2022-08-08",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2022-08-08"
+            }
+          },
+          "amount": {
+            "value": 27000,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$27,000"
+            }
+          }
+        },
+        {
+          "date": {
+            "value": "2025-05-19",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2025-05-19"
+            }
+          },
+          "amount": {
+            "value": 74000,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$74,000"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "Redwood Circuit submission attached.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Redwood Circuit submission attached."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}

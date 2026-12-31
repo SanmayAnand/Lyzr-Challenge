@@ -1,0 +1,220 @@
+{
+  "readerVersion": "reader-2",
+  "model": "gemini-3.5-flash-lite",
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Brightwater Dental Partners PC",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "Brightwater Dental Partners PC"
+      }
+    },
+    "taxId": {
+      "value": "00-5170236",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "00-5170236"
+      }
+    },
+    "industry": {
+      "value": "professional offices",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "professional offices"
+      }
+    },
+    "startDate": {
+      "value": "2027-02-15",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "2027-02-15"
+      }
+    },
+    "statedTiv": {
+      "value": 6200000,
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "$6,200,000"
+      }
+    },
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "1200 Walnut Terrace, Allentown",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B5",
+            "quote": "1200 Walnut Terrace, Allentown"
+          }
+        },
+        "state": {
+          "value": "PA",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C5",
+            "quote": "PA"
+          }
+        },
+        "construction": {
+          "value": "joisted masonry",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D5",
+            "quote": "joisted masonry"
+          }
+        },
+        "yearBuilt": {
+          "value": 1989,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E5",
+            "quote": "1989"
+          }
+        },
+        "areaSqFt": {
+          "value": 18000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F5",
+            "quote": "18000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G5",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 2500000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H5",
+            "quote": "2500000"
+          }
+        },
+        "contentsValue": {
+          "value": 1100000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I5",
+            "quote": "1100000"
+          }
+        },
+        "incomeValue": {
+          "value": 600000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J5",
+            "quote": "600000"
+          }
+        }
+      },
+      {
+        "id": "2",
+        "address": {
+          "value": "45 Orchard Rd, Reading",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B6",
+            "quote": "45 Orchard Rd, Reading"
+          }
+        },
+        "state": {
+          "value": "PA",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C6",
+            "quote": "PA"
+          }
+        },
+        "construction": {
+          "value": "joisted masonry",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D6",
+            "quote": "joisted masonry"
+          }
+        },
+        "yearBuilt": {
+          "value": 1994,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E6",
+            "quote": "1994"
+          }
+        },
+        "areaSqFt": {
+          "value": 9500,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F6",
+            "quote": "9500"
+          }
+        },
+        "sprinklered": {
+          "value": false,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G6",
+            "quote": "No"
+          }
+        },
+        "buildingValue": {
+          "value": 1200000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H6",
+            "quote": "1200000"
+          }
+        },
+        "contentsValue": {
+          "value": 500000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I6",
+            "quote": "500000"
+          }
+        },
+        "incomeValue": {
+          "value": 300000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J6",
+            "quote": "300000"
+          }
+        }
+      }
+    ],
+    "claims": null,
+    "brokerComments": [
+      {
+        "value": "Application and schedule attached for Brightwater Dental.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Application and schedule attached for Brightwater Dental."
+        }
+      },
+      {
+        "value": "We have asked the current insurer for the claims history and will forward it when it arrives.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "We have asked the current insurer for the claims history and will forward it when it arrives."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}

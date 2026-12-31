@@ -1,0 +1,334 @@
+{
+  "readerVersion": "reader-2",
+  "model": "gemini-3.5-flash-lite",
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Summit Ridge Properties LP",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "Summit Ridge Properties LP"
+      }
+    },
+    "taxId": {
+      "value": "00-2087765",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "00-2087765"
+      }
+    },
+    "industry": {
+      "value": "building owner",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "building owner"
+      }
+    },
+    "startDate": {
+      "value": "2027-04-01",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "2027-04-01"
+      }
+    },
+    "statedTiv": {
+      "value": 63000000,
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "$63,000,000"
+      }
+    },
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "1 Summit Ridge Plaza, Atlanta",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B5",
+            "quote": "1 Summit Ridge Plaza, Atlanta"
+          }
+        },
+        "state": {
+          "value": "GA",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C5",
+            "quote": "GA"
+          }
+        },
+        "construction": {
+          "value": "fire resistive",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D5",
+            "quote": "fire resistive"
+          }
+        },
+        "yearBuilt": {
+          "value": 2015,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E5",
+            "quote": "2015"
+          }
+        },
+        "areaSqFt": {
+          "value": 240000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F5",
+            "quote": "240000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G5",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 31000000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H5",
+            "quote": "31000000"
+          }
+        },
+        "contentsValue": {
+          "value": 1000000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I5",
+            "quote": "1000000"
+          }
+        },
+        "incomeValue": {
+          "value": 4500000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J5",
+            "quote": "4500000"
+          }
+        }
+      },
+      {
+        "id": "2",
+        "address": {
+          "value": "77 Perimeter Way, Dunwoody",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B6",
+            "quote": "77 Perimeter Way, Dunwoody"
+          }
+        },
+        "state": {
+          "value": "GA",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C6",
+            "quote": "GA"
+          }
+        },
+        "construction": {
+          "value": "modified fire resistive",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D6",
+            "quote": "modified fire resistive"
+          }
+        },
+        "yearBuilt": {
+          "value": 2004,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E6",
+            "quote": "2004"
+          }
+        },
+        "areaSqFt": {
+          "value": 118000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F6",
+            "quote": "118000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G6",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 14000000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H6",
+            "quote": "14000000"
+          }
+        },
+        "contentsValue": {
+          "value": 500000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I6",
+            "quote": "500000"
+          }
+        },
+        "incomeValue": {
+          "value": 2000000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J6",
+            "quote": "2000000"
+          }
+        }
+      },
+      {
+        "id": "3",
+        "address": {
+          "value": "290 Canton St, Roswell",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B7",
+            "quote": "290 Canton St, Roswell"
+          }
+        },
+        "state": {
+          "value": "GA",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C7",
+            "quote": "GA"
+          }
+        },
+        "construction": {
+          "value": "masonry non-combustible",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D7",
+            "quote": "masonry non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 1999,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E7",
+            "quote": "1999"
+          }
+        },
+        "areaSqFt": {
+          "value": 82000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F7",
+            "quote": "82000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G7",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 8500000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H7",
+            "quote": "8500000"
+          }
+        },
+        "contentsValue": {
+          "value": 300000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I7",
+            "quote": "300000"
+          }
+        },
+        "incomeValue": {
+          "value": 1200000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J7",
+            "quote": "1200000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-12-12",
+        "source": {
+          "file": "claims-history.pdf",
+          "ref": "p1",
+          "quote": "2026-12-12"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2023-02-14",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2023-02-14"
+            }
+          },
+          "amount": {
+            "value": 88000,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$88,000"
+            }
+          }
+        },
+        {
+          "date": {
+            "value": "2025-08-30",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2025-08-30"
+            }
+          },
+          "amount": {
+            "value": 23400,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$23,400"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "All three buildings are over 90% occupied.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "All three buildings are over 90% occupied."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}

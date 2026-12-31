@@ -1,0 +1,166 @@
+{
+  "readerVersion": "reader-2",
+  "model": "gemini-3.5-flash-lite",
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Pine Hollow Millwork Inc",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "Pine Hollow Millwork Inc"
+      }
+    },
+    "taxId": {
+      "value": "00-9031178",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "00-9031178"
+      }
+    },
+    "industry": {
+      "value": "woodworking",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "woodworking"
+      }
+    },
+    "startDate": {
+      "value": "2027-02-10",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "2027-02-10"
+      }
+    },
+    "statedTiv": {
+      "value": 7300000,
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "$7,300,000"
+      }
+    },
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "3400 Sawgrass Mill Rd, Ocala",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B5",
+            "quote": "3400 Sawgrass Mill Rd, Ocala"
+          }
+        },
+        "state": {
+          "value": "FL",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C5",
+            "quote": "FL"
+          }
+        },
+        "construction": {
+          "value": "frame",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D5",
+            "quote": "frame"
+          }
+        },
+        "yearBuilt": {
+          "value": 1964,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E5",
+            "quote": "1964"
+          }
+        },
+        "areaSqFt": {
+          "value": 47000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F5",
+            "quote": "47000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G5",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 4100000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H5",
+            "quote": "4100000"
+          }
+        },
+        "contentsValue": {
+          "value": 2300000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I5",
+            "quote": "2300000"
+          }
+        },
+        "incomeValue": {
+          "value": 900000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J5",
+            "quote": "900000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-12-05",
+        "source": {
+          "file": "claims-history.pdf",
+          "ref": "p1",
+          "quote": "2026-12-05"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2024-06-11",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2024-06-11"
+            }
+          },
+          "amount": {
+            "value": 36000,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$36,000"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "Dust collection was replaced in 2023 and the owners are happy to arrange a site visit.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Dust collection was replaced in 2023 and the owners are happy to arrange a site visit."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}

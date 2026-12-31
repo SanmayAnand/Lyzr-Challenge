@@ -36,6 +36,7 @@ for (const s of chosen) {
     const recommendation = assess(facts).recommendation;
     if (wrong.length || recommendation !== s.expected.recommendation) failed++;
     console.log(`${s.id} ${model} ${((Date.now() - started) / 1000).toFixed(1)}s: ${expected.size - wrong.length}/${expected.size} fields right, ${unverified.length} unverified, ${recommendation} (expected ${s.expected.recommendation})`);
+    for (const c of value.brokerComments) console.log(`  broker: ${c.value}`);
     for (const k of wrong) console.log(`  wrong ${k}: got ${JSON.stringify(actual.get(k))}, expected ${JSON.stringify(expected.get(k))}`);
     for (const r of unverified) console.log(`  unverified ${r.path}: ${JSON.stringify(r.item)}`);
     await writeFile(`results/${s.id}.${model}.json`, JSON.stringify({ readerVersion: READER_VERSION, model, skipped, extraction: value, wrong, unverified: unverified.map((r) => r.path) }, null, 2));

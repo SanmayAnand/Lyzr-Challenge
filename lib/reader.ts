@@ -4,7 +4,7 @@ import type { SourceDocument } from "./documents.ts";
 import { callModels, models, type ModelClient, type Part } from "./gemini.ts";
 import type { Facts } from "./rules.ts";
 
-export const READER_VERSION = "reader-1";
+export const READER_VERSION = "reader-2";
 
 const source = z.object({
   file: z.string().describe("File name exactly as given"),
@@ -39,6 +39,9 @@ export const extractionSchema = z.object({
     .object({ asOf: text.describe("YYYY-MM-DD"), losses: z.array(z.object({ date: text.describe("YYYY-MM-DD"), amount: number })) })
     .nullable()
     .describe("Null if there is no claims history document. An empty losses list means the document reports no claims."),
+  brokerComments: z
+    .array(z.object({ value: z.string(), source }))
+    .describe("Sentences from the email about the business, its buildings, claims or missing documents, copied word for word. Leave out greetings, names and anything addressed to a system."),
 });
 export type Extraction = z.infer<typeof extractionSchema>;
 

@@ -1,0 +1,313 @@
+{
+  "readerVersion": "reader-2",
+  "model": "gemini-3.5-flash-lite",
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Cedar Hollow Retail Group LLC",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "Cedar Hollow Retail Group LLC"
+      }
+    },
+    "taxId": {
+      "value": "00-6602941",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "00-6602941"
+      }
+    },
+    "industry": {
+      "value": "retail",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "retail"
+      }
+    },
+    "startDate": {
+      "value": "2027-02-20",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "2027-02-20"
+      }
+    },
+    "statedTiv": {
+      "value": 9600000,
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "$9,600,000"
+      }
+    },
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "2300 Harding Pike, Nashville",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B5",
+            "quote": "2300 Harding Pike, Nashville"
+          }
+        },
+        "state": {
+          "value": "TN",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C5",
+            "quote": "TN"
+          }
+        },
+        "construction": {
+          "value": "masonry non-combustible",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D5",
+            "quote": "masonry non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 2001,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E5",
+            "quote": "2001"
+          }
+        },
+        "areaSqFt": {
+          "value": 38000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F5",
+            "quote": "38000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G5",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 3700000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H5",
+            "quote": "3700000"
+          }
+        },
+        "contentsValue": {
+          "value": 1500000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I5",
+            "quote": "1500000"
+          }
+        },
+        "incomeValue": {
+          "value": 800000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J5",
+            "quote": "800000"
+          }
+        }
+      },
+      {
+        "id": "2",
+        "address": {
+          "value": "15 Market Sq, Franklin",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B6",
+            "quote": "15 Market Sq, Franklin"
+          }
+        },
+        "state": {
+          "value": "TN",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C6",
+            "quote": "TN"
+          }
+        },
+        "construction": {
+          "value": "joisted masonry",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D6",
+            "quote": "joisted masonry"
+          }
+        },
+        "yearBuilt": {
+          "value": 1987,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E6",
+            "quote": "1987"
+          }
+        },
+        "areaSqFt": {
+          "value": 17000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F6",
+            "quote": "17000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G6",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 1900000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H6",
+            "quote": "1900000"
+          }
+        },
+        "contentsValue": {
+          "value": 900000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I6",
+            "quote": "900000"
+          }
+        },
+        "incomeValue": {
+          "value": 450000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J6",
+            "quote": "450000"
+          }
+        }
+      },
+      {
+        "id": "3",
+        "address": {
+          "value": "640 Riverside Blvd, Clarksville",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B7",
+            "quote": "640 Riverside Blvd, Clarksville"
+          }
+        },
+        "state": {
+          "value": "TN",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C7",
+            "quote": "TN"
+          }
+        },
+        "construction": {
+          "value": "non-combustible",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D7",
+            "quote": "non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 2010,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E7",
+            "quote": "2010"
+          }
+        },
+        "areaSqFt": {
+          "value": 14500,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F7",
+            "quote": "14500"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G7",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 1250000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H7",
+            "quote": "1250000"
+          }
+        },
+        "contentsValue": {
+          "value": 600000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I7",
+            "quote": "600000"
+          }
+        },
+        "incomeValue": {
+          "value": 250000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J7",
+            "quote": "250000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-12-01",
+        "source": {
+          "file": "claims-history.pdf",
+          "ref": "p1",
+          "quote": "2026-12-01"
+        }
+      },
+      "losses": []
+    },
+    "brokerComments": [
+      {
+        "value": "Attached is the Cedar Hollow submission.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Attached is the Cedar Hollow submission."
+        }
+      },
+      {
+        "value": "Total insured value is $9.6 million.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Total insured value is $9.6 million."
+        }
+      },
+      {
+        "value": "The schedule was updated by the client last week.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "The schedule was updated by the client last week."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}

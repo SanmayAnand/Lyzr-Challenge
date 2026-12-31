@@ -1,0 +1,249 @@
+{
+  "readerVersion": "reader-2",
+  "model": "gemini-3.5-flash-lite",
+  "skipped": [],
+  "extraction": {
+    "businessName": {
+      "value": "Lakeshore Logistics Corp",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "Lakeshore Logistics Corp"
+      }
+    },
+    "taxId": {
+      "value": "00-7194453",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "00-7194453"
+      }
+    },
+    "industry": {
+      "value": "wholesale distribution",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "wholesale distribution"
+      }
+    },
+    "startDate": {
+      "value": "2027-03-15",
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "2027-03-15"
+      }
+    },
+    "statedTiv": {
+      "value": 27500000,
+      "source": {
+        "file": "application.pdf",
+        "ref": "p1",
+        "quote": "$27,500,000"
+      }
+    },
+    "locations": [
+      {
+        "id": "1",
+        "address": {
+          "value": "5100 Lakeshore Freight Rd, Joliet",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B5",
+            "quote": "5100 Lakeshore Freight Rd, Joliet"
+          }
+        },
+        "state": {
+          "value": "IL",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C5",
+            "quote": "IL"
+          }
+        },
+        "construction": {
+          "value": "masonry non-combustible",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D5",
+            "quote": "masonry non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 2012,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E5",
+            "quote": "2012"
+          }
+        },
+        "areaSqFt": {
+          "value": 210000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F5",
+            "quote": "210000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G5",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 11000000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H5",
+            "quote": "11000000"
+          }
+        },
+        "contentsValue": {
+          "value": 5500000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I5",
+            "quote": "5500000"
+          }
+        },
+        "incomeValue": {
+          "value": 2000000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J5",
+            "quote": "2000000"
+          }
+        }
+      },
+      {
+        "id": "2",
+        "address": {
+          "value": "830 Tollway Ct, Rockford",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!B6",
+            "quote": "830 Tollway Ct, Rockford"
+          }
+        },
+        "state": {
+          "value": "IL",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!C6",
+            "quote": "IL"
+          }
+        },
+        "construction": {
+          "value": "non-combustible",
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!D6",
+            "quote": "non-combustible"
+          }
+        },
+        "yearBuilt": {
+          "value": 2008,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!E6",
+            "quote": "2008"
+          }
+        },
+        "areaSqFt": {
+          "value": 96000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!F6",
+            "quote": "96000"
+          }
+        },
+        "sprinklered": {
+          "value": true,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!G6",
+            "quote": "Yes"
+          }
+        },
+        "buildingValue": {
+          "value": 5200000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!H6",
+            "quote": "5200000"
+          }
+        },
+        "contentsValue": {
+          "value": 2900000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!I6",
+            "quote": "2900000"
+          }
+        },
+        "incomeValue": {
+          "value": 900000,
+          "source": {
+            "file": "schedule.xlsx",
+            "ref": "Locations!J6",
+            "quote": "900000"
+          }
+        }
+      }
+    ],
+    "claims": {
+      "asOf": {
+        "value": "2026-12-15",
+        "source": {
+          "file": "claims-history.pdf",
+          "ref": "p1",
+          "quote": "2026-12-15"
+        }
+      },
+      "losses": [
+        {
+          "date": {
+            "value": "2022-11-03",
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "2022-11-03"
+            }
+          },
+          "amount": {
+            "value": 64000,
+            "source": {
+              "file": "claims-history.pdf",
+              "ref": "p1",
+              "quote": "$64,000"
+            }
+          }
+        }
+      ]
+    },
+    "brokerComments": [
+      {
+        "value": "Lakeshore Logistics is attached with full supporting documents.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "Lakeshore Logistics is attached with full supporting documents."
+        }
+      },
+      {
+        "value": "The client is moving from another insurer because of service, not price.",
+        "source": {
+          "file": "email.txt",
+          "ref": "body",
+          "quote": "The client is moving from another insurer because of service, not price."
+        }
+      }
+    ]
+  },
+  "wrong": [],
+  "unverified": []
+}
