@@ -23,3 +23,6 @@ next-env.d.ts
 # Trial output
 results/*.brief.json
 test-output/
+
+# Written by next dev
+AGENTS.md
