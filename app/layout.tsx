@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
 import Link from "next/link";
@@ -30,6 +31,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
         <main id="content">{children}</main>
         <Tour />
         <footer>Demonstration for a fictional insurer. All businesses, people and documents are made up. <Link href="/policy-system">Policy system stand-in</Link> <Link href="/pilot">Proposed pilot</Link> <TourButton kind="link">Take the tour</TourButton></footer>
+        <Analytics />
       </body>
     </html>
   );
